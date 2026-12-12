@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TITI'S IPOD</title>
+  <meta name="description" content="Mes playlists Spotify, dans un baladeur.">
+  <meta name="theme-color" content="#cfd8ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A7%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="baladeur" aria-label="Baladeur de playlists">
+    <p class="plaque">TITI'S IPOD</p>
+
+    <section class="ecran" aria-label="Écran">
+      <div class="barre">
+        <span class="barre-titre">♪ Playlists</span>
+        <span class="barre-droite">
+          <button class="son" type="button" aria-pressed="false" aria-label="Clic de la molette">🔇</button>
+          <span class="pile" aria-hidden="true"><span></span></span>
+        </span>
+      </div>
+      <div class="scene" aria-label="Pochettes"></div>
+      <div class="infos">
+        <p class="titre"><span class="titre-texte"></span></p>
+        <p class="position" aria-hidden="true"></p>
+      </div>
+      <p class="toast" role="status" hidden></p>
+    </section>
+
+    <div class="molette" tabindex="0" role="slider" aria-label="Molette : choisir une playlist"
+         aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+      <button class="m-menu" type="button" tabindex="-1" aria-label="Menu">MENU</button>
+      <button class="m-prec" type="button" tabindex="-1" aria-label="Playlist précédente">◀◀</button>
+      <button class="m-suiv" type="button" tabindex="-1" aria-label="Playlist suivante">▶▶</button>
+      <button class="m-lire" type="button" tabindex="-1" aria-label="Écouter sur Spotify">▶❙❙</button>
+      <button class="centre" type="button" aria-label="Écouter la playlist sur Spotify"></button>
+    </div>
+
+    <p class="annonce" aria-live="polite"></p>
+  </main>
+  <script type="module" src="src/baladeur.js"></script>
+</body>
+</html>

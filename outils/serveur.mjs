@@ -1,4 +1,4 @@
-// npm run serve : sert le site sur http://127.0.0.1:8766 (local uniquement).
+// npm run serve : sert le site sur http://127.0.0.1:8777 (local uniquement).
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -22,4 +22,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Introuvable");
   }
-}).listen(8766, "127.0.0.1", () => console.log("http://127.0.0.1:8766/"));
+}).listen(8777, "127.0.0.1", () => console.log("http://127.0.0.1:8777/"));

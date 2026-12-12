@@ -13,7 +13,7 @@ export function placement(decalage) {
   const sens = Math.sign(decalage);
   const distance = Math.abs(decalage);
   return {
-    x: sens * (36 + (distance - 1) * 14),
+    x: sens * (42 + (distance - 1) * 12),
     rotation: -sens * 55,
     echelle: 0.62,
     z: 10 - distance,

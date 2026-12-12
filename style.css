@@ -1,0 +1,276 @@
+/* TITI'S IPOD — baladeur années 2000 « modernes » : laque, verre, reflets. */
+
+:root {
+  --page-haut: #e8edf8;
+  --page-bas: #b9c6e4;
+  --coque: #fbfbfd;
+  --coque-ombre: #c9cfdc;
+  --ecran-fond: #0d1220;
+  --argent-1: #f4f6fa;
+  --argent-2: #b8c0cf;
+  --molette: #e9ecf2;
+  --molette-ombre: #c3c9d6;
+  --texte-molette: #8a93a6;
+  --accent: #3b82f6;
+  --largeur: min(92vw, 380px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 60% at 50% 0%, #ffffffaa, transparent 60%),
+    linear-gradient(var(--page-haut), var(--page-bas));
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  color: #1b2233;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Coque ---------- */
+.baladeur {
+  width: var(--largeur);
+  height: min(calc(100dvh - 24px), calc(var(--largeur) * 1.78));
+  border-radius: 34px;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  background:
+    linear-gradient(115deg, #ffffffee 0%, transparent 38%),
+    radial-gradient(90% 50% at 85% 95%, #e9dcff99, transparent 70%),
+    radial-gradient(80% 45% at 10% 60%, #d3f1ff99, transparent 70%),
+    linear-gradient(160deg, var(--coque), #f1eff8 55%, #e4e3f0);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -3px 6px var(--coque-ombre),
+    inset 0 0 0 1px #ffffff,
+    0 0 0 1px #aab3c6,
+    0 22px 40px -12px #3c4a7088,
+    0 4px 10px #3c4a7033;
+}
+
+/* liseré irisé sur la tranche */
+.baladeur::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 36px;
+  padding: 2px;
+  background: linear-gradient(135deg, #c8f1ff, #e6d4ff, #ffd9ec, #d6fff0, #c8f1ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.plaque {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .32em;
+  font-weight: 700;
+  color: #b5bccb;
+  text-shadow: 0 1px 0 #fff, 0 -1px 0 #9aa3b588;
+}
+
+/* ---------- Écran ---------- */
+.ecran {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(130% 80% at 50% 110%, #1d2a4a, var(--ecran-fond) 70%);
+  box-shadow: 0 0 0 3px #1a1f2b, 0 0 0 5px #d5dae4, inset 0 0 18px #000c;
+  color: #eef3ff;
+}
+
+/* reflet vitré */
+.ecran::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #ffffff2e 0%, #ffffff0d 34%, transparent 35%);
+  pointer-events: none;
+}
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b2233;
+  background: linear-gradient(var(--argent-1), #d9dee8 50%, var(--argent-2) 51%, #cfd5e0);
+  border-bottom: 1px solid #6b7486;
+  text-shadow: 0 1px 0 #fff;
+  position: relative;
+  z-index: 2;
+}
+.barre-droite { display: flex; align-items: center; gap: 2px; }
+.son {
+  min-width: 44px; height: 26px; font-size: 14px; line-height: 26px;
+  border-radius: 6px;
+}
+.pile {
+  width: 22px; height: 11px; border: 1.5px solid #3a4253; border-radius: 2px;
+  position: relative; display: inline-block; margin-right: 6px;
+}
+.pile::after { content: ""; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; background: #3a4253; }
+.pile span { position: absolute; inset: 1px; right: 4px; background: linear-gradient(#8ef08e, #2fb24a); }
+
+/* ---------- Carrousel ---------- */
+.scene {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+  perspective: 520px;
+  touch-action: none;
+  user-select: none;
+}
+
+.pochette {
+  --x: 0; --r: 0; --s: 1; --o: 1;
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(60cqw, 74cqh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: translateX(calc(var(--x) * 1cqw)) rotateY(calc(var(--r) * 1deg)) scale(var(--s));
+  opacity: var(--o);
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1), opacity .32s;
+  transform-style: preserve-3d;
+}
+.pochette img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px #000a;
+  -webkit-user-drag: none;
+}
+/* reflet miroir sous la pochette */
+.pochette .reflet {
+  position: absolute;
+  left: 0; top: 100%;
+  height: 45%;
+  object-position: bottom;
+  transform: scaleY(-1);
+  opacity: .32;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+  pointer-events: none;
+}
+.pochette[aria-current="true"] img:not(.reflet) { box-shadow: 0 0 0 1px #ffffff55, 0 8px 24px #000c; }
+
+/* ---------- Titre ---------- */
+.infos { padding: 0 12px 10px; text-align: center; position: relative; z-index: 2; }
+.titre {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.titre-texte { display: inline-block; }
+.titre.defile .titre-texte {
+  padding-left: 100%;
+  animation: defile var(--duree, 12s) linear infinite;
+}
+@keyframes defile { to { transform: translateX(-100%); } }
+.position { margin: 3px 0 0; font-size: 11px; color: #9fb0d6; letter-spacing: .08em; }
+
+.toast {
+  position: absolute; left: 50%; bottom: 18%; translate: -50% 0;
+  margin: 0; padding: 8px 14px; border-radius: 10px;
+  font-size: 13px; white-space: nowrap; z-index: 3;
+  background: #ffffffe6; color: #1b2233; box-shadow: 0 6px 16px #0008;
+}
+
+/* ---------- Molette ---------- */
+.molette {
+  --d: min(calc(var(--largeur) * .64), 36dvh);
+  width: var(--d);
+  height: var(--d);
+  flex: 0 0 auto;
+  border-radius: 50%;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  background:
+    radial-gradient(circle at 50% 30%, #ffffffcc, transparent 60%),
+    var(--molette);
+  box-shadow:
+    inset 0 2px 3px #fff,
+    inset 0 -3px 8px var(--molette-ombre),
+    0 1px 0 #fff,
+    0 0 0 1px #cfd5e0;
+}
+/* graduations : un trait tous les 30°, un par cran */
+.molette::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, #aab3c655 0deg 2deg, transparent 2deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%);
+  mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%);
+  pointer-events: none;
+}
+.molette > button {
+  position: absolute;
+  min-width: 44px; min-height: 44px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  color: var(--texte-molette);
+}
+.m-menu { top: 4%; left: 50%; translate: -50% 0; }
+.m-lire { bottom: 4%; left: 50%; translate: -50% 0; }
+.m-prec { left: 3%; top: 50%; translate: 0 -50%; }
+.m-suiv { right: 3%; top: 50%; translate: 0 -50%; }
+
+.centre {
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: linear-gradient(#ffffff, #e4e8ef);
+  box-shadow: 0 1px 2px #0003, 0 0 0 1px #cfd5e0, inset 0 -2px 4px #d0d6e1, inset 0 2px 2px #fff;
+}
+.centre:active, .molette > button:active { filter: brightness(.94); }
+
+.annonce {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: 0;
+}
+
+/* ---------- Animations réduites ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pochette { transition: none; }
+  .titre { white-space: normal; -webkit-mask-image: none; mask-image: none; }
+  .titre .titre-texte, .titre.defile .titre-texte {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; padding-left: 0; animation: none;
+  }
+}

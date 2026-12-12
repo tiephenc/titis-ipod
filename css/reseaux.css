@@ -1,0 +1,83 @@
+/* Insta · TikTok : deux grandes cartes de verre sombre, un polaroïd et un petit écran vidéo. */
+
+.reseaux {
+  width: min(360px, calc(100vw - 68px));
+  display: grid; gap: 14px;
+  color: #eef1f7;
+  font: 15px/1.3 "Lucida Grande", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+.reseaux-titre { margin: 0 0 2px 4px; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .22em; text-transform: uppercase; color: #9aa3b5; }
+
+.reseau {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px;
+  min-height: 168px; padding: 18px 18px 18px 20px;
+  border-radius: 24px;
+  color: inherit; text-decoration: none;
+  background: linear-gradient(160deg, #ffffff1f, #ffffff08 60%), #151823;
+  box-shadow: inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff14, 0 18px 40px #0009;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s;
+}
+.reseau::before { /* lueur colorée propre à chaque carte */
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  filter: blur(30px); opacity: .5; pointer-events: none;
+}
+.reseau-insta::before { background: #ffb35c; }
+.reseau-tiktok::before { background: #5ce1ff; }
+.reseau:active { transform: scale(.98); }
+.reseau:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 3px; }
+
+.reseau-texte { position: relative; display: grid; gap: 4px; min-width: 0; }
+.reseau-type { font: 600 10px/1 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #aab3c4; }
+.reseau-nom { font: 700 20px/1.15 "Helvetica Neue", "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere; }
+.reseau-aller {
+  justify-self: start; margin-top: 8px; padding: 7px 14px; border-radius: 999px;
+  font: 700 12px/1 ui-monospace, monospace; letter-spacing: .06em;
+  color: #0e1018; background: linear-gradient(180deg, #ffffff, #d7dce5);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 6px #0006;
+}
+
+/* Polaroïd : photo au flash, légende manuscrite */
+.polaroid {
+  position: relative; width: 92px; padding: 7px 7px 0; rotate: -7deg;
+  background: #f6f3ea; border-radius: 3px;
+  box-shadow: 0 10px 20px #000a;
+}
+.polaroid-photo {
+  display: block; aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 68% 30%, #fff 0 4%, #fff8 9%, transparent 26%),
+    radial-gradient(70% 60% at 30% 85%, #2b1d3f, transparent 70%),
+    linear-gradient(165deg, #ffcf86, #ff7a6b 45%, #6c3a8f);
+}
+.polaroid-legende { display: block; padding: 5px 0 7px; text-align: center; font: italic 10px/1 "Comic Sans MS", "Segoe Print", cursive; color: #555; }
+
+/* Petit écran vidéo : balayage, REC qui clignote, lecture */
+.video {
+  position: relative; width: 104px; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(#0000 0 2px, #0004 2px 3px),
+    radial-gradient(60% 40% at 60% 30%, #9be7ff55, transparent 70%),
+    linear-gradient(170deg, #2f5f78, #172634 60%, #0b1118);
+  box-shadow: 0 0 0 3px #0b0d12, 0 0 0 4px #ffffff22, 0 10px 20px #000a;
+  font: 700 10px/1 ui-monospace, monospace; color: #f2f5fa; text-shadow: 0 1px 2px #000;
+}
+.video-rec { position: absolute; top: 8px; left: 8px; color: #ff4a3d; animation: video-clignote 1s steps(2) infinite; }
+.video-temps { position: absolute; bottom: 8px; right: 8px; }
+.video-lecture {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px;
+  font-size: 15px; background: #ffffff2e; box-shadow: inset 0 0 0 1px #ffffff55;
+}
+@keyframes video-clignote { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .video-rec { animation: none; }
+  .reseau { transition: none; }
+}
+@media (max-height: 640px) {
+  .reseau { min-height: 140px; padding-block: 14px; }
+  .polaroid { width: 78px; }
+  .video { width: 88px; }
+}

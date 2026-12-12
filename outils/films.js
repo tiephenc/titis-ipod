@@ -1,4 +1,4 @@
-// Lecture du flux RSS public de Letterboxd : derniers films vus (texte uniquement).
+// Lecture du flux RSS public de Letterboxd : derniers films vus, avec leur affiche.
 
 const ENTITES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
@@ -22,6 +22,12 @@ function champ(item, nom) {
   return m ? texte(m[1]) : null;
 }
 
+// Affiche : première image de la description, seulement depuis le site d'images de Letterboxd.
+function affiche(item) {
+  const m = /<description>[\s\S]*?<img src="(https:\/\/a\.ltrbxd\.com\/[^"\s]+)"/.exec(item);
+  return m ? texte(m[1]) : "";
+}
+
 export function lireFlux(xml, max = 5) {
   const films = [];
   for (const item of String(xml).split("<item>").slice(1)) {
@@ -34,6 +40,7 @@ export function lireFlux(xml, max = 5) {
       note: note == null || note === "" ? null : Number(note),
       vuLe: champ(item, "letterboxd:watchedDate") ?? "",
       lien: champ(item, "link") ?? "",
+      affiche: affiche(item),
     });
     if (films.length >= max) break;
   }

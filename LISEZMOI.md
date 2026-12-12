@@ -5,8 +5,8 @@ Mon site perso, lien de la bio Instagram, qui remplace mon Linktree. C'est un fi
 | Objet | Adresse | Mène à |
 |---|---|---|
 | iPod | `#ipod` | mes 7 playlists Spotify |
-| Caméscope | `#camescope` | CAMERA → Instagram @flashedbytiti, PLAY → TikTok @tiephen_ |
-| Télé | `#tele` | onglet films : mes 5 derniers films notés (Letterboxd) ; onglet séries : mes 5 dernières séries (Bingers @titii) |
+| Insta · TikTok | `#camescope` | deux grandes cartes : un polaroïd vers Instagram @flashedbytiti, un petit écran vidéo vers TikTok @tiephen_ |
+| Films & séries | `#tele` | en affiches : le dernier vu en grand, les quatre d'avant en petit ; onglet films (Letterboxd, avec notes), onglet séries (Bingers @titii). Les affiches viennent des flux, hotlinkées sans referrer |
 | Téléphone à clapet | `#telephone` | répertoire de mes comptes, et un petit mot dans mes DM Instagram (@tiephen_) |
 | Blog | `#blog` | mes textes |
 

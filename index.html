@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/fil.css">
   <link rel="stylesheet" href="css/ipod.css">
-  <link rel="stylesheet" href="css/camescope.css">
-  <link rel="stylesheet" href="css/tele.css">
+  <link rel="stylesheet" href="css/reseaux.css">
+  <link rel="stylesheet" href="css/affiches.css">
   <link rel="stylesheet" href="css/telephone.css">
   <link rel="stylesheet" href="css/blog.css">
   <link rel="stylesheet" href="css/contact.css">
@@ -130,65 +130,37 @@
       </div>
     </section>
 
-    <section class="objet ecran-fil" id="camescope" data-nom="insta · tiktok" aria-label="Caméscope : Instagram et TikTok" data-mode="camera">
-      <div class="cam">
-        <div class="cam-volet">
-          <div class="cam-ecran">
-            <div class="cam-image" aria-hidden="true"></div>
-            <p class="cam-haut"><span class="cam-rec-txt">● REC</span><span class="cam-play-txt">▶ PLAY</span><span class="cam-pile" aria-hidden="true"></span></p>
-            <p class="cam-nom">flashedbytiti</p>
-            <p class="cam-bas"><span class="cam-heure"></span><span class="cam-bande">0:00:00</span></p>
-          </div>
-          <span class="cam-charniere" aria-hidden="true"></span>
-        </div>
-        <div class="cam-corps">
-          <span class="cam-poignee" aria-hidden="true"></span>
-          <div class="cam-objectif" aria-hidden="true"><span></span></div>
-          <span class="cam-voyant" aria-hidden="true"></span>
-          <p class="cam-marque" aria-hidden="true">titi·cam <small>digital 8 · 20x zoom</small></p>
-          <div class="cam-commandes">
-            <div class="cam-molette" tabindex="0" role="slider" aria-label="Molette de mode"
-                 aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Camera : Instagram">
-              <span class="cam-cran cam-cran-camera">CAMERA</span>
-              <span class="cam-bouton-molette" aria-hidden="true"></span>
-              <span class="cam-cran cam-cran-play">PLAY</span>
-            </div>
-            <button class="cam-rec" type="button" aria-label="Ouvrir Instagram"><span class="cam-rec-label">REC</span><span class="cam-play-label">▶</span></button>
-          </div>
-          <span class="cam-grip" aria-hidden="true"></span>
-        </div>
-        <p class="cam-aide">turn the dial · press the red button</p>
+    <section class="objet ecran-fil" id="camescope" data-nom="insta · tiktok" aria-label="Instagram et TikTok">
+      <div class="reseaux">
+        <p class="reseaux-titre">find me here</p>
+        <a class="reseau reseau-insta" href="https://www.instagram.com/flashedbytiti">
+          <span class="polaroid" aria-hidden="true"><span class="polaroid-photo"></span><span class="polaroid-legende">flashed by titi</span></span>
+          <span class="reseau-texte">
+            <span class="reseau-type">photos · instagram</span>
+            <span class="reseau-nom">@flashedbytiti</span>
+            <span class="reseau-aller">open ↗</span>
+          </span>
+        </a>
+        <a class="reseau reseau-tiktok" href="https://www.tiktok.com/@tiephen_">
+          <span class="video" aria-hidden="true"><span class="video-rec">● REC</span><span class="video-lecture">▶</span><span class="video-temps">00:15</span></span>
+          <span class="reseau-texte">
+            <span class="reseau-type">videos · tiktok</span>
+            <span class="reseau-nom">@tiephen_</span>
+            <span class="reseau-aller">open ↗</span>
+          </span>
+        </a>
       </div>
     </section>
 
-    <section class="objet ecran-fil" id="tele" data-nom="films &amp; series" aria-label="Télé : films et séries">
-      <div class="tv">
-        <div class="tv-antenne" aria-hidden="true"></div>
-        <div class="tv-boite">
-          <div class="tv-ecran">
-            <div class="tv-onglets" role="tablist" aria-label="Chaînes">
-              <button class="tv-onglet" type="button" role="tab" id="onglet-films" aria-controls="page-films" aria-selected="true" data-chaine="0"><span>CH1</span> films</button>
-              <button class="tv-onglet" type="button" role="tab" id="onglet-series" aria-controls="page-series" aria-selected="false" tabindex="-1" data-chaine="1"><span>CH2</span> séries</button>
-            </div>
-            <div class="ttx" id="page-films" role="tabpanel" aria-labelledby="onglet-films">
-              <p class="ttx-bandeau ttx-jaune">last watched</p>
-              <ol class="ttx-films"></ol>
-            </div>
-            <div class="ttx" id="page-series" role="tabpanel" aria-labelledby="onglet-series" hidden>
-              <p class="ttx-bandeau ttx-cyan">what i'm watching</p>
-              <ol class="ttx-films ttx-series"></ol>
-            </div>
-            <span class="tv-neige-couche" aria-hidden="true"></span>
-          </div>
-          <div class="tv-bas">
-            <span class="tv-hp" aria-hidden="true"></span>
-            <span class="tv-marque" aria-hidden="true">titi·vision</span>
-            <span class="tv-voyant" aria-hidden="true"></span>
-            <a class="tv-ouvrir" href="https://letterboxd.com/t1ephen/">open letterboxd ↗</a>
-          </div>
+    <section class="objet ecran-fil" id="tele" data-nom="films &amp; series" aria-label="Films et séries">
+      <div class="affiches">
+        <div class="affiches-onglets" role="tablist" aria-label="Films ou séries">
+          <button class="affiches-onglet" type="button" role="tab" id="onglet-films" aria-controls="page-films" aria-selected="true">films</button>
+          <button class="affiches-onglet" type="button" role="tab" id="onglet-series" aria-controls="page-series" aria-selected="false" tabindex="-1">series</button>
         </div>
-        <span class="tv-pieds" aria-hidden="true"></span>
-        <p class="tv-aide">tap a film · switch channel up top</p>
+        <div class="affiches-page" id="page-films" role="tabpanel" aria-labelledby="onglet-films"></div>
+        <div class="affiches-page" id="page-series" role="tabpanel" aria-labelledby="onglet-series" hidden></div>
+        <a class="affiches-ouvrir" href="https://letterboxd.com/t1ephen/">all my films on letterboxd ↗</a>
       </div>
     </section>
 

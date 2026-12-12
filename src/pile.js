@@ -1,5 +1,5 @@
-// Accueil en pile de cartes : la carte pro en haut, puis une carte par objet.
-// Toucher une carte déplie l'objet en plein écran ; « cards » ou un glissement vers le bas le range.
+// Accueil : la carte pro, l'iPod jouable sur place, puis une galerie de musée des autres objets.
+// Toucher une pièce la déplie en plein écran ; « ‹ back » ou un glissement vers le bas la range.
 
 export const OBJETS = ["ipod", "camescope", "tele", "telephone", "blog"];
 
@@ -17,7 +17,7 @@ export function estGlissementFermeture(dy, dx) {
 const ARRONDI = "20px";
 
 export function demarrerPile() {
-  const cartes = [...document.querySelectorAll(".carte[data-objet]")];
+  const cartes = [...document.querySelectorAll(".piece[data-objet]")];
   const barre = document.querySelector(".barre-objet");
   const nom = barre.querySelector(".barre-nom");
   const retour = barre.querySelector(".barre-retour");
@@ -37,6 +37,11 @@ export function demarrerPile() {
   }
 
   function afficher(id, anime = true) {
+    if (id === "ipod") { // l'iPod vit sur l'accueil
+      masquer();
+      section(id).scrollIntoView({ behavior: anime && !reduit.matches ? "smooth" : "instant", block: "center" });
+      return;
+    }
     if (ouvert === id) return;
     if (ouvert) section(ouvert).classList.remove("ouvert");
     const depart = anime && decoupe(id);
@@ -120,7 +125,45 @@ export function demarrerPile() {
   });
   barre.addEventListener("pointercancel", () => { depart = null; });
 
+  // L'intro de l'iPod démarre quand on le voit vraiment.
+  new IntersectionObserver((entrees) => {
+    if (entrees.some((e) => e.isIntersecting) && !ouvert) {
+      document.dispatchEvent(new CustomEvent("objet-visible", { detail: { id: "ipod" } }));
+    }
+  }, { threshold: 0.5 }).observe(section("ipod"));
+
+  demarrerMusee(cartes, reduit);
+
   // Lien direct vers un objet (#blog) : il s'ouvre tout de suite, sans animation.
   const initial = objetDepuisAdresse(location.hash);
   if (initial) afficher(initial, false);
+}
+
+/** Galerie : la pièce au centre est éclairée, les points et les flèches suivent. */
+function demarrerMusee(pieces, reduit) {
+  const salle = document.querySelector(".musee-salle");
+  const points = [...document.querySelectorAll(".musee-points i")];
+  const prec = document.querySelector(".musee-prec");
+  const suiv = document.querySelector(".musee-suiv");
+  let actuelle = 0;
+
+  const marquer = (i) => {
+    actuelle = i;
+    pieces.forEach((p, n) => p.classList.toggle("en-vue", n === i));
+    points.forEach((p, n) => p.classList.toggle("actif", n === i));
+    prec.disabled = i === 0;
+    suiv.disabled = i === pieces.length - 1;
+  };
+  const obs = new IntersectionObserver((entrees) => {
+    for (const e of entrees) if (e.isIntersecting) marquer(pieces.indexOf(e.target));
+  }, { root: salle, threshold: 0.7 });
+  pieces.forEach((p) => obs.observe(p));
+
+  const aller = (i) => {
+    const p = pieces[Math.max(0, Math.min(pieces.length - 1, i))];
+    salle.scrollTo({ left: p.offsetLeft - (salle.clientWidth - p.offsetWidth) / 2, behavior: reduit.matches ? "instant" : "smooth" });
+  };
+  prec.addEventListener("click", () => aller(actuelle - 1));
+  suiv.addEventListener("click", () => aller(actuelle + 1));
+  marquer(0);
 }

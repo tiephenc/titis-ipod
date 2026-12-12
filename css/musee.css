@@ -1,0 +1,134 @@
+/* Galerie de musée : une salle sombre, une pièce par objet, chacune avec sa mise en scène. */
+
+.musee {
+  margin: 0 -14px;
+  padding: 18px 0 10px;
+  background:
+    linear-gradient(180deg, transparent 0 66%, #1a1714 66.2%, #0e0c0a), /* le sol */
+    linear-gradient(180deg, #1b1c22, #15161b);                           /* le mur */
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 18px 40px #0009;
+  overflow: hidden;
+}
+.musee-titre {
+  margin: 0 18px 6px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: #9aa3b2; font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+}
+.univers-son { min-width: 44px; min-height: 44px; font-size: 16px; border-radius: 22px; }
+
+.musee-salle {
+  display: flex; gap: 4px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0 12%;
+  scrollbar-width: none;
+}
+.musee-salle::-webkit-scrollbar { display: none; }
+
+.piece {
+  flex: 0 0 76%;
+  scroll-snap-align: center;
+  display: grid; justify-items: center; gap: 12px;
+  padding-bottom: 6px;
+  color: inherit; text-decoration: none;
+  transform: scale(.84); opacity: .45;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1), opacity .35s;
+}
+.piece.en-vue { transform: none; opacity: 1; }
+
+.piece-scene {
+  width: 100%; height: 300px;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+}
+.piece-lumiere { /* faisceau du projecteur */
+  position: absolute; inset: 0 0 0 0; pointer-events: none;
+  background: linear-gradient(180deg, #fff6dc30, #fff6dc08 70%, transparent);
+  clip-path: polygon(44% 0, 56% 0, 92% 100%, 8% 100%);
+  opacity: 0; transition: opacity .5s;
+}
+.piece.en-vue .piece-lumiere { opacity: 1; }
+.piece-lumiere::before { /* le projecteur */
+  content: ""; position: absolute; left: 50%; top: 0; translate: -50% 0;
+  width: 26px; height: 8px; border-radius: 0 0 6px 6px; background: #2c2e35;
+}
+.piece-oeuvre { position: relative; z-index: 1; display: grid; place-items: center; }
+.piece-oeuvre svg { width: 130px; height: auto; display: block; filter: drop-shadow(0 12px 14px #000b); }
+.piece-support { position: relative; z-index: 1; }
+
+/* N°2 : sur une colonne blanche */
+.piece-colonne .piece-support {
+  width: 120px; height: 110px;
+  background: linear-gradient(90deg, #9da1a9, #eceef1 38%, #c9ccd2 62%, #8c9098);
+  box-shadow: 0 -6px 0 -1px #f4f5f7, 0 14px 18px #0009;
+}
+
+/* N°3 : sur un meuble bas en bois, lumière chaude */
+.piece-console .piece-lumiere { background: linear-gradient(180deg, #ffc98038, #ffc9800a 70%, transparent); }
+.piece-console .piece-oeuvre svg { width: 150px; }
+.piece-console .piece-support {
+  width: 210px; height: 58px; border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 49.5%, #3b2412 49.5% 50.5%, transparent 50.5%),
+    linear-gradient(180deg, #8a5a32, #5e3b1f 60%, #452a15);
+  box-shadow: inset 0 2px 0 #b07a4a, 0 14px 18px #0009;
+}
+
+/* N°4 : sous une vitrine en verre, sur un socle noir */
+.piece-vitrine .piece-oeuvre {
+  padding: 22px 26px 10px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(115deg, #ffffff2e, #ffffff08 35%, #ffffff05 60%, #ffffff1c);
+  box-shadow: inset 0 0 0 1px #ffffff40, inset 0 1px 0 #ffffff80;
+}
+.piece-vitrine .piece-oeuvre svg { width: 110px; }
+.piece-vitrine .piece-support {
+  width: 168px; height: 70px;
+  background: linear-gradient(180deg, #2a2b30, #111114);
+  box-shadow: inset 0 1px 0 #ffffff26, 0 14px 18px #0009;
+}
+
+/* N°5 : accroché au mur comme un tableau */
+.piece-tableau .piece-scene { justify-content: center; padding-bottom: 60px; }
+.piece-tableau .piece-lumiere { clip-path: polygon(30% 0, 70% 0, 86% 70%, 14% 70%); }
+.piece-tableau .piece-lumiere::before { width: 90px; height: 6px; top: 26px; border-radius: 3px; background: linear-gradient(#cfc4a8, #8f846a); box-shadow: 0 4px 10px #fff3d066; }
+.piece-tableau .piece-oeuvre {
+  margin-top: 30px;
+  padding: 16px 20px;
+  background: radial-gradient(circle at 30% 20%, #dfe8f2, #b7c4d4);
+  box-shadow: 0 0 0 8px #c3ab78, 0 0 0 10px #7d6338, 0 18px 24px #000c;
+}
+.piece-tableau .piece-oeuvre svg { width: 96px; filter: none; }
+
+/* Cartel du musée */
+.cartel {
+  width: min(250px, 100%);
+  display: grid; gap: 2px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  color: #26231e;
+  background: #f1ede4;
+  box-shadow: 0 6px 14px #0008;
+  font: 12px/1.35 Georgia, "Times New Roman", serif;
+  text-align: left;
+}
+.cartel-titre { font-weight: 700; font-size: 13px; }
+.cartel-sous { color: #5d574c; font-style: italic; }
+.cartel-entrer { margin-top: 4px; font: 600 10px/1 ui-monospace, monospace; letter-spacing: .1em; color: #8a6a2c; opacity: 0; transition: opacity .3s; }
+.piece.en-vue .cartel-entrer { opacity: 1; }
+
+.musee-nav { display: flex; justify-content: center; align-items: center; gap: 18px; padding-top: 10px; }
+.musee-nav button {
+  width: 44px; height: 44px; border-radius: 50%;
+  color: #eef2f8; font-size: 22px;
+  background: #ffffff14; box-shadow: inset 0 1px 0 #ffffff30;
+}
+.musee-nav button:disabled { opacity: .3; cursor: default; }
+.musee-points { display: flex; gap: 6px; }
+.musee-points i { width: 6px; height: 6px; border-radius: 3px; background: #ffffff44; transition: width .25s, background .25s; }
+.musee-points i.actif { width: 18px; background: #f1ede4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece, .piece-lumiere, .cartel-entrer { transition: none; }
+}

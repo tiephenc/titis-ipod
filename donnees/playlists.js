@@ -9,9 +9,22 @@ export default [
     "lien": "https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK",
     "appli": "spotify:playlist:47DaawN6lV9FMlPZS1AlAK",
     "apercu": {
-      "titres": 0,
-      "dureeMs": 0,
-      "artistes": []
+      "titres": 12,
+      "dureeMs": 2362989,
+      "artistes": [
+        "Joji",
+        "Radiohead",
+        "SAINT KID",
+        "The Marías",
+        "BADBADNOTGOOD",
+        "Samuel T. Herring",
+        "The Kid LAROI",
+        "Dalí",
+        "Chezile",
+        "B.B. Jacques",
+        "Laylow",
+        "chiello"
+      ]
     }
   },
   {
@@ -23,9 +36,21 @@ export default [
     "lien": "https://open.spotify.com/playlist/5FETeKWvnKD7D904Xyvvmt",
     "appli": "spotify:playlist:5FETeKWvnKD7D904Xyvvmt",
     "apercu": {
-      "titres": 0,
-      "dureeMs": 0,
-      "artistes": []
+      "titres": 8,
+      "dureeMs": 1662134,
+      "artistes": [
+        "Ino Casablanca",
+        "Rambo goyard",
+        "Don Toliver",
+        "Makala",
+        "Draganov",
+        "Tiakola",
+        "J9ueve",
+        "Khali",
+        "135",
+        "Adelmark",
+        "Alphonse"
+      ]
     }
   },
   {
@@ -37,9 +62,24 @@ export default [
     "lien": "https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS",
     "appli": "spotify:playlist:6pgz9pxIAyxbFN8zY388WS",
     "apercu": {
-      "titres": 0,
-      "dureeMs": 0,
-      "artistes": []
+      "titres": 10,
+      "dureeMs": 1897564,
+      "artistes": [
+        "Drake",
+        "Chris Brown",
+        "Luidji",
+        "Krisy",
+        "Daniel Caesar",
+        "Kali Uchis",
+        "Brent Faiyaz",
+        "Sonder",
+        "BLK ODYSSY",
+        "James Robinson",
+        "Planet Giza",
+        "Merges",
+        "Kaelin Ellis",
+        "Khamari"
+      ]
     }
   },
   {
@@ -51,15 +91,27 @@ export default [
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "appli": "spotify:playlist:3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 5,
-      "dureeMs": 856748,
+      "titres": 17,
+      "dureeMs": 3172312,
       "artistes": [
+        "Laylow",
+        "F3miii",
+        "A$AP Rocky",
+        "Bee Gees",
         "Blaxian",
         "MAYLIE",
         "The Neighbourhood",
-        "Laylow",
         "snuggle",
-        "F3miii"
+        "Luther",
+        "Makala",
+        "La Fève",
+        "DAKEEZ",
+        "Yebba",
+        "Childish Gambino",
+        "Karmen",
+        "Folie's",
+        "Zed",
+        "Green Montana"
       ]
     }
   },
@@ -72,14 +124,24 @@ export default [
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "appli": "spotify:playlist:3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
-      "titres": 3,
-      "dureeMs": 587167,
+      "titres": 12,
+      "dureeMs": 1977946,
       "artistes": [
-        "Laylow",
-        "B.B. Jacques",
         "Jolagreen23",
+        "Jewel Usain",
+        "Acchi Mello",
+        "Moji x Sboy",
+        "B.B. Jacques",
+        "SDM",
+        "Laylow",
         "TH",
-        "snuggle"
+        "COLORS",
+        "Makala",
+        "Don Toliver",
+        "Ninho",
+        "La Fève",
+        "Dinos",
+        "Zed"
       ]
     }
   },
@@ -92,15 +154,17 @@ export default [
     "lien": "https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV",
     "appli": "spotify:playlist:2hPGv8EQKgiVI0o7cBWfUV",
     "apercu": {
-      "titres": 3,
-      "dureeMs": 748406,
+      "titres": 5,
+      "dureeMs": 1182126,
       "artistes": [
         "Ralph Castelli",
+        "Grimes",
         "Kali Uchis",
         "Tyler",
         "The Creator",
         "Bootsy Collins",
-        "Aphex Twin"
+        "Aphex Twin",
+        "SiR"
       ]
     }
   },
@@ -113,14 +177,29 @@ export default [
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "appli": "spotify:playlist:67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 6,
-      "dureeMs": 1402822,
+      "titres": 22,
+      "dureeMs": 4363789,
       "artistes": [
+        "Steve Lacy",
         "Leon Thomas",
+        "Frank Ocean",
         "Crumley",
         "ODIE",
         "MOIO",
-        "Q Marsden"
+        "Q Marsden",
+        "MAYOR",
+        "4batz",
+        "The American Dawn",
+        "sombr",
+        "girl in red",
+        "Fousheé",
+        "The Kid LAROI",
+        "Luidji",
+        "Folie's",
+        "disiz",
+        "Theodora",
+        "Kendrick Lamar",
+        "SZA"
       ]
     }
   }

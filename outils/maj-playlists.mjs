@@ -48,11 +48,20 @@ async function traiter(e) {
 }
 
 const entrees = lireListe(await readFile(chemin("playlists.txt"), "utf8"));
+// Aperçus déjà connus : gardés si Spotify ne répond pas cette fois-ci.
+let anciens = [];
+try { anciens = (await import(new URL("../donnees/playlists.js?" + Date.now(), import.meta.url))).default; } catch {}
+const ancienApercu = (id) => anciens.find((a) => a.id === id)?.apercu ?? null;
+let apercusManquants = 0;
 const resultats = [];
 let echecs = 0;
 for (const e of entrees) {
   try {
     const p = await traiter(e);
+    if (!p.apercu) {
+      apercusManquants++;
+      p.apercu = ancienApercu(p.id);
+    }
     resultats.push(p);
     console.log(`✓ ${p.titre}` + (p.apercu ? ` (${p.apercu.titres} titres)` : " (aperçu indisponible)"));
   } catch (err) {
@@ -79,3 +88,7 @@ await writeFile(
     "export default " + JSON.stringify(donnees, null, 2) + ";\n"
 );
 console.log(`${resultats.length} playlists écrites.`);
+if (apercusManquants) {
+  console.log(`⚠ ${apercusManquants} aperçu(s) illisible(s) : les précédents sont conservés. Spotify a peut-être changé sa page.`);
+  process.exitCode = 2;
+}

@@ -105,7 +105,7 @@ export default [
   {
     "id": "67rSzaC2oJiR7MSdfzB3ia",
     "titre": "sad as hell but you're trying to feel better so you put on happy-ish songs but they remind you of her",
-    "titreSpotify": "triste mais t'essaie d'aller mieux dcp tu mets des sons un peu joyeux mais ça te rappelle cette fill",
+    "titreSpotify": "triste de fou mais t'essaie d'aller mieux dcp tu mets des sons un peu joyeux mais ça te rappelle ell",
     "humeur": "u think she's still thinking ab me?",
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",

@@ -2,8 +2,8 @@
 // Spotify ne classe pas les albums : on les déduit des morceaux les plus écoutés,
 // chaque morceau comptant d'autant plus qu'il est haut dans le classement.
 
-const MAX_ARTISTES = 8;
-const MAX_ALBUMS = 8;
+const MAX_ARTISTES = 5;
+const MAX_ALBUMS = 5;
 const lienSpotify = (o) => {
   const u = o?.external_urls?.spotify ?? "";
   return u.startsWith("https://open.spotify.com/") ? u : "";

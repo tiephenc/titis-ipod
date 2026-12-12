@@ -22,7 +22,7 @@ test("albums déduits des morceaux : les plus présents et les mieux classés d'
 
 test("limites et données incomplètes", () => {
   const beaucoup = Array.from({ length: 20 }, (_, i) => artiste(`n${i}`));
-  assert.equal(lireTops({ artistes: beaucoup, morceaux: [] }).artistes.length, 8);
+  assert.equal(lireTops({ artistes: beaucoup, morceaux: [] }).artistes.length, 5);
   const sansImage = { name: "z", images: [], external_urls: { spotify: "https://open.spotify.com/artist/z" } };
   assert.equal(lireTops({ artistes: [sansImage], morceaux: [] }).artistes[0].image, "");
   const piege = { name: "p", images: [], external_urls: { spotify: "javascript:alert(1)" } };

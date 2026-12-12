@@ -121,9 +121,7 @@ function montrerClassement(type) {
     }
     li.append(rang, img, texte);
   }, (i) => {
-    const e = elements[i];
-    annoncer(`Ouverture de Spotify : ${e.nom ?? e.titre}`);
-    ouvrirPlaylist(e);
+    ouvrirAvecChargement(elements[i], "classement");
   });
   montrerVue("classement");
   annoncer(`${TITRES_TOPS[type]} : ${elements.length} éléments. Tournez la molette, appuyez pour écouter.`);
@@ -142,8 +140,7 @@ function montrerAnnee() {
   annoncer(`Album of my year : ${a.titre}, ${a.artiste}. Appuyez pour écouter sur Spotify.`);
 }
 function ecouterAnnee() {
-  annoncer(`Ouverture de Spotify : ${tops.albumAnnee.titre}`);
-  ouvrirPlaylist(tops.albumAnnee);
+  ouvrirAvecChargement(tops.albumAnnee, "annee");
 }
 $(".vue-annee").addEventListener("click", ecouterAnnee);
 
@@ -230,23 +227,45 @@ function montrerApercu(recommande = false) {
   retour();
 }
 
+// Écran de chargement commun : playlists, tops et album de l'année.
 let minuterieOuverture;
-function lancerOuverture() {
-  if (!garde.ouvert()) return;
+let origineOuverture = null; // vue où revenir ; null : l'aperçu de la playlist
+function demarrerChargement(cible) {
   montrerVue("ouverture");
   vueApercu.classList.add("ouverture");
   $(".chargement").hidden = false;
-  annoncer("Ouverture de Spotify…");
+  annoncer("Great choice! Ouverture de Spotify…");
   retour();
-  const p = playlists[index];
-  minuterieOuverture = setTimeout(() => ouvrirPlaylist(p), reduit.matches ? 200 : 850);
+  minuterieOuverture = setTimeout(() => ouvrirPlaylist(cible), reduit.matches ? 200 : 850);
+}
+function lancerOuverture() {
+  if (!garde.ouvert()) return;
+  origineOuverture = null;
+  demarrerChargement(playlists[index]);
+}
+function ouvrirAvecChargement(e, origine) {
+  origineOuverture = origine;
+  $(".apercu-reco").hidden = true;
+  const img = $(".apercu-pochette");
+  img.src = e.image || "";
+  img.alt = `${e.artiste === undefined ? "Photo" : "Pochette"} : ${e.nom ?? e.titre}`;
+  $(".apercu-titre").textContent = e.nom ?? e.titre;
+  $(".apercu-stats").textContent = e.artiste ?? "";
+  $(".apercu-artistes").textContent = "";
+  demarrerChargement(e);
+}
+function quitterOuverture() {
+  clearTimeout(minuterieOuverture);
+  vueApercu.classList.remove("ouverture");
+  $(".chargement").hidden = true;
+  if (origineOuverture) montrerVue(origineOuverture);
+  else montrerApercu();
 }
 
-// Retour sur la page après Spotify : on retrouve l'aperçu.
+// Retour sur la page après Spotify : on retrouve l'écran d'où l'on venait.
 function revenir() {
   if (vue !== "ouverture" || document.visibilityState !== "visible") return;
-  clearTimeout(minuterieOuverture);
-  montrerApercu();
+  quitterOuverture();
 }
 document.addEventListener("visibilitychange", () => setTimeout(revenir, 1200));
 addEventListener("pageshow", (e) => { if (e.persisted) revenir(); });
@@ -268,7 +287,7 @@ function avancer(sens) {
 }
 
 function menu() {
-  if (vue === "ouverture") { clearTimeout(minuterieOuverture); return montrerApercu(); }
+  if (vue === "ouverture") return quitterOuverture();
   if (vue === "apercu") return montrerVue("carrousel");
   if (vue === "carrousel") { montrerVue("menu"); annoncer("Menu : playlists, humeurs, tops."); return; }
   if (vue === "menu") return montrerVue("carrousel");

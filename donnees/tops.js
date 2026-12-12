@@ -2,9 +2,9 @@
 export default {
   "artistes": [
     {
-      "nom": "Josman",
-      "image": "https://i.scdn.co/image/ab6761610000517411619b1b0aedbf3c53490371",
-      "lien": "https://open.spotify.com/artist/6dbdXbyAWk2qx8Qttw0knR"
+      "nom": "Laylow",
+      "image": "https://i.scdn.co/image/ab676161000051746c24b76184c6dc8f56a67af2",
+      "lien": "https://open.spotify.com/artist/0LnhY2fzptb0QEs5Q5gM7S"
     },
     {
       "nom": "Folie's",
@@ -12,19 +12,19 @@ export default {
       "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     },
     {
-      "nom": "Laylow",
-      "image": "https://i.scdn.co/image/ab676161000051746c24b76184c6dc8f56a67af2",
-      "lien": "https://open.spotify.com/artist/0LnhY2fzptb0QEs5Q5gM7S"
+      "nom": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
+      "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
-      "nom": "Surprise",
-      "image": "https://i.scdn.co/image/ab67616100005174488913f8f9b2eabc18dcc1d6",
-      "lien": "https://open.spotify.com/artist/0qvSqrreqXO98OunCDZN9r"
+      "nom": "Steve Lacy",
+      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
+      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
     },
     {
-      "nom": "Ino Casablanca",
-      "image": "https://i.scdn.co/image/ab67616100005174bb34f0d47449991b3072a70e",
-      "lien": "https://open.spotify.com/artist/5blvB6N3OACeH0gJL9BRqf"
+      "nom": "disiz",
+      "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
+      "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
     },
     {
       "nom": "Hamza",
@@ -32,23 +32,17 @@ export default {
       "lien": "https://open.spotify.com/artist/5gs4Sm2WQUkcGeikMcVHbh"
     },
     {
-      "nom": "Jewel Usain",
-      "image": "https://i.scdn.co/image/ab676161000051741501dc88ef5b3eb3ad8ed785",
-      "lien": "https://open.spotify.com/artist/24lRU7Y7ZWpVa3v23FZqS6"
+      "nom": "SiR",
+      "image": "https://i.scdn.co/image/ab676161000051748fad33ba0d5ff81d0c453ce9",
+      "lien": "https://open.spotify.com/artist/3QTDHixorJelOLxoxcjqGx"
     },
     {
-      "nom": "Ninho",
-      "image": "https://i.scdn.co/image/ab676161000051747844053470fa0a138eec6662",
-      "lien": "https://open.spotify.com/artist/6Te49r3A6f5BiIgBRxH7FH"
+      "nom": "Josman",
+      "image": "https://i.scdn.co/image/ab6761610000517411619b1b0aedbf3c53490371",
+      "lien": "https://open.spotify.com/artist/6dbdXbyAWk2qx8Qttw0knR"
     }
   ],
   "albums": [
-    {
-      "titre": "Divine",
-      "artiste": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616d00001e020ca869d9ac23016aeb22c3e0",
-      "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
-    },
     {
       "titre": "Intense",
       "artiste": "Laylow",
@@ -56,40 +50,46 @@ export default {
       "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
     },
     {
-      "titre": "Une pieuvre dans un seau",
-      "artiste": "Surprise",
-      "image": "https://i.scdn.co/image/ab67616d00001e02c6a69c902475311b5cac1c79",
-      "lien": "https://open.spotify.com/album/66rIBezGK9f65uVatgEoIy"
+      "titre": "Divine",
+      "artiste": "Folie's",
+      "image": "https://i.scdn.co/image/ab67616d00001e020ca869d9ac23016aeb22c3e0",
+      "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
     },
     {
-      "titre": "shelf",
-      "artiste": "Luther",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d675e259c34075326c668470",
-      "lien": "https://open.spotify.com/album/1KicOJNEbUvra2jXrkDMW8"
+      "titre": "NITROUS",
+      "artiste": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ad0dbb36cb180aab1a3e17ae",
+      "lien": "https://open.spotify.com/album/6S8YuuASEAxf41coi4TD1x"
     },
     {
-      "titre": "Hard To Imagine The Neighbourhood Ever Changing",
-      "artiste": "The Neighbourhood",
-      "image": "https://i.scdn.co/image/ab67616d00001e029b6ac98a52f62d5cb473da40",
-      "lien": "https://open.spotify.com/album/0ODLCdHBFVvKwJGeSfd1jy"
+      "titre": "Chasing Summer",
+      "artiste": "SiR",
+      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
+      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
-      "titre": "YAMOTO",
-      "artiste": "Makala",
-      "image": "https://i.scdn.co/image/ab67616d00001e02e0d3ea63693fe8e237f014cb",
-      "lien": "https://open.spotify.com/album/0EjCJLiU0XitcOncE1ZCdk"
+      "titre": "Coke Wave 3.5: Narcos",
+      "artiste": "French Montana, Max B",
+      "image": "https://i.scdn.co/image/ab67616d00001e024b6f94a3ba3eedaa1feb45b7",
+      "lien": "https://open.spotify.com/album/2YUs8GbMrKBcpGF7ElDHJE"
     },
     {
-      "titre": "FINIS-LES",
-      "artiste": "La Fève",
-      "image": "https://i.scdn.co/image/ab67616d00001e02b2957b37235fe14f724b033e",
-      "lien": "https://open.spotify.com/album/1hvfxqZg3KcDfAxSrB1XXv"
+      "titre": "HABIBTI (FOMO)",
+      "artiste": "Drake",
+      "image": "https://i.scdn.co/image/ab67616d00001e022685b70af798b4f272c00d8a",
+      "lien": "https://open.spotify.com/album/4gvyJRNQPBb1kOWqwZjUYI"
     },
     {
-      "titre": "HHHH²",
-      "artiste": "Josman",
-      "image": "https://i.scdn.co/image/ab67616d00001e024922fbb46eb2a36bd0aa239b",
-      "lien": "https://open.spotify.com/album/5StEA77WBVD37guZmDD87f"
+      "titre": "BLACKBIRD",
+      "artiste": "B.B. Jacques",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
+      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
+    },
+    {
+      "titre": "Oh yeah?",
+      "artiste": "Steve Lacy",
+      "image": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042",
+      "lien": "https://open.spotify.com/album/289GZwycrFReuNB706obBx"
     }
   ]
 };

@@ -27,7 +27,13 @@ const garde = creerGarde(450);
 
 let vue = "intro";
 let index = 0; // playlist sélectionnée
-let choixHumeur = 0; // ligne sélectionnée dans la liste des humeurs (n = « just let me browse »)
+// Réponses à « how do YOU feel? » : une par playlist qui a une humeur, puis « parcourir ».
+const PARCOURIR = "wtf just let me browse man";
+const reponses = [
+  ...playlists.flatMap((p, i) => (p.humeur ? [{ texte: p.humeur, playlist: i }] : [])),
+  { texte: PARCOURIR, playlist: null },
+];
+let choixHumeur = 0; // ligne sélectionnée dans la liste des réponses
 let son = false;
 try { son = localStorage.getItem("baladeur.son") === "1"; } catch {}
 
@@ -46,7 +52,7 @@ function montrerVue(nom) {
 function majMoletteAria() {
   const [valeur, max, texte] =
     vue === "humeurs"
-      ? [choixHumeur + 1, n + 1, ligneHumeur(choixHumeur)]
+      ? [choixHumeur + 1, reponses.length, reponses[choixHumeur].texte]
       : [index + 1, n, playlists[index].titre];
   molette.setAttribute("aria-valuemax", String(max));
   molette.setAttribute("aria-valuenow", String(valeur));
@@ -77,20 +83,19 @@ function finIntro() {
 }
 
 // ---------- 2. Humeurs ----------
-const ligneHumeur = (i) => (i < n ? playlists[i].humeur : "just let me browse");
-const lignes = [...playlists.keys(), n].map((i) => {
+const lignes = reponses.map((r, i) => {
   const li = document.createElement("li");
   li.id = `humeur-${i}`;
   li.role = "option";
-  li.textContent = ligneHumeur(i);
-  if (i === n) li.className = "parcourir";
+  li.textContent = r.texte;
+  if (r.playlist === null) li.className = "parcourir";
   li.addEventListener("click", () => { choisirLigne(i); validerHumeur(); });
   listeHumeurs.append(li);
   return li;
 });
 
 function choisirLigne(i) {
-  const j = borner(i, n + 1);
+  const j = borner(i, reponses.length);
   if (j === choixHumeur && lignes[j].getAttribute("aria-selected") === "true") return false;
   choixHumeur = j;
   lignes.forEach((li, k) => li.setAttribute("aria-selected", String(k === j)));
@@ -101,11 +106,12 @@ function choisirLigne(i) {
 }
 
 function validerHumeur() {
-  if (choixHumeur === n) {
+  const { playlist } = reponses[choixHumeur];
+  if (playlist === null) {
     montrerVue("carrousel");
     return;
   }
-  index = choixHumeur;
+  index = playlist;
   montrerVue("carrousel");
   montrerApercu(true);
 }

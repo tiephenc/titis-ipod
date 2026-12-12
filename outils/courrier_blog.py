@@ -116,6 +116,10 @@ def main():
                     print(f"✓ {nom}")
             else:
                 ignores += 1
+                de = parseaddr(str(msg.get("From", "")))[1].lower()
+                motif = ("authentification absente" if de == expediteur.lower()
+                         else "autre expéditeur")
+                print(f"✗ e-mail ignoré : {motif}")
             boite.store(num, "+FLAGS", "\\Seen")
 
     print(f"✓ {publies} texte(s) publié(s), {ignores} e-mail(s) ignoré(s)")

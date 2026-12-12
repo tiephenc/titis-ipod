@@ -2,7 +2,8 @@
 
 Seuls les e-mails envoyés depuis l'adresse de BLOG_EXPEDITEUR, et authentifiés
 (DMARC, ou DKIM du même domaine), sont publiés. L'objet devient le titre et le
-corps devient le texte. Tous les e-mails lus sont marqués comme lus.
+corps devient le texte. Chaque e-mail traité reçoit le libellé Gmail « blog-traite »,
+lu ou non : ouvrir la boîte dans Gmail ne bloque donc rien.
 
 Variables d'environnement (secrets GitHub) : BLOG_IMAP_USER, BLOG_IMAP_MOT_DE_PASSE,
 BLOG_EXPEDITEUR. Bibliothèque standard de Python uniquement.
@@ -88,6 +89,9 @@ def nom_fichier(date, titre, existants):
     return nom
 
 
+LIBELLE = "blog-traite"
+
+
 def main():
     utilisateur = os.environ.get("BLOG_IMAP_USER")
     mot_de_passe = os.environ.get("BLOG_IMAP_MOT_DE_PASSE")
@@ -102,7 +106,9 @@ def main():
     with imaplib.IMAP4_SSL("imap.gmail.com") as boite:
         boite.login(utilisateur, mot_de_passe)
         boite.select("INBOX")
-        _, donnees = boite.search(None, "UNSEEN")
+        # Lu ou non lu : seul compte le libellé posé une fois l'e-mail traité,
+        # pour qu'ouvrir la boîte dans Gmail ne bloque pas la publication.
+        _, donnees = boite.search(None, "X-GM-RAW", f'"-label:{LIBELLE}"')
         for num in donnees[0].split():
             _, morceaux = boite.fetch(num, "(BODY.PEEK[])")
             msg = message_from_bytes(morceaux[0][1], policy=policy.default)
@@ -120,6 +126,7 @@ def main():
                 motif = ("authentification absente" if de == expediteur.lower()
                          else "autre expéditeur")
                 print(f"✗ e-mail ignoré : {motif}")
+            boite.store(num, "+X-GM-LABELS", f"({LIBELLE})")
             boite.store(num, "+FLAGS", "\\Seen")
 
     print(f"✓ {publies} texte(s) publié(s), {ignores} e-mail(s) ignoré(s)")

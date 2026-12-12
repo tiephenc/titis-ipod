@@ -1,4 +1,4 @@
-// npm run tops : lit mes artistes et morceaux les plus écoutés sur Spotify (6 derniers mois)
+// npm run tops : lit mes artistes et morceaux les plus écoutés sur Spotify (4 dernières semaines, calculées par Spotify)
 // et écrit donnees/tops.js. Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET,
 // SPOTIFY_REFRESH_TOKEN (posés une fois par « npm run spotify:autoriser »).
 import { writeFile } from "node:fs/promises";
@@ -22,7 +22,7 @@ async function jetonAcces() {
 }
 
 async function page(acces, type, offset) {
-  const url = `https://api.spotify.com/v1/me/top/${type}?time_range=medium_term&limit=10&offset=${offset}`;
+  const url = `https://api.spotify.com/v1/me/top/${type}?time_range=short_term&limit=10&offset=${offset}`;
   for (let essai = 0; essai < 3; essai++) {
     const r = await fetch(url, { headers: { Authorization: `Bearer ${acces}` } });
     if (r.ok) return (await r.json()).items ?? [];

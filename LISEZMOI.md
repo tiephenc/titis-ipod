@@ -7,7 +7,7 @@ Mon site perso, lien de la bio Instagram, qui remplace mon Linktree. C'est un fi
 | iPod | `#ipod` | mes 7 playlists Spotify |
 | Caméscope | `#camescope` | CAMERA → Instagram @flashedbytiti, PLAY → TikTok @tiephen_ |
 | Télé | `#tele` | onglet films : mes 5 derniers films notés (Letterboxd) ; onglet séries : mes 5 dernières séries (Bingers @titii) |
-| Téléphone à clapet | `#telephone` | un petit mot dans mes DM Instagram (@tiephen_) |
+| Téléphone à clapet | `#telephone` | répertoire de mes comptes, et un petit mot dans mes DM Instagram (@tiephen_) |
 | Blog | `#blog` | mes textes |
 
 On peut partager un objet précis : `https://tiephenc.github.io/titis-ipod/#blog`.

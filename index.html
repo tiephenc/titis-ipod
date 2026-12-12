@@ -164,28 +164,34 @@
       </div>
     </section>
 
-    <section class="objet ecran-fil" id="telephone" data-nom="write me" aria-label="Téléphone : m'écrire">
+    <section class="objet ecran-fil" id="telephone" data-nom="contacts" aria-label="Téléphone : mes liens et m'écrire">
       <div class="tel">
         <div class="tel-haut">
           <button class="tel-ouvrir" type="button" aria-expanded="false" aria-label="Ouvrir le téléphone">
             <span class="tel-ext">
               <span class="tel-heure"></span>
-              <span class="tel-notif">✉ 1 new message</span>
+              <span class="tel-notif">☎ contacts · ✉ write me</span>
             </span>
             <span class="tel-tap">tap to open</span>
           </button>
           <div class="tel-interieur">
             <div class="tel-ecran">
-              <p class="tel-entete">New message · To: @tiephen_ (insta)</p>
-              <label class="visuellement-cache" for="tel-texte">Ton message</label>
-              <textarea id="tel-texte" class="tel-texte" placeholder="write something…" maxlength="2000"></textarea>
+              <div class="tel-vue tel-contacts">
+                <p class="tel-entete">Contacts</p>
+                <ul class="tel-liste" aria-label="Mes comptes"></ul>
+              </div>
+              <div class="tel-vue tel-message" hidden>
+                <p class="tel-entete">New message · To: @tiephen_ (insta)</p>
+                <label class="visuellement-cache" for="tel-texte">Ton message</label>
+                <textarea id="tel-texte" class="tel-texte" placeholder="write something…" maxlength="2000"></textarea>
+              </div>
               <p class="tel-note" aria-live="polite" hidden></p>
             </div>
           </div>
         </div>
         <div class="tel-bas"><div class="tel-pli">
           <div class="tel-actions">
-            <button class="tel-envoyer" type="button" aria-label="Envoyer en message privé Instagram">send</button>
+            <button class="tel-envoyer" type="button" aria-label="Écrire un message">write</button>
             <button class="tel-fermer" type="button" aria-label="Refermer le téléphone">end</button>
           </div>
           <div class="tel-touches" aria-hidden="true">
@@ -218,7 +224,7 @@
     <a href="#ipod" aria-label="music"><span>music</span></a>
     <a href="#camescope" aria-label="insta · tiktok"><span>insta · tiktok</span></a>
     <a href="#tele" aria-label="films &amp; series"><span>films &amp; series</span></a>
-    <a href="#telephone" aria-label="write me"><span>write me</span></a>
+    <a href="#telephone" aria-label="contacts"><span>contacts</span></a>
     <a href="#blog" aria-label="blog"><span>blog</span></a>
   </nav>
 

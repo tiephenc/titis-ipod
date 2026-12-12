@@ -1,45 +1,22 @@
-/* TITI'S IPOD — baladeur années 2000 « modernes » : laque, verre, reflets. */
+/* iPod (TITI'S IPOD), version sombre : laque noire, molette anthracite. */
 
-:root {
-  --page-haut: #e8edf8;
-  --page-bas: #b9c6e4;
-  --coque: #fbfbfd;
-  --coque-ombre: #c9cfdc;
+#ipod {
+  --coque: #141518;
   --ecran-fond: #0d1220;
   --argent-1: #f4f6fa;
   --argent-2: #b8c0cf;
-  --molette: #e9ecf2;
-  --molette-ombre: #c3c9d6;
-  --texte-molette: #8a93a6;
-  --accent: #3b82f6;
+  --molette: #2a2c31;
+  --texte-molette: #9aa0ab;
   --largeur: min(92vw, 380px);
-}
-
-* { box-sizing: border-box; }
-
-html, body { margin: 0; height: 100%; }
-
-body {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
   background:
-    radial-gradient(120% 60% at 50% 0%, #ffffffaa, transparent 60%),
-    linear-gradient(var(--page-haut), var(--page-bas));
-  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  color: #1b2233;
-  -webkit-tap-highlight-color: transparent;
-  overflow: hidden;
+    radial-gradient(90% 55% at 50% 0%, #3b3f5c, transparent 70%),
+    linear-gradient(#1d2030, #0b0c12);
 }
-
-button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- Coque ---------- */
 .baladeur {
   width: var(--largeur);
-  height: min(calc(100dvh - 24px), calc(var(--largeur) * 1.78));
+  height: min(var(--hauteur-objet), calc(var(--largeur) * 1.78));
   border-radius: 34px;
   padding: 14px 16px 18px;
   display: flex;
@@ -48,17 +25,16 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   gap: 10px;
   position: relative;
   background:
-    linear-gradient(115deg, #ffffffee 0%, transparent 38%),
-    radial-gradient(90% 50% at 85% 95%, #e9dcff99, transparent 70%),
-    radial-gradient(80% 45% at 10% 60%, #d3f1ff99, transparent 70%),
-    linear-gradient(160deg, var(--coque), #f1eff8 55%, #e4e3f0);
+    linear-gradient(115deg, #ffffff30 0%, #ffffff08 30%, transparent 31%),
+    radial-gradient(70% 40% at 80% 100%, #3a2f5a55, transparent 70%),
+    linear-gradient(160deg, #26282e, var(--coque) 45%, #0b0c0f);
   box-shadow:
-    inset 0 2px 0 #fff,
-    inset 0 -3px 6px var(--coque-ombre),
-    inset 0 0 0 1px #ffffff,
-    0 0 0 1px #aab3c6,
-    0 22px 40px -12px #3c4a7088,
-    0 4px 10px #3c4a7033;
+    inset 0 1px 0 #ffffff40,
+    inset 0 -3px 8px #000,
+    inset 0 0 0 1px #ffffff14,
+    0 0 0 1px #000,
+    0 22px 40px -12px #000c,
+    0 4px 10px #0008;
 }
 
 /* liseré irisé sur la tranche */
@@ -68,7 +44,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   inset: -2px;
   border-radius: 36px;
   padding: 2px;
-  background: linear-gradient(135deg, #c8f1ff, #e6d4ff, #ffd9ec, #d6fff0, #c8f1ff);
+  background: linear-gradient(135deg, #5b6170, #2a2d35, #6d6480, #2a2d35, #5b6170);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -80,8 +56,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   font-size: 11px;
   letter-spacing: .32em;
   font-weight: 700;
-  color: #b5bccb;
-  text-shadow: 0 1px 0 #fff, 0 -1px 0 #9aa3b588;
+  color: #5c616d;
+  text-shadow: 0 -1px 0 #000, 0 1px 0 #ffffff18;
 }
 
 /* ---------- Écran ---------- */
@@ -95,7 +71,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   display: flex;
   flex-direction: column;
   background: radial-gradient(130% 80% at 50% 110%, #1d2a4a, var(--ecran-fond) 70%);
-  box-shadow: 0 0 0 3px #1a1f2b, 0 0 0 5px #d5dae4, inset 0 0 18px #000c;
+  box-shadow: 0 0 0 3px #000, 0 0 0 4px #3a3d45, inset 0 0 18px #000c;
   color: #eef3ff;
 }
 
@@ -257,7 +233,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* ---------- Molette ---------- */
 .molette {
-  --d: min(calc(var(--largeur) * .64), 36dvh);
+  --d: min(calc(var(--largeur) * .64), calc(var(--hauteur-objet) * .4));
   width: var(--d);
   height: var(--d);
   flex: 0 0 auto;
@@ -266,13 +242,13 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   touch-action: none;
   user-select: none;
   background:
-    radial-gradient(circle at 50% 30%, #ffffffcc, transparent 60%),
+    radial-gradient(circle at 50% 25%, #ffffff1a, transparent 60%),
     var(--molette);
   box-shadow:
-    inset 0 2px 3px #fff,
-    inset 0 -3px 8px var(--molette-ombre),
-    0 1px 0 #fff,
-    0 0 0 1px #cfd5e0;
+    inset 0 1px 2px #ffffff22,
+    inset 0 -3px 8px #000a,
+    0 1px 0 #ffffff14,
+    0 0 0 1px #000;
 }
 /* graduations : un trait tous les 30°, un par cran */
 .molette::before {
@@ -280,7 +256,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   position: absolute;
   inset: 3%;
   border-radius: 50%;
-  background: repeating-conic-gradient(from -1deg, #aab3c655 0deg 2deg, transparent 2deg 30deg);
+  background: repeating-conic-gradient(from -1deg, #9aa0ab44 0deg 2deg, transparent 2deg 30deg);
   -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%);
   mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%);
   pointer-events: none;
@@ -301,8 +277,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   position: absolute;
   inset: 32%;
   border-radius: 50%;
-  background: linear-gradient(#ffffff, #e4e8ef);
-  box-shadow: 0 1px 2px #0003, 0 0 0 1px #cfd5e0, inset 0 -2px 4px #d0d6e1, inset 0 2px 2px #fff;
+  background: linear-gradient(#3a3d44, #1c1e22);
+  box-shadow: 0 1px 2px #000a, 0 0 0 1px #000, inset 0 -2px 4px #0008, inset 0 1px 1px #ffffff26;
 }
 .centre:active, .molette > button:active { filter: brightness(.94); }
 

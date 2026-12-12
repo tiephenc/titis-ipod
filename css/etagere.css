@@ -1,0 +1,67 @@
+/* Étagère : un objet par écran, défilement horizontal aimanté, dock en bas. */
+
+.etagere {
+  position: fixed;
+  inset: 0 0 var(--dock) 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.etagere::-webkit-scrollbar { display: none; }
+
+.objet {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Dock ---------- */
+.dock {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--dock);
+  padding: 4px 6px env(safe-area-inset-bottom);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background:
+    linear-gradient(#ffffff1f, #ffffff05 50%, #00000000 51%),
+    linear-gradient(#2b2e38, #121318);
+  border-top: 1px solid #ffffff22;
+  box-shadow: 0 -6px 18px #0008;
+  z-index: 10;
+}
+.dock a {
+  min-width: 52px; min-height: 48px;
+  display: grid; justify-items: center; align-content: center; gap: 2px;
+  color: #8c93a3;
+  text-decoration: none;
+  font-size: 10px; letter-spacing: .06em;
+  border-radius: 10px;
+}
+.dock svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.dock svg .plein { fill: currentColor; opacity: .35; }
+.dock a[aria-current="page"] {
+  color: #fff;
+  background: radial-gradient(60% 70% at 50% 100%, #3b82f655, transparent 70%);
+  text-shadow: 0 0 8px #7fb0ff;
+}
+.dock a[aria-current="page"] svg { filter: drop-shadow(0 0 4px #7fb0ff); }
+.dock-son { min-width: 44px; min-height: 44px; font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .etagere { scroll-behavior: auto; }
+}
+
+/* Un seul objet pour l'instant : pas de dock. */
+.objet-unique { --dock: 0px; --hauteur-objet: calc(100dvh - 24px - env(safe-area-inset-top)); }
+.objet-unique .dock { display: none; }

@@ -3,75 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TITI'S IPOD</title>
-  <meta name="description" content="Mes playlists Spotify, dans un baladeur.">
-  <meta name="theme-color" content="#cfd8ec">
+  <title>titi</title>
+  <meta name="description" content="call me titi :))">
+  <meta name="theme-color" content="#0b0c12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A7%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/etagere.css">
+  <link rel="stylesheet" href="css/ipod.css">
 </head>
 <body>
-  <main class="baladeur" aria-label="Baladeur de playlists">
-    <p class="plaque">TITI'S IPOD</p>
-
-    <section class="ecran" aria-label="Écran">
-      <div class="barre">
-        <span class="barre-titre">♪ 7 moods</span>
-        <span class="barre-droite">
-          <button class="son" type="button" aria-pressed="false" aria-label="Clic de la molette">🔇</button>
-          <span class="pile" aria-hidden="true"><span></span></span>
-        </span>
-      </div>
-      <!-- 1. Intro puis question -->
-      <div class="vue vue-intro" data-vue="intro">
-        <p class="intro-texte"></p>
-      </div>
-
-      <!-- 2. Humeurs -->
-      <div class="vue vue-humeurs" data-vue="humeurs" hidden>
-        <p class="question">how do <strong>YOU</strong> feel?</p>
-        <ul class="humeurs" role="listbox" aria-label="Humeurs"></ul>
-      </div>
-
-      <!-- 3. Carrousel -->
-      <div class="vue vue-carrousel" data-vue="carrousel" hidden>
-        <div class="scene" aria-label="Pochettes"></div>
-        <div class="infos">
-          <p class="titre"></p>
-          <p class="position" aria-hidden="true"></p>
+  <main class="etagere">
+    <section class="objet" id="ipod" aria-label="iPod : playlists">
+      <div class="baladeur">
+      <p class="plaque">TITI'S IPOD</p>
+  
+      <section class="ecran" aria-label="Écran">
+        <div class="barre">
+          <span class="barre-titre">♪ 7 moods</span>
+          <span class="barre-droite">
+            <button class="son" type="button" aria-pressed="false" aria-label="Clic de la molette">🔇</button>
+            <span class="pile" aria-hidden="true"><span></span></span>
+          </span>
         </div>
-      </div>
-
-      <!-- 4. Aperçu -->
-      <div class="vue vue-apercu" data-vue="apercu" hidden>
-        <p class="apercu-reco" hidden>try this one ↓</p>
-        <div class="apercu-haut">
-          <img class="apercu-pochette" alt="">
-          <div>
-            <p class="apercu-titre"></p>
-            <p class="apercu-stats"></p>
+        <!-- 1. Intro puis question -->
+        <div class="vue vue-intro" data-vue="intro">
+          <p class="intro-texte"></p>
+        </div>
+  
+        <!-- 2. Humeurs -->
+        <div class="vue vue-humeurs" data-vue="humeurs" hidden>
+          <p class="question">how do <strong>YOU</strong> feel?</p>
+          <ul class="humeurs" role="listbox" aria-label="Humeurs"></ul>
+        </div>
+  
+        <!-- 3. Carrousel -->
+        <div class="vue vue-carrousel" data-vue="carrousel" hidden>
+          <div class="scene" aria-label="Pochettes"></div>
+          <div class="infos">
+            <p class="titre"></p>
+            <p class="position" aria-hidden="true"></p>
           </div>
         </div>
-        <p class="apercu-artistes"></p>
-        <p class="apercu-aide">press ▶ again to play on Spotify</p>
-        <div class="chargement" hidden>
-          <p>opening Spotify…</p>
-          <span class="chargement-piste"><span class="chargement-barre"></span></span>
+  
+        <!-- 4. Aperçu -->
+        <div class="vue vue-apercu" data-vue="apercu" hidden>
+          <p class="apercu-reco" hidden>try this one ↓</p>
+          <div class="apercu-haut">
+            <img class="apercu-pochette" alt="">
+            <div>
+              <p class="apercu-titre"></p>
+              <p class="apercu-stats"></p>
+            </div>
+          </div>
+          <p class="apercu-artistes"></p>
+          <p class="apercu-aide">press ▶ again to play on Spotify</p>
+          <div class="chargement" hidden>
+            <p>opening Spotify…</p>
+            <span class="chargement-piste"><span class="chargement-barre"></span></span>
+          </div>
         </div>
+  
+      </section>
+  
+      <div class="molette" tabindex="0" role="slider" aria-label="Molette : choisir une playlist"
+           aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+        <button class="m-menu" type="button" tabindex="-1" aria-label="Menu">MENU</button>
+        <button class="m-prec" type="button" tabindex="-1" aria-label="Playlist précédente">◀◀</button>
+        <button class="m-suiv" type="button" tabindex="-1" aria-label="Playlist suivante">▶▶</button>
+        <button class="m-lire" type="button" tabindex="-1" aria-label="Écouter sur Spotify">▶❙❙</button>
+        <button class="centre" type="button" aria-label="Écouter la playlist sur Spotify"></button>
       </div>
-
+  
+      <p class="annonce" aria-live="polite"></p>
+      </div>
     </section>
-
-    <div class="molette" tabindex="0" role="slider" aria-label="Molette : choisir une playlist"
-         aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
-      <button class="m-menu" type="button" tabindex="-1" aria-label="Menu">MENU</button>
-      <button class="m-prec" type="button" tabindex="-1" aria-label="Playlist précédente">◀◀</button>
-      <button class="m-suiv" type="button" tabindex="-1" aria-label="Playlist suivante">▶▶</button>
-      <button class="m-lire" type="button" tabindex="-1" aria-label="Écouter sur Spotify">▶❙❙</button>
-      <button class="centre" type="button" aria-label="Écouter la playlist sur Spotify"></button>
-    </div>
-
-    <p class="annonce" aria-live="polite"></p>
   </main>
-  <script type="module" src="src/baladeur.js"></script>
+
+  <nav class="dock" aria-label="Objets">
+    <a href="#ipod" aria-label="iPod : playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8" y="4.5" width="8" height="6" rx="1" class="plein"/><circle cx="12" cy="16" r="3.2"/></svg><span>music</span></a>
+    <button class="son dock-son" type="button" aria-pressed="false" aria-label="Sons des objets">🔇</button>
+  </nav>
+
+  <script type="module" src="src/principal.js"></script>
 </body>
 </html>

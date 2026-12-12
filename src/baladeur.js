@@ -4,7 +4,7 @@ import playlists from "../donnees/playlists.js";
 import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
 import { ouvrirPlaylist } from "./ouvrir.js";
-import { creerClic } from "./sons.js";
+import { clic, brancherBoutonSon } from "./son.js";
 import { formaterDuree, libelleTitres, resumerArtistes } from "./apercu.js";
 
 const $ = (s) => document.querySelector(s);
@@ -13,12 +13,10 @@ const titre = $(".titre");
 const position = $(".position");
 const annonce = $(".annonce");
 const molette = $(".molette");
-const boutonSon = $(".son");
 const listeHumeurs = $(".humeurs");
 const vueApercu = $(".vue-apercu");
 
 const n = playlists.length;
-const clic = creerClic();
 const SEUIL = 8; // px avant qu'un geste devienne une rotation ou un glissement
 const INTRO = "I only have 7 moods in this life";
 const reduit = matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,11 +32,9 @@ const reponses = [
   { texte: PARCOURIR, playlist: null },
 ];
 let choixHumeur = 0; // ligne sélectionnée dans la liste des réponses
-let son = false;
-try { son = localStorage.getItem("baladeur.son") === "1"; } catch {}
 
 function annoncer(texte) { annonce.textContent = texte; }
-function retour() { navigator.vibrate?.(8); if (son) clic.jouer(); }
+function retour() { navigator.vibrate?.(8); clic(); }
 
 function montrerVue(nom) {
   vue = nom;
@@ -322,19 +318,14 @@ molette.addEventListener("keydown", (e) => {
   if (actions[e.key]) { e.preventDefault(); actions[e.key](); }
 });
 
-// ---------- Son ----------
-function afficherSon() {
-  boutonSon.textContent = son ? "🔈" : "🔇";
-  boutonSon.setAttribute("aria-pressed", String(son));
-}
-boutonSon.addEventListener("click", () => {
-  son = !son;
-  try { localStorage.setItem("baladeur.son", son ? "1" : "0"); } catch {}
-  afficherSon();
-  if (son) clic.jouer();
-});
-
-afficherSon();
+brancherBoutonSon($("#ipod .son"));
 choisirLigne(0);
-lancerIntro();
+// L'intro ne démarre que la première fois que l'iPod est à l'écran.
+let introLancee = false;
+document.addEventListener("objet-visible", (e) => {
+  if (e.detail.id === "ipod" && !introLancee) {
+    introLancee = true;
+    lancerIntro();
+  }
+});
 addEventListener("resize", () => { if (vue === "carrousel") afficherCarrousel(); });

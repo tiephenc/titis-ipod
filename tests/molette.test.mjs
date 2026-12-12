@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { angleDepuis, creerCompteur } from "../src/molette.js";
+import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "../src/molette.js";
 
 test("angleDepuis : 0 en haut, sens horaire positif", () => {
   assert.equal(angleDepuis(0, -10, 0, 0), 0);
@@ -37,4 +37,20 @@ test("compteur : aller-retour ne produit pas de cran fantôme", () => {
   assert.equal(c.avancer(0), 0);
   assert.equal(c.avancer(-20), 0);
   assert.equal(c.avancer(-35), -1);
+});
+
+test("zone morte : le centre de la molette ne compte pas", () => {
+  assert.equal(dansZoneMorte(0, 5, 0, 0, 100), true);
+  assert.equal(dansZoneMorte(0, 29, 0, 0, 100), true);
+  assert.equal(dansZoneMorte(0, 31, 0, 0, 100), false);
+});
+
+test("garde : un second appui trop rapide est ignoré", () => {
+  let t = 1000;
+  const g = creerGarde(450, () => t);
+  g.armer();
+  t = 1200;
+  assert.equal(g.ouvert(), false);
+  t = 1460;
+  assert.equal(g.ouvert(), true);
 });

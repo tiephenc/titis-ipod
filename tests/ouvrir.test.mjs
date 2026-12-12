@@ -24,3 +24,14 @@ test("page restée visible : l'appli puis le lien web en secours", () => {
 test("page masquée (l'appli s'est ouverte) : pas de lien web", () => {
   assert.deepEqual(faux(false).appels, [p.appli]);
 });
+
+test("navigateur intégré d'Instagram : directement le lien web", () => {
+  const appels = [];
+  ouvrirPlaylist(p, {
+    aller: (u) => appels.push(u),
+    estVisible: () => true,
+    attendre: (ms, f) => f(),
+    ua: "Mozilla/5.0 (iPhone) Instagram 312.0.0",
+  });
+  assert.deepEqual(appels, [p.lien]);
+});

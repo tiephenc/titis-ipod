@@ -34,3 +34,17 @@ export function creerCompteur(pas = 30) {
     },
   };
 }
+
+/** Vrai si le doigt est trop près du centre : l'angle y est instable, on ne compte pas. */
+export function dansZoneMorte(x, y, cx, cy, rayon, ratio = 0.3) {
+  return Math.hypot(x - cx, y - cy) < rayon * ratio;
+}
+
+/** Après armer(), ouvert() reste faux pendant `delai` ms (évite qu'un double appui saute une étape). */
+export function creerGarde(delai, maintenant = () => performance.now()) {
+  let depuis = -Infinity;
+  return {
+    armer() { depuis = maintenant(); },
+    ouvert() { return maintenant() - depuis >= delai; },
+  };
+}

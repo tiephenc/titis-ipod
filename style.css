@@ -229,7 +229,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .apercu-haut { display: flex; gap: 12px; align-items: flex-start; }
 .apercu-pochette {
   width: 42%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; flex: 0 0 auto;
-  box-shadow: 0 6px 16px #000a; transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+  box-shadow: 0 6px 16px #000a; transition: transform .55s cubic-bezier(.3, .7, .2, 1);
   transform-origin: top left; position: relative; z-index: 3;
 }
 .apercu-titre { margin: 0 0 6px; font-size: 14px; font-weight: 700; line-height: 1.25; }
@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   display: block; height: 100%; width: 0;
   background: linear-gradient(#9cc8ff, #3b82f6 50%, #2563d6 51%, #6aa8ff);
 }
-.vue-apercu.ouverture .chargement-barre { animation: remplir .9s .5s ease-in forwards; }
+.vue-apercu.ouverture .chargement-barre { animation: remplir .65s .15s ease-in forwards; }
 @keyframes remplir { to { width: 100%; } }
 
 /* ---------- Molette ---------- */

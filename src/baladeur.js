@@ -1,7 +1,7 @@
 // Interactions du baladeur.
 // Vues : intro → humeurs → carrousel ⇄ aperçu → ouverture de Spotify.
 import playlists from "../donnees/playlists.js";
-import { angleDepuis, creerCompteur } from "./molette.js";
+import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
 import { ouvrirPlaylist } from "./ouvrir.js";
 import { creerClic } from "./sons.js";
@@ -22,6 +22,8 @@ const clic = creerClic();
 const SEUIL = 8; // px avant qu'un geste devienne une rotation ou un glissement
 const INTRO = "I only have 7 moods in this life";
 const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+// Un double appui ne doit pas sauter l'aperçu : le second appui n'est pris qu'après 450 ms.
+const garde = creerGarde(450);
 
 let vue = "intro";
 let index = 0; // playlist sélectionnée
@@ -186,19 +188,21 @@ function montrerApercu(recommande = false) {
   vueApercu.classList.remove("ouverture");
   $(".chargement").hidden = true;
   montrerVue("apercu");
+  garde.armer();
   annoncer(`${recommande ? "Recommandée : " : "Aperçu : "}${p.titre}. ${$(".apercu-stats").textContent}. Appuyez encore pour écouter sur Spotify.`);
   retour();
 }
 
 let minuterieOuverture;
 function lancerOuverture() {
+  if (!garde.ouvert()) return;
   montrerVue("ouverture");
   vueApercu.classList.add("ouverture");
   $(".chargement").hidden = false;
   annoncer("Ouverture de Spotify…");
   retour();
   const p = playlists[index];
-  minuterieOuverture = setTimeout(() => ouvrirPlaylist(p), reduit.matches ? 250 : 1450);
+  minuterieOuverture = setTimeout(() => ouvrirPlaylist(p), reduit.matches ? 200 : 850);
 }
 
 // Retour sur la page après Spotify : on retrouve l'aperçu.
@@ -228,6 +232,7 @@ function avancer(sens) {
 
 function menu() {
   if (vue === "intro") return finIntro();
+  if (vue === "ouverture") { clearTimeout(minuterieOuverture); return montrerApercu(); }
   if (vue === "apercu") return montrerVue("carrousel");
   if (vue === "carrousel") { montrerVue("humeurs"); return; }
   if (vue === "humeurs") { montrerVue("carrousel"); return; }
@@ -245,7 +250,7 @@ molette.addEventListener("pointerdown", (e) => {
   const r = molette.getBoundingClientRect();
   const cx = r.left + r.width / 2;
   const cy = r.top + r.height / 2;
-  geste = { id: e.pointerId, x: e.clientX, y: e.clientY, cx, cy, tourne: false };
+  geste = { id: e.pointerId, x: e.clientX, y: e.clientY, cx, cy, rayon: r.width / 2, tourne: false };
   compteur.debuter(angleDepuis(e.clientX, e.clientY, cx, cy));
 });
 
@@ -258,7 +263,13 @@ molette.addEventListener("pointermove", (e) => {
     // Capturé seulement après le seuil : un simple appui reste un clic sur le bouton.
     molette.setPointerCapture(e.pointerId);
   }
-  const crans = compteur.avancer(angleDepuis(e.clientX, e.clientY, geste.cx, geste.cy));
+  const angle = angleDepuis(e.clientX, e.clientY, geste.cx, geste.cy);
+  // Près du centre l'angle bascule d'un coup : on repart de zéro au lieu de compter.
+  if (dansZoneMorte(e.clientX, e.clientY, geste.cx, geste.cy, geste.rayon)) {
+    compteur.debuter(angle);
+    return;
+  }
+  const crans = compteur.avancer(angle);
   for (let k = 0; k < Math.abs(crans); k++) avancer(Math.sign(crans));
 });
 

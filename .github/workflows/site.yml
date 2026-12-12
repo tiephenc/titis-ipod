@@ -35,13 +35,17 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Mise à jour depuis Spotify
+      - name: Mise à jour depuis Spotify et Letterboxd
         id: maj
         if: github.event_name != 'push'
         run: |
-          npm run maj || echo "echec=1" >> "$GITHUB_OUTPUT"
+          npm run playlists || echo "echec=1" >> "$GITHUB_OUTPUT"
+          npm run films || echo "echec=1" >> "$GITHUB_OUTPUT"
           # Une trace par mois : le dépôt reste actif, GitHub ne met pas la tâche en pause.
           if [ "$(date +%d)" = "01" ]; then date -u +%F > donnees/derniere-verification.txt; fi
+
+      - name: Textes du blog
+        run: npm run textes
 
       - name: Enregistrer les changements
         if: github.event_name != 'push'
@@ -57,7 +61,7 @@ jobs:
       - name: Préparer le site
         run: |
           mkdir _site
-          cp -r index.html style.css src donnees pochettes _site/
+          cp -r index.html css src donnees pochettes _site/
 
       - uses: actions/configure-pages@v5
 
@@ -72,5 +76,5 @@ jobs:
       - name: Signaler un échec de la mise à jour
         if: steps.maj.outputs.echec == '1'
         run: |
-          echo "::error::La mise à jour depuis Spotify a échoué (voir l'étape « Mise à jour depuis Spotify »). Le site garde ses dernières données."
+          echo "::error::La mise à jour depuis Spotify ou Letterboxd a échoué (voir l'étape « Mise à jour depuis Spotify et Letterboxd »). Le site garde ses dernières données."
           exit 1

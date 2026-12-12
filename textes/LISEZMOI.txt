@@ -1,0 +1,11 @@
+Comment publier un texte sur le blog
+====================================
+
+1. Crée un fichier dans ce dossier, nommé : AAAA-MM-JJ-un-nom.txt
+   (par exemple 2026-12-24-nuit-blanche.txt). La date du nom est celle affichée.
+2. Première ligne : le titre.
+3. Ensuite le texte. Une ligne vide sépare deux paragraphes ;
+   un simple retour à la ligne est gardé tel quel.
+4. Enregistre (« Commit changes » sur GitHub) : le blog se met à jour en une minute environ.
+
+Pour retirer un texte, supprime son fichier. Ce fichier-ci (LISEZMOI.txt) n'est jamais publié.

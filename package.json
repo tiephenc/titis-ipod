@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "maj": "node outils/maj-playlists.mjs",
-    "serve": "node outils/serveur.mjs"
+    "maj": "node outils/maj-playlists.mjs && node outils/maj-films.mjs && node outils/maj-textes.mjs",
+    "serve": "node outils/serveur.mjs",
+    "playlists": "node outils/maj-playlists.mjs",
+    "films": "node outils/maj-films.mjs",
+    "textes": "node outils/maj-textes.mjs"
   }
 }

@@ -18,7 +18,7 @@
 }
 
 /* Panneaux de verre : flou, liseré clair, reflet en haut. */
-.blog-banniere, .blog-article, .blog-vide {
+.blog-banniere, .blog-article, .blog-vide, .blog-lecture {
   position: relative;
   border-radius: 18px;
   background: linear-gradient(180deg, #ffffff8c, #ffffff4d 45%, #ffffff40);
@@ -65,3 +65,32 @@
 .blog-article p:not(.blog-date) { margin: 0 0 12px; white-space: pre-line; overflow-wrap: anywhere; }
 .blog-vide { text-align: center; color: #5b6678; font-style: italic; padding-bottom: 16px; }
 .blog-pied { margin: 10px 0 0; text-align: center; font-size: 11px; color: #4f5b6d; letter-spacing: .08em; }
+
+/* Carte de la liste : toute la carte ouvre le billet. */
+.blog-article { padding-bottom: 14px; }
+.blog-ouvrir {
+  all: unset; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.blog-ouvrir::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.blog-ouvrir:focus-visible::after { outline: 2px solid #3d6fd6; outline-offset: 2px; }
+.blog-article:active { transform: scale(.985); }
+.blog-article p.blog-extrait {
+  margin: 0 0 8px; color: #3a4556;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.blog-article p.blog-lire { margin: 0; font-size: 12px; font-weight: 600; color: #3d6fd6; letter-spacing: .04em; }
+
+/* Vue de lecture : grande colonne confortable. */
+.blog-lecture { margin: 0; padding: 14px 20px 20px; }
+.blog-lecture h3 { margin: 10px 0 0; font: 600 24px/1.25 "Helvetica Neue", "Segoe UI", system-ui, sans-serif; color: #141c27; outline: none; }
+.blog-texte { max-width: 34em; font-size: 17px; line-height: 1.75; color: #1b2430; }
+.blog-texte p { margin: 0 0 1.1em; white-space: pre-line; overflow-wrap: anywhere; }
+.blog-retour {
+  all: unset; cursor: pointer;
+  display: inline-block; min-height: 44px; line-height: 44px; padding: 0 4px;
+  font-size: 14px; font-weight: 600; color: #3d6fd6;
+}
+.blog-retour:focus-visible { outline: 2px solid #3d6fd6; border-radius: 8px; }
+.blog-retour-bas { display: block; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .blog-article:active { transform: none; } }

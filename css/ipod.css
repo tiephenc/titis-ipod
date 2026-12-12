@@ -189,6 +189,16 @@
 .top-nom, .top-texte small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top-texte small { font-size: 11px; opacity: .75; }
 
+/* Album de l'année : la pochette en grand */
+.vue-annee { align-items: center; text-align: center; cursor: pointer; padding-bottom: 8px; }
+.vue-annee .question { align-self: stretch; text-align: left; }
+.annee-pochette {
+  flex: 1 1 auto; min-height: 0; width: auto; max-width: 78%; aspect-ratio: 1; object-fit: cover;
+  border-radius: 4px; box-shadow: 0 0 0 1px #ffffff55, 0 8px 24px #000c;
+}
+.annee-titre { margin: 8px 12px 0; font-size: 15px; font-weight: 700; line-height: 1.2; }
+.annee-artiste { margin: 2px 12px 0; font-size: 12px; opacity: .75; }
+
 /* Titre du carrousel : toujours entier, la police rétrécit si besoin (voir ajusterTitre) */
 .infos { padding: 0 12px 8px; text-align: center; position: relative; z-index: 2; }
 .titre {

@@ -6,8 +6,9 @@ export function entreesMenu(tops) {
   return [
     { texte: "playlists", vers: "carrousel" },
     { texte: "how do you feel?", vers: "humeurs" },
-    ...(tops.artistes?.length ? [{ texte: "top artists", vers: "artistes" }] : []),
-    ...(tops.albums?.length ? [{ texte: "top albums", vers: "albums" }] : []),
+    ...(tops.artistes?.length ? [{ texte: "top artists this month", vers: "artistes" }] : []),
+    ...(tops.albums?.length ? [{ texte: "top albums this month", vers: "albums" }] : []),
+    ...(tops.albumAnnee ? [{ texte: "album of my year", vers: "annee" }] : []),
   ];
 }
 

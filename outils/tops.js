@@ -8,17 +8,11 @@ const lienSpotify = (o) => {
   const u = o?.external_urls?.spotify ?? "";
   return u.startsWith("https://open.spotify.com/") ? u : "";
 };
-// Image d'environ 300 px : nette sur l'iPod sans peser lourd.
-const image = (images = []) =>
-  [...images].sort((a, b) => Math.abs((a.width ?? 0) - 300) - Math.abs((b.width ?? 0) - 300))[0]?.url ?? "";
+// Image la plus proche de la taille voulue : 300 px suffisent pour les listes de l'iPod.
+const image = (images = [], cible = 300) =>
+  [...images].sort((a, b) => Math.abs((a.width ?? 0) - cible) - Math.abs((b.width ?? 0) - cible))[0]?.url ?? "";
 
-export function lireTops({ artistes = [], morceaux = [] }) {
-  const tops = {
-    artistes: artistes
-      .map((a) => ({ nom: a.name ?? "", image: image(a.images), lien: lienSpotify(a) }))
-      .filter((a) => a.nom && a.lien)
-      .slice(0, MAX_ARTISTES),
-  };
+function albumsDepuis(morceaux, cible = 300) {
   const scores = new Map();
   morceaux.forEach((m, rang) => {
     const al = m.album;
@@ -27,15 +21,27 @@ export function lireTops({ artistes = [], morceaux = [] }) {
     deja.score += morceaux.length - rang;
     scores.set(al.id, deja);
   });
-  tops.albums = [...scores.values()]
+  return [...scores.values()]
     .sort((a, b) => b.score - a.score || a.premier - b.premier)
     .map(({ album }) => ({
       titre: album.name ?? "",
       artiste: (album.artists ?? []).map((a) => a.name).join(", "),
-      image: image(album.images),
+      image: image(album.images, cible),
       lien: lienSpotify(album),
     }))
-    .filter((a) => a.titre && a.lien)
-    .slice(0, MAX_ALBUMS);
+    .filter((a) => a.titre && a.lien);
+}
+
+// morceaux : 4 dernières semaines ; morceauxAnnee : la plus longue période de Spotify (environ un an).
+export function lireTops({ artistes = [], morceaux = [], morceauxAnnee = [] }) {
+  const tops = {
+    artistes: artistes
+      .map((a) => ({ nom: a.name ?? "", image: image(a.images), lien: lienSpotify(a) }))
+      .filter((a) => a.nom && a.lien)
+      .slice(0, MAX_ARTISTES),
+  };
+  tops.albums = albumsDepuis(morceaux).slice(0, MAX_ALBUMS);
+  // Grand format : la pochette occupe tout l'écran de l'iPod.
+  tops.albumAnnee = albumsDepuis(morceauxAnnee, 640)[0] ?? null;
   return tops;
 }

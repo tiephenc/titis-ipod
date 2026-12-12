@@ -28,3 +28,9 @@ test("limites et données incomplètes", () => {
   const piege = { name: "p", images: [], external_urls: { spotify: "javascript:alert(1)" } };
   assert.equal(lireTops({ artistes: [piege], morceaux: [] }).artistes.length, 0);
 });
+
+test("album de l'année : le premier album des morceaux sur la plus longue période (~1 an), en grand format", () => {
+  const { albumAnnee } = lireTops({ artistes: [], morceaux: [], morceauxAnnee: [morceau("v"), morceau("w"), morceau("v")] });
+  assert.deepEqual(albumAnnee, { titre: "Album v", artiste: "Art v", image: "https://i.scdn.co/v-640", lien: "https://open.spotify.com/album/v" });
+  assert.equal(lireTops({ artistes: [], morceaux: [] }).albumAnnee, null);
+});

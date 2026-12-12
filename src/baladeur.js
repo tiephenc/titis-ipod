@@ -81,13 +81,14 @@ function validerHumeur() {
 }
 
 // ---------- Menu principal et tops ----------
-const TITRES_TOPS = { artistes: "top artists", albums: "top albums" };
+const TITRES_TOPS = { artistes: "top artists this month", albums: "top albums this month" };
 menuPrincipal.remplir(entreesMenu(tops), (e, li) => {
   li.textContent = e.texte;
   li.dataset.texte = e.texte;
 }, (i) => {
   const { vers } = entreesMenu(tops)[i];
   if (vers === "carrousel" || vers === "humeurs") montrerVue(vers);
+  else if (vers === "annee") montrerAnnee();
   else montrerClassement(vers);
   if (vers === "humeurs") annoncer("how do you feel? Choisissez une humeur avec la molette.");
 });
@@ -127,6 +128,24 @@ function montrerClassement(type) {
   montrerVue("classement");
   annoncer(`${TITRES_TOPS[type]} : ${elements.length} éléments. Tournez la molette, appuyez pour écouter.`);
 }
+
+// Album de l'année : une seule pochette, en grand.
+function montrerAnnee() {
+  const a = tops.albumAnnee;
+  const img = $(".annee-pochette");
+  img.src = a.image;
+  img.alt = `Pochette : ${a.titre}`;
+  img.hidden = !a.image;
+  $(".annee-titre").textContent = a.titre;
+  $(".annee-artiste").textContent = a.artiste;
+  montrerVue("annee");
+  annoncer(`Album of my year : ${a.titre}, ${a.artiste}. Appuyez pour écouter sur Spotify.`);
+}
+function ecouterAnnee() {
+  annoncer(`Ouverture de Spotify : ${tops.albumAnnee.titre}`);
+  ouvrirPlaylist(tops.albumAnnee);
+}
+$(".vue-annee").addEventListener("click", ecouterAnnee);
 
 // ---------- 3. Carrousel ----------
 const pochettes = playlists.map((p, i) => {
@@ -235,6 +254,7 @@ addEventListener("pageshow", (e) => { if (e.persisted) revenir(); });
 /** Appui « lecture » (bouton central, ▶❙❙, Entrée, pochette du centre). */
 function appuyer() {
   if (listeActive()) return listeActive().valider();
+  if (vue === "annee") return ecouterAnnee();
   if (vue === "carrousel") return montrerApercu();
   if (vue === "apercu") return lancerOuverture();
 }
@@ -252,7 +272,7 @@ function menu() {
   if (vue === "apercu") return montrerVue("carrousel");
   if (vue === "carrousel") { montrerVue("menu"); annoncer("Menu : playlists, humeurs, tops."); return; }
   if (vue === "menu") return montrerVue("carrousel");
-  if (vue === "humeurs" || vue === "classement") return montrerVue("menu");
+  if (vue === "humeurs" || vue === "classement" || vue === "annee") return montrerVue("menu");
 }
 
 vueApercu.addEventListener("click", () => { if (vue === "apercu") lancerOuverture(); });

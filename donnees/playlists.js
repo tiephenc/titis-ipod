@@ -65,7 +65,7 @@ export default [
     "id": "3483HxqJcQ9u4Tb9t4Latg",
     "titre": "i'm in this one G",
     "titreSpotify": "j'suis dans lacelle G",
-    "humeur": null,
+    "humeur": "got ur piece on ya? bout' to take this shi down",
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "appli": "spotify:playlist:3483HxqJcQ9u4Tb9t4Latg",
@@ -111,13 +111,13 @@ export default [
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "appli": "spotify:playlist:67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 5,
-      "dureeMs": 1120641,
+      "titres": 6,
+      "dureeMs": 1402822,
       "artistes": [
+        "Leon Thomas",
         "Crumley",
         "ODIE",
         "MOIO",
-        "Leon Thomas",
         "Q Marsden"
       ]
     }

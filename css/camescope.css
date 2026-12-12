@@ -1,28 +1,40 @@
-/* Caméscope : écran rabattable en haut, corps argent-graphite dessous. */
+/* Caméscope des années 2000 : écran pivotant relié par une charnière latérale,
+   corps argent graphite avec objectif à pare-soleil, poignée, micro et grip. */
 
 .cam {
   --l: min(340px, calc(100vw - 68px));
+  --metal: linear-gradient(180deg, #8d929c, #5c616b 22%, #3b3f47 60%, #25282d);
   width: var(--l);
   height: min(var(--hauteur-objet), 600px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
   justify-content: center;
 }
 
-/* ---------- Écran rabattable ---------- */
+/* ---------- Écran pivotant ---------- */
 .cam-volet {
-  padding: 10px;
-  border-radius: 14px 14px 10px 10px;
-  background: linear-gradient(160deg, #4a4d55, #24262b 60%, #1a1b1f);
-  box-shadow: inset 0 1px 0 #ffffff30, 0 10px 24px #000a;
+  width: 88%;
+  margin-left: auto;
+  padding: 9px 9px 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #4d525b, #2a2d33 55%, #1c1e22);
+  box-shadow: inset 0 1px 0 #ffffff35, inset 0 -2px 4px #0008, 4px 10px 22px #000b;
   position: relative;
+  z-index: 2;
 }
-.cam-volet::after { /* charnière */
-  content: ""; position: absolute; left: 50%; bottom: -9px; translate: -50% 0;
-  width: 46px; height: 10px; border-radius: 0 0 6px 6px;
-  background: linear-gradient(#3a3c42, #16171a);
+/* Charnière : un cylindre entre le bas de l'écran et le dessus du corps */
+.cam-charniere {
+  position: absolute; left: 14px; bottom: -15px;
+  width: 54px; height: 18px; border-radius: 9px;
+  background: linear-gradient(180deg, #8d929c, #4a4e57 45%, #1f2125);
+  box-shadow: 0 3px 6px #0009, inset 0 1px 0 #ffffff50;
 }
+.cam-charniere::after { /* axe */
+  content: ""; position: absolute; right: 6px; top: 50%; translate: 0 -50%;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e3e6ec, #4a4e57);
+}
+
 .cam-ecran {
   aspect-ratio: 4 / 3;
   border-radius: 6px;
@@ -77,40 +89,73 @@
 
 /* ---------- Corps ---------- */
 .cam-corps {
-  margin-top: 6px;
-  padding: 14px 16px 12px;
-  border-radius: 22px 40px 26px 22px;
+  margin-top: 8px;
+  height: 172px;
+  position: relative;
+  border-radius: 30px 46px 34px 26px;
   background:
-    linear-gradient(115deg, #ffffff26 0 18%, transparent 19%),
-    linear-gradient(180deg, #5b5f68, #33363d 55%, #1f2125);
-  box-shadow: inset 0 1px 0 #ffffff40, inset 0 -3px 6px #0008, 0 14px 30px #000b;
+    linear-gradient(112deg, #ffffff2e 0 16%, transparent 16.5%),
+    var(--metal);
+  box-shadow: inset 0 1px 0 #ffffff55, inset 0 -5px 10px #0009, 0 16px 30px #000c;
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "obj marque" "obj cmd" "aide aide";
-  gap: 6px 14px;
-  align-items: center;
+  grid-template-columns: 118px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "obj marque" "obj cmd";
+  gap: 4px 10px;
+  padding: 22px 16px 14px 10px;
 }
+/* Poignée sur le dessus, grille du micro à l'avant */
+.cam-poignee {
+  position: absolute; left: 22%; right: 16%; top: -14px; height: 20px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #4b4f57, #2a2d33);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 -2px 6px #0006;
+}
+.cam-poignee::before { /* micro */
+  content: ""; position: absolute; left: 8px; top: 4px; width: 34px; height: 12px; border-radius: 6px;
+  background: radial-gradient(circle, #0c0d10 1px, transparent 1.4px) 0 0 / 4px 4px, #2b2e34;
+  box-shadow: inset 0 0 0 1px #00000080;
+}
+/* Objectif : pare-soleil, bague crantée, verre traité aux reflets colorés */
 .cam-objectif {
-  grid-area: obj;
-  width: 96px; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, #0a0c10 40%, #2b2e35 42% 58%, #111 60% 66%, #4a4e57 68%);
-  box-shadow: 0 4px 10px #000a, inset 0 0 0 2px #00000080;
+  grid-area: obj; align-self: center;
+  width: 118px; aspect-ratio: 1; border-radius: 50%;
+  margin-left: -18px;
+  background:
+    radial-gradient(circle, transparent 54%, #0b0c0f 55% 60%, transparent 61%),
+    repeating-conic-gradient(#1b1d21 0 5deg, #2e3137 5deg 10deg);
+  box-shadow: 0 6px 14px #000c, inset 0 0 0 3px #0e0f12, inset 0 0 0 5px #5a5f69;
   display: grid; place-items: center;
 }
 .cam-objectif span {
-  width: 34px; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #9fd3ff 0 8%, #3a5bb0 20%, #120c2a 62%);
-  box-shadow: 0 0 10px #4c6bff55;
+  width: 60px; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #ffffffd0 0 4%, transparent 6%),
+    radial-gradient(circle at 64% 66%, #7cffb455 0 10%, transparent 22%),
+    radial-gradient(circle at 40% 40%, #8a6bff 0 12%, #2c2b8f 34%, #0d0b24 62%, #050409);
+  box-shadow: 0 0 0 4px #0a0a0c, 0 0 0 6px #3d4149, inset 0 0 12px #000;
 }
-.cam-marque { grid-area: marque; margin: 0; color: #c9ced8; font: 700 15px/1 "Trebuchet MS", sans-serif; font-style: italic; letter-spacing: .04em; }
-.cam-marque small { display: block; font: 600 9px/1.6 ui-monospace, monospace; font-style: normal; color: #8b919d; letter-spacing: .2em; text-transform: uppercase; }
-.cam-commandes { grid-area: cmd; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cam-voyant { /* voyant d'enregistrement */
+  position: absolute; left: 108px; top: 18px; width: 8px; height: 8px; border-radius: 50%;
+  background: #ff2d23; box-shadow: 0 0 8px #ff2d23, 0 0 0 2px #1b1d21;
+  animation: cam-clignote 1s steps(2) infinite;
+}
+[data-mode="play"] .cam-voyant { background: #36d46a; box-shadow: 0 0 8px #36d46a, 0 0 0 2px #1b1d21; animation: none; }
+.cam-marque { grid-area: marque; margin: 0 0 0 6px; color: #e6e9ef; font: 700 italic 16px/1 "Trebuchet MS", sans-serif; letter-spacing: .03em; text-shadow: 0 1px 0 #0008; }
+.cam-marque small { display: block; margin-top: 3px; font: 600 8px/1.4 ui-monospace, monospace; color: #b5bac4; letter-spacing: .18em; text-transform: uppercase; }
+/* Grip strié sous le pouce */
+.cam-grip {
+  position: absolute; right: 0; top: 30px; bottom: 26px; width: 12px; border-radius: 6px 0 0 6px;
+  background: repeating-linear-gradient(#1a1c20 0 3px, #3c4048 3px 5px);
+  box-shadow: inset 2px 0 3px #0008;
+}
+.cam-commandes { grid-area: cmd; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 8px; }
 
 .cam-molette {
   touch-action: none;
-  width: 74px; min-height: 92px;
+  width: 64px; min-height: 88px;
   display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px;
-  font: 700 9px/1 ui-monospace, monospace; letter-spacing: .1em; color: #6f7581;
+  font: 700 9px/1 ui-monospace, monospace; letter-spacing: .1em; color: #a3a9b4;
   cursor: grab; user-select: none; -webkit-user-select: none;
   border-radius: 12px;
 }
@@ -127,19 +172,20 @@
 [data-mode="play"] .cam-bouton-molette { rotate: 180deg; }
 
 .cam-rec {
-  width: 72px; height: 72px; border-radius: 50%;
+  width: 64px; height: 64px; border-radius: 50%;
   color: #fff; font: 800 14px/1 ui-monospace, monospace; letter-spacing: .08em;
   background: radial-gradient(circle at 40% 30%, #ff8a80, #e0221a 45%, #8f0e0a);
   box-shadow: 0 0 0 5px #1d1f23, 0 0 0 7px #4a4d55, 0 6px 14px #000b, inset 0 -4px 8px #0006;
 }
 .cam-rec:active { translate: 0 2px; box-shadow: 0 0 0 5px #1d1f23, 0 0 0 7px #4a4d55, 0 2px 6px #000b, inset 0 3px 8px #0008; }
-.cam-aide { grid-area: aide; margin: 2px 0 0; text-align: center; font: 10px/1.2 ui-monospace, monospace; color: #8b919d; letter-spacing: .08em; }
+.cam-aide { margin: 14px 0 0; text-align: center; font: 10px/1.2 ui-monospace, monospace; color: #8b919d; letter-spacing: .08em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cam-image::before, .cam-rec-txt { animation: none; }
+  .cam-image::before, .cam-rec-txt, .cam-voyant { animation: none; }
   .cam-bouton-molette { transition: none; }
 }
 @media (max-height: 640px) {
-  .cam-objectif { width: 80px; }
-  .cam-rec { width: 62px; height: 62px; }
+  .cam-corps { height: 150px; padding-top: 18px; }
+  .cam-objectif { width: 100px; }
+  .cam-rec { width: 56px; height: 56px; }
 }

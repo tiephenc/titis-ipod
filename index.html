@@ -15,18 +15,50 @@
 
     <section class="ecran" aria-label="Écran">
       <div class="barre">
-        <span class="barre-titre">♪ Playlists</span>
+        <span class="barre-titre">♪ 7 moods</span>
         <span class="barre-droite">
           <button class="son" type="button" aria-pressed="false" aria-label="Clic de la molette">🔇</button>
           <span class="pile" aria-hidden="true"><span></span></span>
         </span>
       </div>
-      <div class="scene" aria-label="Pochettes"></div>
-      <div class="infos">
-        <p class="titre"><span class="titre-texte"></span></p>
-        <p class="position" aria-hidden="true"></p>
+      <!-- 1. Intro puis question -->
+      <div class="vue vue-intro" data-vue="intro">
+        <p class="intro-texte"></p>
       </div>
-      <p class="toast" role="status" hidden></p>
+
+      <!-- 2. Humeurs -->
+      <div class="vue vue-humeurs" data-vue="humeurs" hidden>
+        <p class="question">how do <strong>YOU</strong> feel?</p>
+        <ul class="humeurs" role="listbox" aria-label="Humeurs"></ul>
+      </div>
+
+      <!-- 3. Carrousel -->
+      <div class="vue vue-carrousel" data-vue="carrousel" hidden>
+        <div class="scene" aria-label="Pochettes"></div>
+        <div class="infos">
+          <p class="titre"></p>
+          <p class="position" aria-hidden="true"></p>
+        </div>
+      </div>
+
+      <!-- 4. Aperçu -->
+      <div class="vue vue-apercu" data-vue="apercu" hidden>
+        <p class="apercu-reco" hidden>try this one ↓</p>
+        <div class="apercu-haut">
+          <img class="apercu-pochette" alt="">
+          <div>
+            <p class="apercu-titre"></p>
+            <p class="apercu-stats"></p>
+          </div>
+        </div>
+        <p class="apercu-artistes"></p>
+        <p class="apercu-aide">press ▶ again to play on Spotify</p>
+        <div class="chargement" hidden>
+          <p>opening Spotify…</p>
+          <span class="chargement-piste"><span class="chargement-barre"></span></span>
+        </div>
+      </div>
+
     </section>
 
     <div class="molette" tabindex="0" role="slider" aria-label="Molette : choisir une playlist"

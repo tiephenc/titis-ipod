@@ -1,28 +1,114 @@
-// Interactions du baladeur : carrousel, molette, glissement, clavier, son, vibration.
+// Interactions du baladeur.
+// Vues : intro → humeurs → carrousel ⇄ aperçu → ouverture de Spotify.
 import playlists from "../donnees/playlists.js";
 import { angleDepuis, creerCompteur } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
 import { ouvrirPlaylist } from "./ouvrir.js";
 import { creerClic } from "./sons.js";
+import { formaterDuree, libelleTitres, resumerArtistes } from "./apercu.js";
 
 const $ = (s) => document.querySelector(s);
 const scene = $(".scene");
 const titre = $(".titre");
-const titreTexte = $(".titre-texte");
 const position = $(".position");
 const annonce = $(".annonce");
 const molette = $(".molette");
 const boutonSon = $(".son");
-const toast = $(".toast");
+const listeHumeurs = $(".humeurs");
+const vueApercu = $(".vue-apercu");
 
 const n = playlists.length;
 const clic = creerClic();
 const SEUIL = 8; // px avant qu'un geste devienne une rotation ou un glissement
-let index = 0;
+const INTRO = "I only have 7 moods in this life";
+const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+
+let vue = "intro";
+let index = 0; // playlist sélectionnée
+let choixHumeur = 0; // ligne sélectionnée dans la liste des humeurs (n = « just let me browse »)
 let son = false;
 try { son = localStorage.getItem("baladeur.son") === "1"; } catch {}
 
-// ---------- Pochettes ----------
+function annoncer(texte) { annonce.textContent = texte; }
+function retour() { navigator.vibrate?.(8); if (son) clic.jouer(); }
+
+function montrerVue(nom) {
+  vue = nom;
+  for (const v of document.querySelectorAll(".vue")) {
+    v.hidden = v.dataset.vue !== (nom === "ouverture" ? "apercu" : nom);
+  }
+  if (nom === "carrousel") afficherCarrousel();
+  majMoletteAria();
+}
+
+function majMoletteAria() {
+  const [valeur, max, texte] =
+    vue === "humeurs"
+      ? [choixHumeur + 1, n + 1, ligneHumeur(choixHumeur)]
+      : [index + 1, n, playlists[index].titre];
+  molette.setAttribute("aria-valuemax", String(max));
+  molette.setAttribute("aria-valuenow", String(valeur));
+  molette.setAttribute("aria-valuetext", `${valeur} sur ${max} : ${texte}`);
+}
+
+// ---------- 1. Intro ----------
+let minuterieIntro;
+function lancerIntro() {
+  const el = $(".intro-texte");
+  if (reduit.matches) {
+    el.textContent = INTRO;
+    minuterieIntro = setTimeout(finIntro, 1800);
+    return;
+  }
+  let i = 0;
+  const taper = () => {
+    el.textContent = INTRO.slice(0, ++i);
+    minuterieIntro = setTimeout(i < INTRO.length ? taper : finIntro, i < INTRO.length ? 55 : 1100);
+  };
+  minuterieIntro = setTimeout(taper, 350);
+}
+function finIntro() {
+  if (vue !== "intro") return;
+  clearTimeout(minuterieIntro);
+  montrerVue("humeurs");
+  annoncer("how do you feel? Choisissez une humeur avec la molette.");
+}
+
+// ---------- 2. Humeurs ----------
+const ligneHumeur = (i) => (i < n ? playlists[i].humeur : "just let me browse");
+const lignes = [...playlists.keys(), n].map((i) => {
+  const li = document.createElement("li");
+  li.id = `humeur-${i}`;
+  li.role = "option";
+  li.textContent = ligneHumeur(i);
+  if (i === n) li.className = "parcourir";
+  li.addEventListener("click", () => { choisirLigne(i); validerHumeur(); });
+  listeHumeurs.append(li);
+  return li;
+});
+
+function choisirLigne(i) {
+  const j = borner(i, n + 1);
+  if (j === choixHumeur && lignes[j].getAttribute("aria-selected") === "true") return false;
+  choixHumeur = j;
+  lignes.forEach((li, k) => li.setAttribute("aria-selected", String(k === j)));
+  listeHumeurs.setAttribute("aria-activedescendant", lignes[j].id);
+  lignes[j].scrollIntoView({ block: "nearest" });
+  majMoletteAria();
+  return true;
+}
+
+function validerHumeur() {
+  if (choixHumeur === n) {
+    montrerVue("carrousel");
+    return;
+  }
+  index = choixHumeur;
+  montrerVue("carrousel");
+  montrerApercu(true);
+}
+
+// ---------- 3. Carrousel ----------
 const pochettes = playlists.map((p, i) => {
   const b = document.createElement("button");
   b.type = "button";
@@ -38,14 +124,22 @@ const pochettes = playlists.map((p, i) => {
   reflet.alt = "";
   reflet.setAttribute("aria-hidden", "true");
   b.append(img, reflet);
-  b.addEventListener("click", () => (i === index ? ouvrir() : aller(i)));
+  b.addEventListener("click", () => (i === index ? appuyer() : aller(i)));
   scene.append(b);
   return b;
 });
 
-molette.setAttribute("aria-valuemax", String(n));
+/** Titre toujours entier : la police rétrécit jusqu'à ce qu'il tienne. */
+function ajusterTitre() {
+  let taille = 15;
+  titre.style.fontSize = `${taille}px`;
+  while (titre.scrollHeight > titre.clientHeight + 1 && taille > 8) {
+    taille -= 0.5;
+    titre.style.fontSize = `${taille}px`;
+  }
+}
 
-function afficher() {
+function afficherCarrousel() {
   pochettes.forEach((b, i) => {
     const pl = placement(i - index);
     b.style.setProperty("--x", pl.x);
@@ -57,44 +151,100 @@ function afficher() {
     b.tabIndex = i === index ? 0 : -1;
     b.setAttribute("aria-current", String(i === index));
   });
-  const p = playlists[index];
-  titreTexte.textContent = p.titre;
-  titre.classList.remove("defile");
-  if (titreTexte.offsetWidth > titre.clientWidth) {
-    titre.classList.add("defile");
-    titre.style.setProperty("--duree", `${Math.max(8, p.titre.length * 0.22)}s`);
-  }
+  titre.textContent = playlists[index].titre;
+  ajusterTitre();
   position.textContent = `${index + 1} / ${n}`;
-  molette.setAttribute("aria-valuenow", String(index + 1));
-  molette.setAttribute("aria-valuetext", `${index + 1} sur ${n} : ${p.titre}`);
+  majMoletteAria();
 }
 
 function aller(nouvel) {
+  if (vue === "apercu") montrerVue("carrousel");
+  if (vue !== "carrousel") return;
   const i = borner(nouvel, n);
   if (i === index) return;
   index = i;
-  afficher();
-  annonce.textContent = `${index + 1} sur ${n} : ${playlists[index].titre}`;
-  navigator.vibrate?.(8);
-  if (son) clic.jouer();
+  afficherCarrousel();
+  annoncer(`${index + 1} sur ${n} : ${playlists[index].titre}`);
+  retour();
 }
 
-function ouvrir() {
-  ouvrirPlaylist(playlists[index]);
+// ---------- 4. Aperçu, puis ouverture ----------
+function montrerApercu(recommande = false) {
+  const p = playlists[index];
+  const a = p.apercu;
+  $(".apercu-reco").hidden = !recommande;
+  const img = $(".apercu-pochette");
+  img.src = p.pochette;
+  img.alt = `Pochette : ${p.titre}`;
+  $(".apercu-titre").textContent = p.titre;
+  $(".apercu-stats").textContent = !a
+    ? "preview unavailable"
+    : a.titres === 0
+      ? "empty for now… come back soon"
+      : `${libelleTitres(a.titres)} · ${formaterDuree(a.dureeMs)}`;
+  $(".apercu-artistes").textContent = a && a.artistes.length ? `feat. ${resumerArtistes(a.artistes)}` : "";
+  vueApercu.classList.remove("ouverture");
+  $(".chargement").hidden = true;
+  montrerVue("apercu");
+  annoncer(`${recommande ? "Recommandée : " : "Aperçu : "}${p.titre}. ${$(".apercu-stats").textContent}. Appuyez encore pour écouter sur Spotify.`);
+  retour();
 }
+
+let minuterieOuverture;
+function lancerOuverture() {
+  montrerVue("ouverture");
+  vueApercu.classList.add("ouverture");
+  $(".chargement").hidden = false;
+  annoncer("Ouverture de Spotify…");
+  retour();
+  const p = playlists[index];
+  minuterieOuverture = setTimeout(() => ouvrirPlaylist(p), reduit.matches ? 250 : 1450);
+}
+
+// Retour sur la page après Spotify : on retrouve l'aperçu.
+function revenir() {
+  if (vue !== "ouverture" || document.visibilityState !== "visible") return;
+  clearTimeout(minuterieOuverture);
+  montrerApercu();
+}
+document.addEventListener("visibilitychange", () => setTimeout(revenir, 1200));
+addEventListener("pageshow", (e) => { if (e.persisted) revenir(); });
+
+/** Appui « lecture » (bouton central, ▶❙❙, Entrée, pochette du centre). */
+function appuyer() {
+  if (vue === "intro") return finIntro();
+  if (vue === "humeurs") return validerHumeur();
+  if (vue === "carrousel") return montrerApercu();
+  if (vue === "apercu") return lancerOuverture();
+}
+
+/** Un cran de molette, de ◀◀/▶▶ ou de flèche. */
+function avancer(sens) {
+  if (vue === "intro") return finIntro();
+  if (vue === "humeurs") { if (choisirLigne(choixHumeur + sens)) retour(); return; }
+  if (vue === "ouverture") return;
+  aller(index + sens);
+}
+
+function menu() {
+  if (vue === "intro") return finIntro();
+  if (vue === "apercu") return montrerVue("carrousel");
+  if (vue === "carrousel") { montrerVue("humeurs"); return; }
+  if (vue === "humeurs") { montrerVue("carrousel"); return; }
+}
+
+vueApercu.addEventListener("click", () => { if (vue === "apercu") lancerOuverture(); });
+$(".vue-intro").addEventListener("click", finIntro);
 
 // ---------- Molette : rotation du doigt sur l'anneau ----------
 const compteur = creerCompteur(30);
 let geste = null;
 
-function centreMolette() {
-  const r = molette.getBoundingClientRect();
-  return [r.left + r.width / 2, r.top + r.height / 2];
-}
-
 molette.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".centre")) return;
-  const [cx, cy] = centreMolette();
+  const r = molette.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
   geste = { id: e.pointerId, x: e.clientX, y: e.clientY, cx, cy, tourne: false };
   compteur.debuter(angleDepuis(e.clientX, e.clientY, cx, cy));
 });
@@ -109,25 +259,18 @@ molette.addEventListener("pointermove", (e) => {
     molette.setPointerCapture(e.pointerId);
   }
   const crans = compteur.avancer(angleDepuis(e.clientX, e.clientY, geste.cx, geste.cy));
-  for (let k = 0; k < Math.abs(crans); k++) aller(index + Math.sign(crans));
+  for (let k = 0; k < Math.abs(crans); k++) avancer(Math.sign(crans));
 });
 
 const finGeste = (e) => { if (geste && e.pointerId === geste.id) geste = null; };
 molette.addEventListener("pointerup", finGeste);
 molette.addEventListener("pointercancel", finGeste);
 
-$(".m-prec").addEventListener("click", () => aller(index - 1));
-$(".m-suiv").addEventListener("click", () => aller(index + 1));
-$(".m-lire").addEventListener("click", ouvrir);
-$(".centre").addEventListener("click", ouvrir);
-
-let minuterieToast;
-$(".m-menu").addEventListener("click", () => {
-  toast.textContent = "bientôt : photos, à propos";
-  toast.hidden = false;
-  clearTimeout(minuterieToast);
-  minuterieToast = setTimeout(() => (toast.hidden = true), 2500);
-});
+$(".m-prec").addEventListener("click", () => avancer(-1));
+$(".m-suiv").addEventListener("click", () => avancer(1));
+$(".m-lire").addEventListener("click", appuyer);
+$(".centre").addEventListener("click", appuyer);
+$(".m-menu").addEventListener("click", menu);
 
 // ---------- Glissement horizontal sur les pochettes ----------
 let glisse = null;
@@ -155,10 +298,9 @@ scene.addEventListener("pointercancel", finGlisse);
 // ---------- Clavier ----------
 molette.addEventListener("keydown", (e) => {
   const actions = {
-    ArrowRight: () => aller(index + 1), ArrowDown: () => aller(index + 1),
-    ArrowLeft: () => aller(index - 1), ArrowUp: () => aller(index - 1),
-    Home: () => aller(0), End: () => aller(n - 1),
-    Enter: ouvrir, " ": ouvrir,
+    ArrowRight: () => avancer(1), ArrowDown: () => avancer(1),
+    ArrowLeft: () => avancer(-1), ArrowUp: () => avancer(-1),
+    Enter: appuyer, " ": appuyer, Escape: menu,
   };
   if (actions[e.key]) { e.preventDefault(); actions[e.key](); }
 });
@@ -176,5 +318,6 @@ boutonSon.addEventListener("click", () => {
 });
 
 afficherSon();
-afficher();
-addEventListener("resize", afficher);
+choisirLigne(0);
+lancerIntro();
+addEventListener("resize", () => { if (vue === "carrousel") afficherCarrousel(); });

@@ -1,9 +1,9 @@
-# Un lien Spotify par ligne, puis « | » et le titre affiché (en anglais).
+# Un lien Spotify par ligne, puis « | » le titre affiché, puis « | » l'humeur proposée au lancement (en anglais).
 # Après modification : npm run maj
-https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK | you're at rock bottom but it's still not deep enough for you
-https://open.spotify.com/playlist/5FETeKWvnKD7D904Xyvvmt | you'll probably black out but press play anyway
-https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS | now you gotta own those texts bro
-https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv | play songs to convince yourself you're that guy while your nose is running and everyone's staring
-https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg | i'm in this one G
-https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV | it's crazy early and you don't know what to do so you put on music without really listening
-https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia | sad as hell but you're trying to feel better so you put on happy-ish songs but they remind you of her
+https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK | you're at rock bottom but it's still not deep enough for you | at rock bottom
+https://open.spotify.com/playlist/5FETeKWvnKD7D904Xyvvmt | you'll probably black out but press play anyway | reckless tonight
+https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS | now you gotta own those texts bro | regretting my texts
+https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv | play songs to convince yourself you're that guy while your nose is running and everyone's staring | faking confidence
+https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg | i'm in this one G | locked in
+https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV | it's crazy early and you don't know what to do so you put on music without really listening | up way too early
+https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia | sad as hell but you're trying to feel better so you put on happy-ish songs but they remind you of her | sad but trying

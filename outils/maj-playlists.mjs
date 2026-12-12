@@ -1,8 +1,10 @@
 // npm run maj : lit playlists.txt, récupère nom et pochette via l'oEmbed public
-// de Spotify, puis écrit pochettes/<id>.jpg et donnees/playlists.js.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+// de Spotify et l'aperçu (titres, durée, artistes) via le lecteur intégré,
+// puis écrit pochettes/<id>.<format> et donnees/playlists.js.
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { lireListe, urlGrandePochette } from "./liste.js";
+import { lireListe, urlGrandePochette, formatImage } from "./liste.js";
+import { extraireApercu } from "./apercu-spotify.js";
 
 const racine = fileURLToPath(new URL("..", import.meta.url));
 const chemin = (p) => racine + p;
@@ -11,8 +13,9 @@ async function telecharger(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const octets = Buffer.from(await r.arrayBuffer());
-  if (octets.length < 1000 || octets[0] !== 0xff || octets[1] !== 0xd8) throw new Error("pochette non JPEG");
-  return octets;
+  const format = formatImage(octets);
+  if (octets.length < 1000 || !format) throw new Error("pochette illisible");
+  return { octets, format };
 }
 
 async function traiter(e) {
@@ -26,13 +29,20 @@ async function traiter(e) {
   } catch {
     image = await telecharger(info.thumbnail_url);
   }
+  let apercu = null;
+  try {
+    const page = await fetch(`https://open.spotify.com/embed/playlist/${e.id}`);
+    if (page.ok) apercu = extraireApercu(await page.text());
+  } catch {}
   return {
     id: e.id,
     titre: e.titre ?? info.title,
     titreSpotify: info.title,
-    pochette: `pochettes/${e.id}.jpg`,
+    humeur: e.humeur ?? e.titre ?? info.title,
+    pochette: `pochettes/${e.id}.${image.format}`,
     lien: `https://open.spotify.com/playlist/${e.id}`,
     appli: `spotify:playlist:${e.id}`,
+    apercu,
     image,
   };
 }
@@ -44,7 +54,7 @@ for (const e of entrees) {
   try {
     const p = await traiter(e);
     resultats.push(p);
-    console.log(`✓ ${p.titre}`);
+    console.log(`✓ ${p.titre}` + (p.apercu ? ` (${p.apercu.titres} titres)` : " (aperçu indisponible)"));
   } catch (err) {
     echecs++;
     console.log(`✗ ${e.url} : ${err.message}`);
@@ -58,7 +68,10 @@ if (echecs) {
 
 await mkdir(chemin("pochettes"), { recursive: true });
 await mkdir(chemin("donnees"), { recursive: true });
-for (const p of resultats) await writeFile(chemin(p.pochette), p.image);
+for (const p of resultats) await writeFile(chemin(p.pochette), p.image.octets);
+// Supprime les pochettes qui ne servent plus (playlist retirée, format changé).
+const utiles = new Set(resultats.map((p) => p.pochette.slice("pochettes/".length)));
+for (const f of await readdir(chemin("pochettes"))) if (!utiles.has(f)) await unlink(chemin("pochettes/" + f));
 const donnees = resultats.map(({ image, ...reste }) => reste);
 await writeFile(
   chemin("donnees/playlists.js"),

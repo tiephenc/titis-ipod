@@ -183,31 +183,77 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 }
 .pochette[aria-current="true"] img:not(.reflet) { box-shadow: 0 0 0 1px #ffffff55, 0 8px 24px #000c; }
 
-/* ---------- Titre ---------- */
-.infos { padding: 0 12px 10px; text-align: center; position: relative; z-index: 2; }
+/* ---------- Vues de l'écran ---------- */
+.vue { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; z-index: 1; }
+.vue[hidden] { display: none; }
+
+/* Intro */
+.vue-intro { justify-content: center; align-items: center; padding: 20px; text-align: center; }
+.intro-texte { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
+.intro-texte::after { content: "▌"; animation: curseur 1s steps(1) infinite; color: #8fb4ff; }
+@keyframes curseur { 50% { opacity: 0; } }
+
+/* Humeurs : liste façon menu de baladeur */
+.question { margin: 0; padding: 10px 12px 6px; font-size: 17px; font-weight: 700; }
+.question strong { color: #8fb4ff; }
+.humeurs { list-style: none; margin: 0; padding: 0 0 6px; overflow-y: auto; flex: 1 1 auto; scrollbar-width: none; }
+.humeurs li {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 30px; padding: 0 12px; font-size: 14px; cursor: pointer;
+}
+.humeurs li::after { content: "›"; opacity: .6; }
+.humeurs li[aria-selected="true"] {
+  background: linear-gradient(#6aa8ff, #2f6fe0 50%, #2563d6 51%, #3d7cf0);
+  color: #fff; text-shadow: 0 -1px 0 #0003;
+}
+.humeurs li.parcourir { color: #9fb0d6; font-style: italic; }
+.humeurs li.parcourir[aria-selected="true"] { color: #fff; }
+
+/* Titre du carrousel : toujours entier, la police rétrécit si besoin (voir ajusterTitre) */
+.infos { padding: 0 12px 8px; text-align: center; position: relative; z-index: 2; }
 .titre {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.2;
+  height: calc(2 * 1.2 * 15px);
+  display: flex; align-items: center; justify-content: center;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  overflow-wrap: anywhere;
 }
-.titre-texte { display: inline-block; }
-.titre.defile .titre-texte {
-  padding-left: 100%;
-  animation: defile var(--duree, 12s) linear infinite;
-}
-@keyframes defile { to { transform: translateX(-100%); } }
 .position { margin: 3px 0 0; font-size: 11px; color: #9fb0d6; letter-spacing: .08em; }
 
-.toast {
-  position: absolute; left: 50%; bottom: 18%; translate: -50% 0;
-  margin: 0; padding: 8px 14px; border-radius: 10px;
-  font-size: 13px; white-space: nowrap; z-index: 3;
-  background: #ffffffe6; color: #1b2233; box-shadow: 0 6px 16px #0008;
+/* Aperçu */
+.vue-apercu { padding: 10px 12px; gap: 8px; }
+.apercu-reco { margin: 0; font-size: 12px; color: #8fb4ff; font-weight: 700; letter-spacing: .04em; }
+.apercu-haut { display: flex; gap: 12px; align-items: flex-start; }
+.apercu-pochette {
+  width: 42%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; flex: 0 0 auto;
+  box-shadow: 0 6px 16px #000a; transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+  transform-origin: top left; position: relative; z-index: 3;
 }
+.apercu-titre { margin: 0 0 6px; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.apercu-stats { margin: 0; font-size: 12px; color: #9fb0d6; }
+.apercu-artistes { margin: 0; font-size: 12px; line-height: 1.35; color: #dbe4ff; }
+.apercu-artistes:empty { display: none; }
+.apercu-aide { margin: auto 0 0; font-size: 11px; color: #8fb4ff; text-align: center; animation: clignote 1.6s ease-in-out infinite; }
+@keyframes clignote { 50% { opacity: .35; } }
+
+/* Ouverture : la pochette grandit, puis une barre de chargement */
+.vue-apercu.ouverture .apercu-pochette { transform: scale(2.2) translate(8%, 4%); }
+.vue-apercu.ouverture :is(.apercu-titre, .apercu-stats, .apercu-artistes, .apercu-aide, .apercu-reco) { opacity: 0; transition: opacity .25s; animation: none; }
+.chargement {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 4;
+  font-size: 12px; text-align: center; color: #fff;
+}
+.chargement p { margin: 0 0 6px; font-weight: 700; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
+.chargement-piste { display: block; height: 10px; border-radius: 5px; background: #ffffff22; box-shadow: inset 0 1px 2px #0008; overflow: hidden; }
+.chargement-barre {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(#9cc8ff, #3b82f6 50%, #2563d6 51%, #6aa8ff);
+}
+.vue-apercu.ouverture .chargement-barre { animation: remplir .9s .5s ease-in forwards; }
+@keyframes remplir { to { width: 100%; } }
 
 /* ---------- Molette ---------- */
 .molette {
@@ -267,10 +313,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* ---------- Animations réduites ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .pochette { transition: none; }
-  .titre { white-space: normal; -webkit-mask-image: none; mask-image: none; }
-  .titre .titre-texte, .titre.defile .titre-texte {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden; padding-left: 0; animation: none;
-  }
+  .pochette, .apercu-pochette { transition: none; }
+  .intro-texte::after, .apercu-aide { animation: none; }
+  .vue-apercu.ouverture .apercu-pochette { transform: none; }
+  .vue-apercu.ouverture .chargement-barre { animation-duration: .2s; animation-delay: 0s; }
 }

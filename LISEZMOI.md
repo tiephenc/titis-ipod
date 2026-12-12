@@ -51,7 +51,7 @@ Une playlist doit être **publique** sur Spotify pour que son aperçu affiche se
 
 ## Mes tops Spotify dans l'iPod (MENU → top artists / top albums this month, album of my year)
 
-Chaque jour, `npm run tops` lit mes artistes et morceaux les plus écoutés des 4 dernières semaines (période calculée par Spotify, glissante), et l'« album of my year » sur la plus longue période de Spotify (environ un an)
+Chaque jour, `npm run tops` lit mes artistes et morceaux les plus écoutés des 4 dernières semaines (période calculée par Spotify, glissante), et l'« album of my year » sur les 6 derniers mois (la période longue de Spotify couvre plusieurs années)
 (Spotify ne classe pas les albums : ils sont déduits des morceaux). Il faut Spotify Premium
 (règle de Spotify depuis février 2026 pour les applis personnelles).
 

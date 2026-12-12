@@ -32,7 +32,7 @@ function albumsDepuis(morceaux, cible = 300) {
     .filter((a) => a.titre && a.lien);
 }
 
-// morceaux : 4 dernières semaines ; morceauxAnnee : la plus longue période de Spotify (environ un an).
+// morceaux : 4 dernières semaines ; morceauxAnnee : les 6 derniers mois (medium_term).
 export function lireTops({ artistes = [], morceaux = [], morceauxAnnee = [] }) {
   const tops = {
     artistes: artistes

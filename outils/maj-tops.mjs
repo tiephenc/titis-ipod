@@ -1,5 +1,6 @@
 // npm run tops : lit mes artistes et morceaux les plus écoutés sur Spotify (4 dernières semaines,
-// calculées par Spotify) et mes morceaux de l'année (période la plus longue, environ un an)
+// calculées par Spotify) et mes morceaux des 6 derniers mois pour l'album de l'année
+// (la période « long_term » de Spotify couvre plusieurs années : elle ne convient pas)
 // et écrit donnees/tops.js. Secrets : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET,
 // SPOTIFY_REFRESH_TOKEN (posés une fois par « npm run spotify:autoriser »).
 import { writeFile } from "node:fs/promises";
@@ -55,7 +56,7 @@ if (!(id && secret && jeton)) {
     let morceaux = [];
     try { morceaux = await lire(acces, "tracks", 5); } catch (err) { console.log(`  (albums non mis à jour : ${err.message})`); }
     let morceauxAnnee = [];
-    try { morceauxAnnee = await lire(acces, "tracks", 5, "long_term"); } catch (err) { console.log(`  (album de l'année non mis à jour : ${err.message})`); }
+    try { morceauxAnnee = await lire(acces, "tracks", 5, "medium_term"); } catch (err) { console.log(`  (album de l'année non mis à jour : ${err.message})`); }
     const tops = lireTops({ artistes, morceaux, morceauxAnnee });
     if (!tops.artistes.length && !tops.albums.length) throw new Error("classement vide");
     await writeFile(

@@ -167,7 +167,7 @@
 /* Humeurs : liste façon menu de baladeur */
 .question { margin: 0; padding: 10px 12px 6px; font-size: 17px; font-weight: 700; }
 .question strong { color: #8fb4ff; }
-.humeurs { list-style: none; margin: 0; padding: 0 0 6px; overflow-y: auto; flex: 1 1 auto; scrollbar-width: none; }
+.humeurs { position: relative; list-style: none; margin: 0; padding: 0 0 6px; overflow-y: auto; flex: 1 1 auto; scrollbar-width: none; }
 .humeurs li {
   display: flex; justify-content: space-between; align-items: center;
   min-height: 30px; padding: 0 12px; font-size: 14px; cursor: pointer;
@@ -179,6 +179,15 @@
 }
 .humeurs li.parcourir { color: #9fb0d6; font-style: italic; }
 .humeurs li.parcourir[aria-selected="true"] { color: #fff; }
+
+/* Tops : rang, vignette, nom (et artiste pour un album) */
+.classement li { gap: 8px; min-height: 44px; padding: 3px 12px; }
+.classement li::after { display: none; }
+.top-rang { width: 1.4em; text-align: right; font-size: 12px; opacity: .7; flex: none; }
+.classement img { width: 36px; height: 36px; border-radius: 3px; object-fit: cover; flex: none; background: #ffffff1a; }
+.top-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top-nom, .top-texte small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-texte small { font-size: 11px; opacity: .75; }
 
 /* Titre du carrousel : toujours entier, la police rétrécit si besoin (voir ajusterTitre) */
 .infos { padding: 0 12px 8px; text-align: center; position: relative; z-index: 2; }

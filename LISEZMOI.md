@@ -48,3 +48,20 @@ Une playlist doit être **publique** sur Spotify pour que son aperçu affiche se
 - `npm run serve`, puis ouvrir http://127.0.0.1:8777/
 - `npm test` : tests intégrés à Node, aucune dépendance.
 - `npm run maj` : playlists, films et textes ; `npm run textes` : textes seulement.
+
+## Mes tops Spotify dans l'iPod (MENU → top artists / top albums)
+
+Chaque jour, `npm run tops` lit mes artistes et morceaux les plus écoutés des 6 derniers mois
+(Spotify ne classe pas les albums : ils sont déduits des morceaux). Il faut Spotify Premium
+(règle de Spotify depuis février 2026 pour les applis personnelles).
+
+Mise en place, une seule fois :
+
+1. Sur https://developer.spotify.com/dashboard, « Create app » : nom libre, Redirect URI
+   `http://127.0.0.1:8888/callback`, cocher « Web API ».
+2. Dans un terminal, dans ce dossier : `npm run spotify:autoriser`, coller le Client ID et le
+   Client secret, puis accepter dans le navigateur. Les trois secrets (SPOTIFY_CLIENT_ID,
+   SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN) sont rangés dans GitHub par `gh`, sans être
+   affichés.
+
+Tant que ce n'est pas fait, les entrées « top » n'apparaissent pas dans le menu.

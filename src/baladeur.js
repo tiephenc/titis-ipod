@@ -1,6 +1,9 @@
 // Interactions du baladeur.
-// Vues : carrousel (au départ) ⇄ aperçu → ouverture de Spotify ; MENU mène aux humeurs.
+// Vues : carrousel (au départ) ⇄ aperçu → ouverture de Spotify.
+// MENU mène au menu principal : playlists, humeurs, top artists, top albums.
 import playlists from "../donnees/playlists.js";
+import tops from "../donnees/tops.js";
+import { creerListe, entreesMenu, lienAppli } from "./menu-ipod.js";
 import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
 import { ouvrirPlaylist } from "./ouvrir.js";
@@ -13,7 +16,6 @@ const titre = $(".titre");
 const position = $(".position");
 const annonce = $(".annonce");
 const molette = $(".molette");
-const listeHumeurs = $(".humeurs");
 const vueApercu = $(".vue-apercu");
 
 const n = playlists.length;
@@ -30,7 +32,6 @@ const reponses = [
   ...playlists.flatMap((p, i) => (p.humeur ? [{ texte: p.humeur, playlist: i }] : [])),
   { texte: PARCOURIR, playlist: null },
 ];
-let choixHumeur = 0; // ligne sélectionnée dans la liste des réponses
 
 function annoncer(texte) { annonce.textContent = texte; }
 function retour() { navigator.vibrate?.(8); clic(); }
@@ -44,41 +45,32 @@ function montrerVue(nom) {
   majMoletteAria();
 }
 
+// Listes de l'écran, selon la vue.
+const humeurs = creerListe($(".humeurs"), "humeur");
+const menuPrincipal = creerListe($(".menu-ipod"), "menu");
+const classement = creerListe($(".classement"), "top");
+const listes = { humeurs, menu: menuPrincipal, classement };
+const listeActive = () => listes[vue] ?? null;
+
 function majMoletteAria() {
-  const [valeur, max, texte] =
-    vue === "humeurs"
-      ? [choixHumeur + 1, reponses.length, reponses[choixHumeur].texte]
-      : [index + 1, n, playlists[index].titre];
+  const l = listeActive();
+  const [valeur, max, texte] = l
+    ? [l.choix + 1, l.taille, l.texte()]
+    : [index + 1, n, playlists[index].titre];
   molette.setAttribute("aria-valuemax", String(max));
   molette.setAttribute("aria-valuenow", String(valeur));
   molette.setAttribute("aria-valuetext", `${valeur} sur ${max} : ${texte}`);
 }
 
 // ---------- 2. Humeurs ----------
-const lignes = reponses.map((r, i) => {
-  const li = document.createElement("li");
-  li.id = `humeur-${i}`;
-  li.role = "option";
+humeurs.remplir(reponses, (r, li) => {
   li.textContent = r.texte;
+  li.dataset.texte = r.texte;
   if (r.playlist === null) li.className = "parcourir";
-  li.addEventListener("click", () => { choisirLigne(i); validerHumeur(); });
-  listeHumeurs.append(li);
-  return li;
-});
-
-function choisirLigne(i) {
-  const j = borner(i, reponses.length);
-  if (j === choixHumeur && lignes[j].getAttribute("aria-selected") === "true") return false;
-  choixHumeur = j;
-  lignes.forEach((li, k) => li.setAttribute("aria-selected", String(k === j)));
-  listeHumeurs.setAttribute("aria-activedescendant", lignes[j].id);
-  lignes[j].scrollIntoView({ block: "nearest" });
-  majMoletteAria();
-  return true;
-}
+}, () => validerHumeur());
 
 function validerHumeur() {
-  const { playlist } = reponses[choixHumeur];
+  const { playlist } = reponses[humeurs.choix];
   if (playlist === null) {
     montrerVue("carrousel");
     return;
@@ -86,6 +78,54 @@ function validerHumeur() {
   index = playlist;
   montrerVue("carrousel");
   montrerApercu(true);
+}
+
+// ---------- Menu principal et tops ----------
+const TITRES_TOPS = { artistes: "top artists", albums: "top albums" };
+menuPrincipal.remplir(entreesMenu(tops), (e, li) => {
+  li.textContent = e.texte;
+  li.dataset.texte = e.texte;
+}, (i) => {
+  const { vers } = entreesMenu(tops)[i];
+  if (vers === "carrousel" || vers === "humeurs") montrerVue(vers);
+  else montrerClassement(vers);
+  if (vers === "humeurs") annoncer("how do you feel? Choisissez une humeur avec la molette.");
+});
+
+function montrerClassement(type) {
+  const elements = tops[type] ?? [];
+  $(".classement-titre").textContent = TITRES_TOPS[type];
+  classement.remplir(elements, (e, li) => {
+    const nom = e.nom ?? e.titre;
+    li.dataset.texte = e.artiste ? `${nom}, ${e.artiste}` : nom;
+    const img = document.createElement("img");
+    img.src = e.image || "";
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (!e.image) img.hidden = true;
+    const rang = document.createElement("span");
+    rang.className = "top-rang";
+    rang.textContent = String(elements.indexOf(e) + 1);
+    const texte = document.createElement("span");
+    texte.className = "top-texte";
+    const t = document.createElement("span");
+    t.className = "top-nom";
+    t.textContent = nom;
+    texte.append(t);
+    if (e.artiste) {
+      const a = document.createElement("small");
+      a.textContent = e.artiste;
+      texte.append(a);
+    }
+    li.append(rang, img, texte);
+  }, (i) => {
+    const e = elements[i];
+    annoncer(`Ouverture de Spotify : ${e.nom ?? e.titre}`);
+    ouvrirPlaylist({ lien: e.lien, appli: lienAppli(e.lien) || e.lien });
+  });
+  montrerVue("classement");
+  annoncer(`${TITRES_TOPS[type]} : ${elements.length} éléments. Tournez la molette, appuyez pour écouter.`);
 }
 
 // ---------- 3. Carrousel ----------
@@ -194,14 +234,15 @@ addEventListener("pageshow", (e) => { if (e.persisted) revenir(); });
 
 /** Appui « lecture » (bouton central, ▶❙❙, Entrée, pochette du centre). */
 function appuyer() {
-  if (vue === "humeurs") return validerHumeur();
+  if (listeActive()) return listeActive().valider();
   if (vue === "carrousel") return montrerApercu();
   if (vue === "apercu") return lancerOuverture();
 }
 
 /** Un cran de molette, de ◀◀/▶▶ ou de flèche. */
 function avancer(sens) {
-  if (vue === "humeurs") { if (choisirLigne(choixHumeur + sens)) retour(); return; }
+  const l = listeActive();
+  if (l) { if (l.choisir(l.choix + sens)) { majMoletteAria(); retour(); } return; }
   if (vue === "ouverture") return;
   aller(index + sens);
 }
@@ -209,8 +250,9 @@ function avancer(sens) {
 function menu() {
   if (vue === "ouverture") { clearTimeout(minuterieOuverture); return montrerApercu(); }
   if (vue === "apercu") return montrerVue("carrousel");
-  if (vue === "carrousel") { montrerVue("humeurs"); return; }
-  if (vue === "humeurs") { montrerVue("carrousel"); return; }
+  if (vue === "carrousel") { montrerVue("menu"); annoncer("Menu : playlists, humeurs, tops."); return; }
+  if (vue === "menu") return montrerVue("carrousel");
+  if (vue === "humeurs" || vue === "classement") return montrerVue("menu");
 }
 
 vueApercu.addEventListener("click", () => { if (vue === "apercu") lancerOuverture(); });
@@ -291,6 +333,5 @@ molette.addEventListener("keydown", (e) => {
 });
 
 brancherBoutonSon($("#ipod .son"));
-choisirLigne(0);
 montrerVue("carrousel");
 addEventListener("resize", () => { if (vue === "carrousel") afficherCarrousel(); });

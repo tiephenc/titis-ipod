@@ -63,7 +63,8 @@ const serveur = createServer(async (req, res) => {
 
 serveur.listen(PORT, "127.0.0.1", () => {
   console.log("\nOuvre cette adresse et accepte (ton navigateur devrait s'ouvrir tout seul) :\n" + adresse + "\n");
-  const ouvrir = process.platform === "win32" ? ["cmd", ["/c", "start", "", adresse]]
+  // Sous Windows, « cmd /c start » couperait l'adresse au premier « & » : rundll32 la garde entière.
+  const ouvrir = process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", adresse]]
     : process.platform === "darwin" ? ["open", [adresse]] : ["xdg-open", [adresse]];
   spawn(ouvrir[0], ouvrir[1], { stdio: "ignore", detached: true }).on("error", () => {}).unref();
 });

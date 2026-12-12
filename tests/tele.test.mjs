@@ -16,5 +16,5 @@ test("date télétexte", () => {
 test("deux onglets : films et séries", () => {
   assert.deepEqual(CHAINES.map((c) => c.id), ["films", "series"]);
   assert.equal(CHAINES[0].lien, "https://letterboxd.com/t1ephen/");
-  assert.equal(CHAINES[1].lien, "https://bingers.app/@tiephenchauvin");
+  assert.equal(CHAINES[1].lien, "https://bingers.app/@titii");
 });

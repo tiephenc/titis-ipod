@@ -1,16 +1,14 @@
 # titi
 
-Mon site perso, lien de la bio Instagram : une étagère de 5 objets années 2000 qu'on fait défiler du doigt. Il remplace mon Linktree.
+Mon site perso, lien de la bio Instagram. En haut, ma carte de contact pro (adresse, copier, formulaire d'e-mail). Dessous, une pile de cartes : chacune ouvre un petit univers années 2000 en plein écran. « ‹ cards » ou un glissement de la barre vers le bas le range. Il remplace mon Linktree.
 
 | Objet | Adresse | Mène à |
 |---|---|---|
 | iPod | `#ipod` | mes 7 playlists Spotify |
 | Caméscope | `#camescope` | CAMERA → Instagram @flashedbytiti, PLAY → TikTok @tiephen_ |
-| Télé | `#tele` | CH 01 : mes 5 derniers films (Letterboxd), CH 02 : Bingers |
-| Téléphone à clapet | `#telephone` | m'écrire un e-mail |
+| Télé | `#tele` | onglet films : mes 5 derniers films notés (Letterboxd) ; onglet séries : mes 5 dernières séries (Bingers @titii) |
+| Téléphone à clapet | `#telephone` | un petit mot dans mes DM Instagram (@tiephen_) |
 | Blog | `#blog` | mes textes |
-
-Un bouton **contact** (contact pro : collaborations, booking, presse) est toujours visible en bas, à côté de la pilule qui ouvre la vue d'ensemble de l'étagère (aussi avec un pincement à deux doigts).
 
 On peut partager un objet précis : `https://tiephenc.github.io/titis-ipod/#blog`.
 
@@ -24,7 +22,7 @@ Pour retirer un texte, supprimer le fichier. Un fichier qui ne suit pas ce forma
 
 ## Ce qui se met à jour tout seul
 
-Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu) et mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
+Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu) mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`) et ma page publique Bingers (`https://bingers.app/@titii`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
 
 ## Changer les playlists
 

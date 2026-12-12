@@ -64,18 +64,12 @@
 }
 .tel-texte:focus { outline: none; }
 .tel-texte::placeholder { color: #10202a88; }
-.tel-secours {
-  position: absolute; inset: 8px; border-radius: 8px;
-  display: grid; place-content: center; gap: 8px; text-align: center;
-  background: #d6ecf5f2;
+.tel-note {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0;
+  padding: 8px 10px; border-radius: 8px; text-align: center;
+  background: #10202a; color: #d6ecf5; font-size: 12px;
 }
-.tel-secours[hidden] { display: none; }
-.tel-secours p { margin: 0; }
-.tel-adresse { word-break: break-all; user-select: all; -webkit-user-select: all; font-size: 13px; }
-.tel-copier {
-  justify-self: center; min-height: 44px; padding: 0 22px; border-radius: 22px;
-  background: #10202a; color: #d6ecf5; font: 700 13px/1 ui-monospace, monospace;
-}
+.tel-note[hidden] { display: none; }
 
 /* Clavier */
 .tel-bas {

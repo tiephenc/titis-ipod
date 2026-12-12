@@ -1,8 +1,14 @@
-// Contact pro : fiche toujours accessible, adresse affichée à l'ouverture, e-mail préparé.
-import { adresse } from "./telephone.js";
+// Contact pro : la carte de visite en haut de l'accueil. L'adresse est assemblée au chargement
+// du script (jamais écrite d'un seul tenant dans le code), et l'e-mail est préparé.
 import { clic } from "./son.js";
 
+const MORCEAUX = ["tiephenchauvin", "zohomail", "eu"];
+
 export const MOTIFS = ["collaboration", "booking", "press", "other"];
+
+export function adresse() {
+  return `${MORCEAUX[0]}${String.fromCharCode(64)}${MORCEAUX[1]}.${MORCEAUX[2]}`;
+}
 
 export function lienPro({ nom = "", motif = "other", message = "" }) {
   const n = nom.trim();
@@ -13,67 +19,48 @@ export function lienPro({ nom = "", motif = "other", message = "" }) {
 }
 
 export function demarrerContact() {
-  const bouton = document.querySelector(".nav-contact");
-  const fiche = document.querySelector(".contact");
-  if (!bouton || !fiche) return;
-  const etagere = document.querySelector(".etagere");
-  const navigation = document.querySelector(".navigation");
-  const champAdresse = fiche.querySelector(".contact-adresse");
-  const copier = fiche.querySelector(".contact-copier");
-  const formulaire = fiche.querySelector(".contact-formulaire");
-  const etat = fiche.querySelector(".contact-etat");
+  const carte = document.querySelector(".contact");
+  if (!carte) return;
+  const champAdresse = carte.querySelector(".contact-adresse");
+  const copier = carte.querySelector(".contact-copier");
+  const formulaire = carte.querySelector(".contact-formulaire");
+  const etat = carte.querySelector(".contact-etat");
+  let attente;
 
-  function ouvrir() {
-    champAdresse.textContent = adresse();
-    copier.textContent = "copy";
-    etat.textContent = "";
-    fiche.hidden = false;
-    etagere.inert = true;
-    navigation.inert = true;
-    bouton.setAttribute("aria-expanded", "true");
-    navigator.vibrate?.(10);
-    clic();
-    fiche.querySelector(".contact-fermer").focus({ preventScroll: true });
-  }
-  function fermer() {
-    if (fiche.hidden) return;
-    fiche.hidden = true;
-    etagere.inert = false;
-    navigation.inert = false;
-    bouton.setAttribute("aria-expanded", "false");
-    bouton.focus({ preventScroll: true });
-  }
-
-  bouton.addEventListener("click", ouvrir);
-  document.querySelectorAll(".ouvre-contact").forEach((b) => b.addEventListener("click", () => {
-    document.dispatchEvent(new CustomEvent("fermer-ensemble"));
-    ouvrir();
-  }));
-  fiche.querySelector(".contact-fermer").addEventListener("click", fermer);
-  fiche.addEventListener("click", (e) => { if (e.target === fiche) fermer(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") fermer(); });
+  champAdresse.textContent = adresse();
 
   copier.addEventListener("click", async () => {
+    clic();
     try {
       await navigator.clipboard.writeText(adresse());
       copier.textContent = "copied!";
     } catch {
+      // Navigateur d'Instagram sans presse-papiers : on sélectionne l'adresse.
       const plage = document.createRange();
       plage.selectNodeContents(champAdresse);
       getSelection().removeAllRanges();
       getSelection().addRange(plage);
       copier.textContent = "selected";
     }
+    setTimeout(() => { copier.textContent = "copy"; }, 2000);
   });
 
   formulaire.addEventListener("submit", (e) => {
     e.preventDefault();
+    clic();
     const donnees = new FormData(formulaire);
+    etat.textContent = "opening your mail app…";
     location.href = lienPro({
       nom: String(donnees.get("nom") ?? ""),
       motif: String(donnees.get("motif") ?? "other"),
       message: String(donnees.get("message") ?? ""),
     });
-    etat.textContent = "opening your mail app… nothing? copy the address above.";
+    // Rien ne s'est ouvert (fréquent dans le navigateur d'Instagram) : on le dit clairement.
+    clearTimeout(attente);
+    attente = setTimeout(() => {
+      if (document.visibilityState === "visible") {
+        etat.textContent = "nothing opened? copy the address above and write from your mail app.";
+      }
+    }, 1500);
   });
 }

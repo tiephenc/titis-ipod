@@ -2,7 +2,7 @@
 
 const ENTITES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
-function texte(brut) {
+export function texte(brut) {
   if (brut == null) return null;
   const cdata = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/.exec(brut);
   if (cdata) return cdata[1].trim();

@@ -3,7 +3,7 @@ export default [
   {
     "titre": "My Crazy Feminist Girlfriend",
     "annee": "2026",
-    "note": 3,
+    "note": 2.5,
     "vuLe": "2026-12-10",
     "lien": "https://letterboxd.com/t1ephen/film/my-crazy-feminist-girlfriend/"
   },

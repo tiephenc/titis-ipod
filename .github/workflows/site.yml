@@ -35,12 +35,13 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Mise à jour depuis Spotify et Letterboxd
+      - name: Mise à jour depuis Spotify, Letterboxd et Bingers
         id: maj
         if: github.event_name != 'push'
         run: |
           npm run playlists || echo "echec=1" >> "$GITHUB_OUTPUT"
           npm run films || echo "echec=1" >> "$GITHUB_OUTPUT"
+          npm run series || echo "echec=1" >> "$GITHUB_OUTPUT"
           # Une trace par mois : le dépôt reste actif, GitHub ne met pas la tâche en pause.
           if [ "$(date +%d)" = "01" ]; then date -u +%F > donnees/derniere-verification.txt; fi
 

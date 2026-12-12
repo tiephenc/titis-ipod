@@ -1,0 +1,101 @@
+/* Accueil : carte pro en verre, puis la pile de cartes. Un objet ouvert occupe tout l'écran. */
+
+body {
+  background:
+    radial-gradient(60% 35% at 15% 5%, #3b5bb855, transparent 70%),
+    radial-gradient(50% 30% at 95% 30%, #7b4fd040, transparent 70%),
+    radial-gradient(60% 30% at 30% 95%, #1fa5a033, transparent 70%),
+    #0b0c12;
+  background-attachment: fixed;
+}
+
+.accueil {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 26px;
+}
+
+/* ---------- Pile de cartes (.univers ; .pile est la batterie de l'iPod) ---------- */
+.univers { display: grid; padding-bottom: 8px; }
+.univers-titre {
+  margin: 0 4px 12px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: #9aa3b2; font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+}
+.univers-son { min-width: 44px; min-height: 44px; font-size: 16px; border-radius: 22px; }
+
+.carte {
+  --fond: linear-gradient(160deg, #2a2c31, #141518);
+  --texte: #eef2f8;
+  height: 92px;
+  margin-top: -26px;
+  padding: 12px 16px 0;
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: start;
+  border-radius: 20px;
+  color: var(--texte); text-decoration: none;
+  background: linear-gradient(180deg, #ffffff2e, #ffffff00 40%), var(--fond);
+  box-shadow: inset 0 1px 0 #ffffff55, inset 0 0 0 1px #ffffff14, 0 -10px 24px #0009;
+  position: relative;
+  transition: transform .22s cubic-bezier(.2,.9,.3,1.2);
+}
+.carte:first-of-type { margin-top: 0; }
+.carte:last-of-type { height: 110px; }
+.carte:active { transform: translateY(-8px); }
+@media (hover: hover) { .carte:hover { transform: translateY(-6px); } }
+.carte-icone svg { width: 48px; height: 60px; margin-top: -4px; filter: drop-shadow(0 3px 4px #0008); }
+.carte-texte { display: grid; gap: 2px; padding-top: 4px; min-width: 0; }
+.carte-nom { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+.carte-sous { font-size: 12px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carte-fleche { font-size: 26px; line-height: 1; padding-top: 8px; opacity: .6; }
+
+.carte-ipod { --fond: linear-gradient(160deg, #26272c, #0d0e10); }
+.carte-camescope { --fond: linear-gradient(160deg, #6a6e77, #3a3d44 60%, #26282d); }
+.carte-tele { --fond: linear-gradient(160deg, #1a1b20, #050506); }
+.carte-tele .carte-nom { color: #ffeb3b; font-family: ui-monospace, "Courier New", monospace; }
+.carte-telephone { --fond: linear-gradient(160deg, #6a48a8, #3a2463 60%, #261643); }
+.carte-blog {
+  --fond: linear-gradient(160deg, #e9eef5d9, #c3cedbcc);
+  --texte: #1d2633;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+
+/* ---------- Objet ouvert ---------- */
+.objet {
+  display: none;
+  position: fixed; inset: 0; z-index: 20;
+  padding: calc(var(--barre) + env(safe-area-inset-top) + 12px) 12px calc(12px + env(safe-area-inset-bottom));
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 40% at 50% 0%, #1d2440, transparent 70%),
+    #0b0c12;
+}
+.objet.ouvert { display: grid; }
+
+.barre-objet {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 30;
+  height: calc(var(--barre) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 10px 0;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  color: #eef2f8;
+  background: linear-gradient(180deg, #ffffff1f, #ffffff08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset 0 -1px 0 #ffffff22;
+  touch-action: none; /* le glissement vers le bas est géré par la page */
+}
+.barre-objet[hidden] { display: none; }
+.barre-retour {
+  justify-self: start;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 22px;
+  font-size: 14px; font-weight: 600;
+  background: #ffffff1a; box-shadow: inset 0 1px 0 #ffffff40;
+}
+.barre-poignee { width: 40px; height: 5px; border-radius: 3px; background: #ffffff55; }
+.barre-nom { justify-self: end; padding-right: 6px; font-size: 13px; letter-spacing: .08em; color: #c8d0dc; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carte { transition: none; }
+}

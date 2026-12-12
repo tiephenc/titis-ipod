@@ -21,10 +21,28 @@ async function jetonAcces() {
   return (await r.json()).access_token;
 }
 
-async function lire(acces, chemin) {
-  const r = await fetch(`https://api.spotify.com/v1/me/top/${chemin}`, { headers: { Authorization: `Bearer ${acces}` } });
-  if (!r.ok) throw new Error(`${chemin} : HTTP ${r.status}`);
-  return (await r.json()).items ?? [];
+async function page(acces, type, offset) {
+  const url = `https://api.spotify.com/v1/me/top/${type}?time_range=medium_term&limit=10&offset=${offset}`;
+  for (let essai = 0; essai < 3; essai++) {
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${acces}` } });
+    if (r.ok) return (await r.json()).items ?? [];
+    if (r.status < 500 && r.status !== 429) throw new Error(`${type} : HTTP ${r.status}`);
+    await new Promise((ok) => setTimeout(ok, 1500 * (essai + 1)));
+  }
+  throw new Error(`${type} : Spotify indisponible`);
+}
+
+// Par pages de 10, une à la fois (les applis personnelles sont limitées) ;
+// si une page suivante échoue, on garde ce qui a déjà été lu.
+async function lire(acces, type, pages) {
+  const tout = [];
+  for (let k = 0; k < pages; k++) {
+    let items;
+    try { items = await page(acces, type, k * 10); } catch (err) { if (!tout.length) throw err; console.log(`  (${type} : ${err.message}, ${tout.length} gardés)`); break; }
+    tout.push(...items);
+    if (items.length < 10) break;
+  }
+  return tout;
 }
 
 if (!(id && secret && jeton)) {
@@ -32,10 +50,9 @@ if (!(id && secret && jeton)) {
 } else {
   try {
     const acces = await jetonAcces();
-    const [artistes, morceaux] = await Promise.all([
-      lire(acces, "artists?time_range=medium_term&limit=20"),
-      lire(acces, "tracks?time_range=medium_term&limit=50"),
-    ]);
+    const artistes = await lire(acces, "artists", 1);
+    let morceaux = [];
+    try { morceaux = await lire(acces, "tracks", 5); } catch (err) { console.log(`  (albums non mis à jour : ${err.message})`); }
     const tops = lireTops({ artistes, morceaux });
     if (!tops.artistes.length && !tops.albums.length) throw new Error("classement vide");
     await writeFile(

@@ -91,5 +91,11 @@ export default {
       "image": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042",
       "lien": "https://open.spotify.com/album/289GZwycrFReuNB706obBx"
     }
-  ]
+  ],
+  "albumAnnee": {
+    "titre": "BĒYĀH",
+    "artiste": "Damso",
+    "image": "https://i.scdn.co/image/ab67616d0000b273eac8067e62a9aa7b4efa37ce",
+    "lien": "https://open.spotify.com/album/6y0rmE7jkFS9cB03Gw0qKV"
+  }
 };

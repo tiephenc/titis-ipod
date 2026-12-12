@@ -12,3 +12,11 @@ test("objetDepuisAdresse", () => {
   assert.equal(objetDepuisAdresse(""), "ipod");
   assert.equal(objetDepuisAdresse("#nimporte"), "ipod");
 });
+
+test("pincement : rapprocher deux doigts de 30 % ouvre la vue d'ensemble", async () => {
+  const { estPincement } = await import("../src/etagere.js");
+  assert.equal(estPincement(200, 130), true);
+  assert.equal(estPincement(200, 150), false);
+  assert.equal(estPincement(200, 260), false);
+  assert.equal(estPincement(0, 0), false);
+});

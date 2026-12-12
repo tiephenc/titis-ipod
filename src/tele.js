@@ -1,9 +1,9 @@
-// Télé et télécommande : CH 01 films (Letterboxd, télétexte), CH 02 séries (Bingers).
+// Télé : deux onglets sur l'écran, films (Letterboxd, en télétexte) et séries (Bingers).
 import { clic } from "./son.js";
 
 export const CHAINES = [
-  { num: 1, page: "P101", nom: "FILMS", lien: "https://letterboxd.com/t1ephen/", bouton: "Ouvrir Letterboxd" },
-  { num: 2, page: "P102", nom: "SÉRIES", lien: "https://bingers.app/@tiephenchauvin", bouton: "Ouvrir Bingers" },
+  { id: "films", lien: "https://letterboxd.com/t1ephen/", bouton: "open letterboxd ↗" },
+  { id: "series", lien: "https://bingers.app/@tiephenchauvin", bouton: "open bingers ↗" },
 ];
 
 export function etoiles(note) {
@@ -16,20 +16,15 @@ export function dateTeletexte(iso) {
   return j && m ? `${j}/${m}` : "";
 }
 
-export function chaineVoisine(i, sens) {
-  return (i + sens + CHAINES.length) % CHAINES.length;
-}
-
 export async function demarrerTele() {
   const racine = document.getElementById("tele");
   if (!racine) return;
   const ecran = racine.querySelector(".tv-ecran");
+  const onglets = [...racine.querySelectorAll(".tv-onglet")];
   const pages = [...racine.querySelectorAll(".ttx")];
-  const indicateur = racine.querySelector(".tv-ch");
   const liste = racine.querySelector(".ttx-films");
-  const ok = racine.querySelector(".tc-ok");
+  const ouvrir = racine.querySelector(".tv-ouvrir");
   const reduit = matchMedia("(prefers-reduced-motion: reduce)");
-  let courante = 0;
   let minuteur;
 
   let films = [];
@@ -37,11 +32,14 @@ export async function demarrerTele() {
   liste.replaceChildren();
   if (!films.length) {
     const li = document.createElement("li");
+    li.className = "ttx-vide";
     li.textContent = "no films yet";
     liste.append(li);
   }
   for (const f of films) {
     const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = /^https:\/\/letterboxd\.com\//.test(f.lien) ? f.lien : CHAINES[0].lien;
     const date = document.createElement("span");
     date.className = "ttx-date";
     date.textContent = dateTeletexte(f.vuLe);
@@ -51,34 +49,46 @@ export async function demarrerTele() {
     const note = document.createElement("span");
     note.className = "ttx-note";
     note.textContent = etoiles(f.note);
-    li.append(date, titre, note);
+    const fleche = document.createElement("span");
+    fleche.className = "ttx-fleche";
+    fleche.setAttribute("aria-hidden", "true");
+    fleche.textContent = "›";
+    a.append(date, titre, note, fleche);
+    li.append(a);
     liste.append(li);
   }
 
-  function afficher(i) {
-    courante = i;
+  function afficher(i, avecNeige) {
     const c = CHAINES[i];
+    onglets.forEach((o, n) => {
+      o.setAttribute("aria-selected", String(n === i));
+      o.tabIndex = n === i ? 0 : -1;
+    });
     pages.forEach((p, n) => { p.hidden = n !== i; });
-    indicateur.textContent = `CH ${String(c.num).padStart(2, "0")}`;
-    ok.setAttribute("aria-label", c.bouton);
+    ouvrir.href = c.lien;
+    ouvrir.textContent = c.bouton;
     clearTimeout(minuteur);
-    if (!reduit.matches) {
+    if (avecNeige && !reduit.matches) {
       ecran.classList.add("tv-neige");
       minuteur = setTimeout(() => ecran.classList.remove("tv-neige"), 300);
     }
   }
 
-  const zapper = (i) => { navigator.vibrate?.(8); clic(); afficher(i); };
-  const ouvrir = () => { navigator.vibrate?.(15); clic(); location.assign(CHAINES[courante].lien); };
+  onglets.forEach((o, i) => {
+    o.addEventListener("click", () => {
+      if (o.getAttribute("aria-selected") === "true") return;
+      navigator.vibrate?.(8);
+      clic();
+      afficher(i, true);
+    });
+    o.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const j = (i + 1) % onglets.length;
+      afficher(j, true);
+      onglets[j].focus();
+    });
+  });
 
-  racine.querySelector(".tc-plus").addEventListener("click", () => zapper(chaineVoisine(courante, 1)));
-  racine.querySelector(".tc-moins").addEventListener("click", () => zapper(chaineVoisine(courante, -1)));
-  for (const b of racine.querySelectorAll(".tc-num")) {
-    b.addEventListener("click", () => zapper(Number(b.dataset.chaine)));
-  }
-  ok.addEventListener("click", ouvrir);
-  ecran.addEventListener("click", ouvrir);
-
-  afficher(0);
-  ecran.classList.remove("tv-neige");
+  afficher(0, false);
 }

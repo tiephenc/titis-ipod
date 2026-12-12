@@ -1,63 +1,70 @@
-/* Blog d'époque : bannière, fond à motif, cadres, petites étoiles. Défilement vertical interne. */
+/* Blog : sobre, années 2000 (fenêtre à barre de titre, typo de bureau) et verre dépoli. */
 
 #blog { place-items: stretch; padding: env(safe-area-inset-top) 0 0; }
 .blog {
   height: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  padding: 0 14px 24px;
-  color: #2b1d3a;
-  font: 15px/1.55 Georgia, "Times New Roman", serif;
+  padding: 18px 16px 28px;
+  color: #1d2633;
+  font: 15px/1.6 "Lucida Grande", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
   background:
-    radial-gradient(circle at 25% 25%, #ffffff26 0 2px, transparent 2.5px) 0 0 / 22px 22px,
-    radial-gradient(circle at 75% 75%, #ff9ad522 0 2px, transparent 2.5px) 0 0 / 22px 22px,
-    linear-gradient(180deg, #1c1030, #2d1650 60%, #3b1a5e);
+    radial-gradient(60% 40% at 15% 10%, #a9c8ff66, transparent 70%),
+    radial-gradient(50% 35% at 90% 35%, #e6d3ff55, transparent 70%),
+    radial-gradient(70% 40% at 30% 90%, #9fe0e055, transparent 70%),
+    linear-gradient(180deg, #c9d3df, #9eabbb);
+  background-attachment: local;
   scrollbar-width: thin;
-  scrollbar-color: #ff9ad5 #1c1030;
+  scrollbar-color: #ffffff99 transparent;
 }
-.blog-banniere {
-  margin: 0 -14px 16px;
-  padding: 18px 14px 14px;
-  text-align: center;
-  color: #fff;
-  background:
-    repeating-linear-gradient(45deg, #ffffff0f 0 6px, transparent 6px 12px),
-    linear-gradient(180deg, #ff5fb7, #9b4dff);
-  border-bottom: 3px double #ffd6f0;
-  box-shadow: 0 4px 0 #00000044;
+
+/* Panneaux de verre : flou, liseré clair, reflet en haut. */
+.blog-banniere, .blog-article, .blog-vide {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff8c, #ffffff4d 45%, #ffffff40);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #ffffff99, 0 10px 30px #3a4a6033;
 }
+
+.blog-banniere { margin: 0 0 18px; padding: 0 0 16px; text-align: center; overflow: hidden; }
+.blog-banniere::before { /* barre de titre */
+  content: "titi — journal";
+  display: block;
+  padding: 7px 0;
+  margin-bottom: 14px;
+  font-size: 11px; letter-spacing: .08em; color: #4a5568;
+  background: linear-gradient(180deg, #ffffffcc, #e3e9f0aa 50%, #d4dce6aa 51%, #e8edf3aa);
+  border-bottom: 1px solid #ffffffaa;
+}
+.blog-banniere::after { /* trois pastilles grises de fenêtre */
+  content: ""; position: absolute; left: 12px; top: 10px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #aab4c2;
+  box-shadow: 13px 0 #aab4c2, 26px 0 #aab4c2;
+}
+.blog-etoiles { display: none; }
 .blog-banniere h2 {
   margin: 0;
-  font: italic 700 32px/1 "Trebuchet MS", Georgia, serif;
+  font: 300 30px/1.1 "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   letter-spacing: .02em;
-  text-shadow: 2px 2px 0 #5a1d8c, 0 0 12px #fff8;
+  color: #1d2633;
 }
-.blog-etoiles { margin: 0 0 4px; color: #fff59d; letter-spacing: .4em; font-size: 12px; }
-.blog-sous-titre { margin: 6px 0 10px; font-size: 13px; color: #ffe6f6; font-style: italic; }
+.blog-sous-titre { margin: 4px 0 12px; font-size: 13px; color: #5b6678; }
 .blog-compteur {
   display: inline-block; margin: 0;
-  padding: 3px 8px;
-  font: 700 12px/1 ui-monospace, "Courier New", monospace;
-  letter-spacing: .12em;
-  color: #7cff6b; background: #000;
-  border: 2px inset #888;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 600 11px/1 ui-monospace, "Courier New", monospace; letter-spacing: .12em;
+  color: #2f3b4c;
+  background: linear-gradient(180deg, #ffffffcc, #dfe6ee99);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px #3a4a6040;
 }
-.blog-article, .blog-vide {
-  margin: 0 0 16px;
-  padding: 14px 14px 6px;
-  background: #fff8fd;
-  border: 2px solid #ff9ad5;
-  outline: 1px dashed #ffffff88;
-  outline-offset: 3px;
-  box-shadow: 4px 4px 0 #00000055;
-}
-.blog-article h3 {
-  margin: 0;
-  font: 700 18px/1.25 "Trebuchet MS", Georgia, serif;
-  color: #6a1fb0;
-}
-.blog-article h3::before { content: "✧ "; color: #ff5fb7; }
-.blog-date { margin: 2px 0 10px; font: 11px/1 ui-monospace, monospace; color: #9b7cb8; letter-spacing: .08em; }
-.blog-article p:not(.blog-date) { margin: 0 0 10px; white-space: pre-line; overflow-wrap: anywhere; }
-.blog-vide { text-align: center; font-style: italic; padding-bottom: 14px; }
-.blog-pied { margin: 8px 0 0; text-align: center; font: 11px/1.4 ui-monospace, monospace; color: #c9b3e6; }
+
+.blog-article, .blog-vide { margin: 0 0 14px; padding: 16px 18px 6px; }
+.blog-article h3 { margin: 0; font: 600 18px/1.3 "Helvetica Neue", "Segoe UI", system-ui, sans-serif; color: #141c27; }
+.blog-date { margin: 2px 0 12px; font-size: 11px; color: #6b7688; letter-spacing: .1em; text-transform: uppercase; }
+.blog-article p:not(.blog-date) { margin: 0 0 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.blog-vide { text-align: center; color: #5b6678; font-style: italic; padding-bottom: 16px; }
+.blog-pied { margin: 10px 0 0; text-align: center; font-size: 11px; color: #4f5b6d; letter-spacing: .08em; }

@@ -10,6 +10,8 @@ Mon site perso, lien de la bio Instagram : une étagère de 5 objets années 200
 | Téléphone à clapet | `#telephone` | m'écrire un e-mail |
 | Blog | `#blog` | mes textes |
 
+Un bouton **contact** (contact pro : collaborations, booking, presse) est toujours visible en bas, à côté de la pilule qui ouvre la vue d'ensemble de l'étagère (aussi avec un pincement à deux doigts).
+
 On peut partager un objet précis : `https://tiephenc.github.io/titis-ipod/#blog`.
 
 ## Publier un texte sur le blog

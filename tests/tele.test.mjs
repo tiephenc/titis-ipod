@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { etoiles, dateTeletexte, CHAINES, chaineVoisine } from "../src/tele.js";
+import { etoiles, dateTeletexte, CHAINES } from "../src/tele.js";
 
 test("étoiles", () => {
   assert.equal(etoiles(3.5), "★★★½");
@@ -13,9 +13,8 @@ test("date télétexte", () => {
   assert.equal(dateTeletexte("2026-12-10"), "10/12");
 });
 
-test("CH+ et CH− bouclent", () => {
-  assert.equal(CHAINES.length, 2);
-  assert.equal(chaineVoisine(0, 1), 1);
-  assert.equal(chaineVoisine(1, 1), 0);
-  assert.equal(chaineVoisine(0, -1), 1);
+test("deux onglets : films et séries", () => {
+  assert.deepEqual(CHAINES.map((c) => c.id), ["films", "series"]);
+  assert.equal(CHAINES[0].lien, "https://letterboxd.com/t1ephen/");
+  assert.equal(CHAINES[1].lien, "https://bingers.app/@tiephenchauvin");
 });

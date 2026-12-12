@@ -2,7 +2,7 @@
 
 :root {
   --accent: #3b82f6;
-  --dock: calc(58px + env(safe-area-inset-bottom));
+  --dock: calc(56px + env(safe-area-inset-bottom));
   /* hauteur disponible pour un objet, au-dessus du dock */
   --hauteur-objet: calc(100dvh - var(--dock) - 24px - env(safe-area-inset-top));
 }

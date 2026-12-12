@@ -1,7 +1,7 @@
 /* Caméscope : écran rabattable en haut, corps argent-graphite dessous. */
 
 .cam {
-  --l: min(340px, 92vw);
+  --l: min(340px, calc(100vw - 68px));
   width: var(--l);
   height: min(var(--hauteur-objet), 600px);
   display: flex;

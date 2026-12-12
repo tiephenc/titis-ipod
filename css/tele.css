@@ -1,7 +1,7 @@
 /* Télé cathodique : deux onglets sur l'écran, films en télétexte, gros bouton pour ouvrir. */
 
 .tv {
-  --l: min(350px, 94vw);
+  --l: min(350px, calc(100vw - 68px));
   width: var(--l);
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }

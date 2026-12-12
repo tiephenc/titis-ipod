@@ -11,11 +11,6 @@ export function entreesMenu(tops) {
   ];
 }
 
-export function lienAppli(lien) {
-  const m = /^https:\/\/open\.spotify\.com\/(artist|album|track)\/([A-Za-z0-9]+)/.exec(lien);
-  return m ? `spotify:${m[1]}:${m[2]}` : "";
-}
-
 /** Liste à sélection unique ; rendu(élément, li) remplit chaque ligne. */
 export function creerListe(ul, prefixe) {
   let lignes = [];

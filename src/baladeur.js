@@ -3,7 +3,7 @@
 // MENU mène au menu principal : playlists, humeurs, top artists, top albums.
 import playlists from "../donnees/playlists.js";
 import tops from "../donnees/tops.js";
-import { creerListe, entreesMenu, lienAppli } from "./menu-ipod.js";
+import { creerListe, entreesMenu } from "./menu-ipod.js";
 import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
 import { ouvrirPlaylist } from "./ouvrir.js";
@@ -122,7 +122,7 @@ function montrerClassement(type) {
   }, (i) => {
     const e = elements[i];
     annoncer(`Ouverture de Spotify : ${e.nom ?? e.titre}`);
-    ouvrirPlaylist({ lien: e.lien, appli: lienAppli(e.lien) || e.lien });
+    ouvrirPlaylist(e);
   });
   montrerVue("classement");
   annoncer(`${TITRES_TOPS[type]} : ${elements.length} éléments. Tournez la molette, appuyez pour écouter.`);

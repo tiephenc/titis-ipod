@@ -41,7 +41,6 @@ async function traiter(e) {
     humeur: e.humeur, // null : la playlist n'est pas proposée au lancement
     pochette: `pochettes/${e.id}.${image.format}`,
     lien: `https://open.spotify.com/playlist/${e.id}`,
-    appli: `spotify:playlist:${e.id}`,
     apercu,
     image,
   };

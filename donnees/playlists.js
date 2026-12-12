@@ -7,7 +7,6 @@ export default [
     "humeur": "should i jump off the window?",
     "pochette": "pochettes/47DaawN6lV9FMlPZS1AlAK.jpg",
     "lien": "https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK",
-    "appli": "spotify:playlist:47DaawN6lV9FMlPZS1AlAK",
     "apercu": {
       "titres": 12,
       "dureeMs": 2362989,
@@ -34,7 +33,6 @@ export default [
     "humeur": "where's the fucking tequila shots??",
     "pochette": "pochettes/5FETeKWvnKD7D904Xyvvmt.jpg",
     "lien": "https://open.spotify.com/playlist/5FETeKWvnKD7D904Xyvvmt",
-    "appli": "spotify:playlist:5FETeKWvnKD7D904Xyvvmt",
     "apercu": {
       "titres": 8,
       "dureeMs": 1662134,
@@ -60,7 +58,6 @@ export default [
     "humeur": "baby mama s callin",
     "pochette": "pochettes/6pgz9pxIAyxbFN8zY388WS.jpg",
     "lien": "https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS",
-    "appli": "spotify:playlist:6pgz9pxIAyxbFN8zY388WS",
     "apercu": {
       "titres": 10,
       "dureeMs": 1897564,
@@ -89,7 +86,6 @@ export default [
     "humeur": "see THIS MAN?? THAT'S FUCKIN ME",
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
-    "appli": "spotify:playlist:3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
       "titres": 17,
       "dureeMs": 3172312,
@@ -122,7 +118,6 @@ export default [
     "humeur": "got ur piece on ya? bout' to take this shi down",
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
-    "appli": "spotify:playlist:3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
       "titres": 12,
       "dureeMs": 1977946,
@@ -152,7 +147,6 @@ export default [
     "humeur": "yo what time it is even dawg?",
     "pochette": "pochettes/2hPGv8EQKgiVI0o7cBWfUV.jpg",
     "lien": "https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV",
-    "appli": "spotify:playlist:2hPGv8EQKgiVI0o7cBWfUV",
     "apercu": {
       "titres": 5,
       "dureeMs": 1182126,
@@ -175,7 +169,6 @@ export default [
     "humeur": "u think she's still thinking ab me?",
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
-    "appli": "spotify:playlist:67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
       "titres": 22,
       "dureeMs": 4363789,

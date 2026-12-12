@@ -36,6 +36,7 @@
 }
 .tel-heure { font-size: 26px; letter-spacing: .06em; }
 .tel-notif { animation: tel-clignote 1.4s ease-in-out infinite; }
+.tel-notif > span { display: inline-block; white-space: nowrap; }
 @keyframes tel-clignote { 50% { opacity: .35; } }
 .tel-tap { font: 600 10px/1 ui-monospace, monospace; letter-spacing: .14em; color: #b9a6dd; }
 

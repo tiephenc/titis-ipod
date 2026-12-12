@@ -1,23 +1,8 @@
-// Ouvre une playlist : d'abord l'appli Spotify (lien spotify:), puis la page
-// open.spotify.com si l'appli ne s'est pas ouverte (ordinateur, appli absente…).
-// Dans le navigateur intégré d'Instagram, un lien spotify: peut afficher une page d'erreur
-// qui bloque le repli : on y va donc directement par le lien web.
+// Ouvre une playlist, un artiste ou un album par le lien web open.spotify.com.
+// Sur téléphone, ce lien ouvre directement l'appli si elle est installée, sans
+// question « Open Spotify? » ; sinon le lecteur web. Un seul temps, sans lien
+// spotify: ni repli minuté : annuler une question ne peut plus rien ouvrir.
 
-export function ouvrirPlaylist(
-  p,
-  {
-    aller = (u) => location.assign(u),
-    estVisible = () => document.visibilityState === "visible",
-    attendre = (ms, f) => setTimeout(f, ms),
-    ua = globalThis.navigator?.userAgent ?? "",
-  } = {}
-) {
-  if (/Instagram/i.test(ua)) {
-    aller(p.lien);
-    return;
-  }
-  aller(p.appli);
-  attendre(900, () => {
-    if (estVisible()) aller(p.lien);
-  });
+export function ouvrirPlaylist(p, { aller = (u) => location.assign(u) } = {}) {
+  if (String(p.lien).startsWith("https://open.spotify.com/")) aller(p.lien);
 }

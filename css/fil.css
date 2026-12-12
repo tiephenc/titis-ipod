@@ -36,7 +36,7 @@ body {
   scroll-snap-stop: always;
   display: grid;
   place-items: center;
-  padding: calc(20px + env(safe-area-inset-top)) 34px calc(20px + env(safe-area-inset-bottom)) 14px;
+  padding: calc(20px + env(safe-area-inset-top)) 34px calc(20px + env(safe-area-inset-bottom));
   position: relative;
   overflow: hidden;
 }

@@ -93,9 +93,9 @@ export default {
     }
   ],
   "albumAnnee": {
-    "titre": "BĒYĀH",
-    "artiste": "Damso",
-    "image": "https://i.scdn.co/image/ab67616d0000b273eac8067e62a9aa7b4efa37ce",
-    "lien": "https://open.spotify.com/album/6y0rmE7jkFS9cB03Gw0qKV"
+    "titre": "Divine",
+    "artiste": "Folie's",
+    "image": "https://i.scdn.co/image/ab67616d0000b2730ca869d9ac23016aeb22c3e0",
+    "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
   }
 };

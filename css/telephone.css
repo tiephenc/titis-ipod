@@ -11,6 +11,9 @@
   width: 100%;
   height: min(310px, calc(var(--hauteur-objet) * .52));
   display: grid;
+  /* Une colonne à la largeur du téléphone : la face intérieure (cachée, plus large
+     par son contenu) n'élargit plus la grille ni ne décale la face fermée. */
+  grid-template-columns: minmax(0, 1fr);
   transform-origin: 50% 100%;
 }
 .tel-ouvrir, .tel-interieur {

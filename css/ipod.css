@@ -163,11 +163,6 @@
 .vue { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; z-index: 1; }
 .vue[hidden] { display: none; }
 
-/* Intro */
-.vue-intro { justify-content: center; align-items: center; padding: 20px; text-align: center; }
-.intro-texte { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
-.intro-texte::after { content: "▌"; animation: curseur 1s steps(1) infinite; color: #8fb4ff; }
-@keyframes curseur { 50% { opacity: 0; } }
 
 /* Humeurs : liste façon menu de baladeur */
 .question { margin: 0; padding: 10px 12px 6px; font-size: 17px; font-weight: 700; }
@@ -290,7 +285,7 @@
 /* ---------- Animations réduites ---------- */
 @media (prefers-reduced-motion: reduce) {
   .pochette, .apercu-pochette { transition: none; }
-  .intro-texte::after, .apercu-aide { animation: none; }
+  .apercu-aide { animation: none; }
   .vue-apercu.ouverture .apercu-pochette { transform: none; }
   .vue-apercu.ouverture .chargement-barre { animation-duration: .2s; animation-delay: 0s; }
 }

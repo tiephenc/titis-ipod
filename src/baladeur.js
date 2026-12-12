@@ -1,5 +1,5 @@
 // Interactions du baladeur.
-// Vues : intro → humeurs → carrousel ⇄ aperçu → ouverture de Spotify.
+// Vues : carrousel (au départ) ⇄ aperçu → ouverture de Spotify ; MENU mène aux humeurs.
 import playlists from "../donnees/playlists.js";
 import { angleDepuis, creerCompteur, dansZoneMorte, creerGarde } from "./molette.js";
 import { borner, placement } from "./carrousel.js";
@@ -18,12 +18,11 @@ const vueApercu = $(".vue-apercu");
 
 const n = playlists.length;
 const SEUIL = 8; // px avant qu'un geste devienne une rotation ou un glissement
-const INTRO = "I only have 7 moods in this life";
 const reduit = matchMedia("(prefers-reduced-motion: reduce)");
 // Un double appui ne doit pas sauter l'aperçu : le second appui n'est pris qu'après 450 ms.
 const garde = creerGarde(450);
 
-let vue = "intro";
+let vue = "carrousel";
 let index = 0; // playlist sélectionnée
 // Réponses à « how do YOU feel? » : une par playlist qui a une humeur, puis « parcourir ».
 const PARCOURIR = "wtf just let me browse man";
@@ -53,29 +52,6 @@ function majMoletteAria() {
   molette.setAttribute("aria-valuemax", String(max));
   molette.setAttribute("aria-valuenow", String(valeur));
   molette.setAttribute("aria-valuetext", `${valeur} sur ${max} : ${texte}`);
-}
-
-// ---------- 1. Intro ----------
-let minuterieIntro;
-function lancerIntro() {
-  const el = $(".intro-texte");
-  if (reduit.matches) {
-    el.textContent = INTRO;
-    minuterieIntro = setTimeout(finIntro, 1800);
-    return;
-  }
-  let i = 0;
-  const taper = () => {
-    el.textContent = INTRO.slice(0, ++i);
-    minuterieIntro = setTimeout(i < INTRO.length ? taper : finIntro, i < INTRO.length ? 55 : 1100);
-  };
-  minuterieIntro = setTimeout(taper, 350);
-}
-function finIntro() {
-  if (vue !== "intro") return;
-  clearTimeout(minuterieIntro);
-  montrerVue("humeurs");
-  annoncer("how do you feel? Choisissez une humeur avec la molette.");
 }
 
 // ---------- 2. Humeurs ----------
@@ -218,7 +194,6 @@ addEventListener("pageshow", (e) => { if (e.persisted) revenir(); });
 
 /** Appui « lecture » (bouton central, ▶❙❙, Entrée, pochette du centre). */
 function appuyer() {
-  if (vue === "intro") return finIntro();
   if (vue === "humeurs") return validerHumeur();
   if (vue === "carrousel") return montrerApercu();
   if (vue === "apercu") return lancerOuverture();
@@ -226,14 +201,12 @@ function appuyer() {
 
 /** Un cran de molette, de ◀◀/▶▶ ou de flèche. */
 function avancer(sens) {
-  if (vue === "intro") return finIntro();
   if (vue === "humeurs") { if (choisirLigne(choixHumeur + sens)) retour(); return; }
   if (vue === "ouverture") return;
   aller(index + sens);
 }
 
 function menu() {
-  if (vue === "intro") return finIntro();
   if (vue === "ouverture") { clearTimeout(minuterieOuverture); return montrerApercu(); }
   if (vue === "apercu") return montrerVue("carrousel");
   if (vue === "carrousel") { montrerVue("humeurs"); return; }
@@ -241,7 +214,6 @@ function menu() {
 }
 
 vueApercu.addEventListener("click", () => { if (vue === "apercu") lancerOuverture(); });
-$(".vue-intro").addEventListener("click", finIntro);
 
 // ---------- Molette : rotation du doigt sur l'anneau ----------
 const compteur = creerCompteur(30);
@@ -320,12 +292,5 @@ molette.addEventListener("keydown", (e) => {
 
 brancherBoutonSon($("#ipod .son"));
 choisirLigne(0);
-// L'intro ne démarre que la première fois que l'iPod est à l'écran.
-let introLancee = false;
-document.addEventListener("objet-visible", (e) => {
-  if (e.detail.id === "ipod" && !introLancee) {
-    introLancee = true;
-    lancerIntro();
-  }
-});
+montrerVue("carrousel");
 addEventListener("resize", () => { if (vue === "carrousel") afficherCarrousel(); });

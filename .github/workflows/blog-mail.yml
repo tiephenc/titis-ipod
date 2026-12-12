@@ -1,0 +1,47 @@
+# Blog par e-mail : toutes les 15 minutes, lit la boîte Gmail du blog.
+# Un e-mail envoyé depuis mon adresse (authentifiée) devient un texte dans textes/,
+# puis la tâche « Site » est relancée pour publier.
+name: Blog par e-mail
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: blog-mail
+  cancel-in-progress: false
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests -p "test_*.py"
+
+      - name: Lire les e-mails
+        id: courrier
+        env:
+          BLOG_IMAP_USER: ${{ secrets.BLOG_IMAP_USER }}
+          BLOG_IMAP_MOT_DE_PASSE: ${{ secrets.BLOG_IMAP_MOT_DE_PASSE }}
+          BLOG_EXPEDITEUR: ${{ secrets.BLOG_EXPEDITEUR }}
+        run: python3 outils/courrier_blog.py
+
+      - name: Enregistrer et publier
+        if: steps.courrier.outputs.nouveaux != '' && steps.courrier.outputs.nouveaux != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add textes
+          git commit -m "Blog : nouveau texte reçu par e-mail"
+          git pull --rebase
+          git push
+          gh workflow run site.yml --ref main

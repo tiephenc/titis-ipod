@@ -33,7 +33,7 @@ jobs:
           node-version: 22
 
       - name: Tests
-        run: npm test
+        run: npm test && python3 -m unittest discover -s tests -p "test_*.py"
 
       - name: Mise à jour depuis Spotify, Letterboxd et Bingers
         id: maj

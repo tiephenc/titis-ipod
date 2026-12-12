@@ -9,6 +9,7 @@
     "playlists": "node outils/maj-playlists.mjs",
     "films": "node outils/maj-films.mjs",
     "textes": "node outils/maj-textes.mjs",
-    "series": "node outils/maj-series.mjs"
+    "series": "node outils/maj-series.mjs",
+    "test:blog": "python -m unittest discover -s tests -p \"test_*.py\""
   }
 }

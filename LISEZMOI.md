@@ -14,6 +14,18 @@ On peut partager un objet précis : `https://tiephenc.github.io/titis-ipod/#blog
 
 ## Publier un texte sur le blog
 
+### Par e-mail (le plus simple)
+
+Depuis ma zohomail, j'envoie un e-mail à l'adresse Gmail du blog : **l'objet est le titre, le corps est le texte** (une ligne vide entre deux paragraphes, la signature est retirée). En moins de 20 minutes, il est en ligne. Les e-mails qui ne viennent pas de mon adresse, ou dont Gmail ne peut pas prouver qu'ils viennent bien d'elle, sont ignorés.
+
+Réglage, une seule fois :
+1. Créer une adresse Gmail réservée au blog, activer la validation en deux étapes, puis créer un « mot de passe d'application » (Compte Google › Sécurité › Mots de passe des applications).
+2. Sur GitHub, dans le dépôt : Settings › Secrets and variables › Actions › New repository secret, créer `BLOG_IMAP_USER` (l'adresse Gmail du blog), `BLOG_IMAP_MOT_DE_PASSE` (le mot de passe d'application, 16 lettres) et `BLOG_EXPEDITEUR` (ma zohomail).
+
+Pour retirer un texte : supprimer son fichier dans `textes/` sur GitHub.
+
+### Depuis GitHub
+
 1. Sur GitHub (appli ou site), ouvrir le dossier `textes/` et créer un fichier nommé `AAAA-MM-JJ-nom.txt`, par exemple `2026-12-24-noel.txt`. La date du nom est la date affichée.
 2. La **première ligne** est le titre. Le reste est le texte. Une ligne vide sépare deux paragraphes, et les retours à la ligne simples sont gardés.
 3. Valider (« Commit »). Le site se met à jour tout seul en une à deux minutes.

@@ -1,6 +1,5 @@
 /* Blog : sobre, années 2000 (fenêtre à barre de titre, typo de bureau) et verre dépoli. */
 
-#blog { place-items: stretch; padding: calc(var(--barre) + env(safe-area-inset-top)) 0 0; }
 .blog {
   height: 100%;
   overflow-y: auto;
@@ -23,8 +22,6 @@
   position: relative;
   border-radius: 18px;
   background: linear-gradient(180deg, #ffffff8c, #ffffff4d 45%, #ffffff40);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
   box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #ffffff99, 0 10px 30px #3a4a6033;
 }
 

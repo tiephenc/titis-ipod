@@ -1,0 +1,94 @@
+/* Fil vertical façon Reels : un écran par section, défilement natif aimanté.
+   Pensé pour le navigateur d'Instagram : hauteur stable (svh), aucun geste horizontal,
+   pas d'effets de flou coûteux, animations en pause hors de l'écran visible. */
+
+:root {
+  --ecran: 100vh;
+  --hauteur-objet: calc(var(--ecran) - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+@supports (height: 100svh) {
+  :root { --ecran: 100svh; }
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(60% 35% at 15% 5%, #3b5bb855, transparent 70%),
+    radial-gradient(50% 30% at 95% 40%, #7b4fd03a, transparent 70%),
+    radial-gradient(60% 30% at 30% 95%, #1fa5a02e, transparent 70%),
+    #0b0c12;
+}
+
+.fil {
+  height: var(--ecran);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.fil::-webkit-scrollbar { display: none; }
+
+.ecran-fil {
+  height: var(--ecran);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  place-items: center;
+  padding: calc(20px + env(safe-area-inset-top)) 34px calc(20px + env(safe-area-inset-bottom)) 14px;
+  position: relative;
+  overflow: hidden;
+}
+/* Écrans invisibles : animations en pause (fluidité dans le navigateur d'Instagram). */
+.ecran-fil:not(.actif) *, .ecran-fil:not(.actif) *::before, .ecran-fil:not(.actif) *::after { animation-play-state: paused !important; }
+
+/* ---------- Contact pro ---------- */
+.ecran-contact { grid-template-rows: 1fr auto; padding-right: 34px; }
+.ecran-contact .contact { width: min(420px, 100%); align-self: center; }
+.suite {
+  min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 22px;
+  color: #c8d0dc; text-decoration: none;
+  font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+}
+.suite span { display: inline-block; animation: suite-rebond 1.6s ease-in-out infinite; }
+@keyframes suite-rebond { 50% { transform: translateY(5px); } }
+
+/* ---------- Rail de points à droite ---------- */
+.rail {
+  position: fixed; right: 4px; top: 50%; translate: 0 -50%; z-index: 10;
+  display: grid; gap: 2px;
+}
+.rail a {
+  width: 28px; height: 30px;
+  display: grid; place-items: center;
+  position: relative;
+  text-decoration: none;
+}
+.rail a::before {
+  content: ""; width: 6px; height: 6px; border-radius: 3px;
+  background: #ffffff4d;
+  transition: height .25s, background .25s;
+}
+.rail a[aria-current]::before { height: 18px; background: #fff; box-shadow: 0 0 6px #9fc5ff; }
+.rail span { /* le nom apparaît à côté du point actif */
+  position: absolute; right: 26px; top: 50%; translate: 0 -50%;
+  white-space: nowrap; font-size: 10px; letter-spacing: .12em; color: #eef2f8;
+  padding: 3px 8px; border-radius: 10px; background: #0b0c12b3;
+  opacity: 0; transition: opacity .3s;
+  pointer-events: none;
+}
+.rail a[aria-current] span { opacity: 1; animation: rail-nom 1.8s forwards; }
+@keyframes rail-nom { 70% { opacity: 1; } 100% { opacity: 0; } }
+
+
+/* ---------- Les objets dans le fil ---------- */
+.objet.ecran-fil { background: none; }
+#blog.ecran-fil { place-items: stretch; padding: env(safe-area-inset-top) 30px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .suite span, .rail a[aria-current] span { animation: none; }
+  .rail a::before, .rail span { transition: none; }
+}

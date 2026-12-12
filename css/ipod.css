@@ -7,7 +7,7 @@
   --argent-2: #b8c0cf;
   --molette: #2a2c31;
   --texte-molette: #9aa0ab;
-  --largeur: min(92vw, 380px);
+  --largeur: min(calc(100vw - 52px), 380px);
   background:
     radial-gradient(90% 55% at 50% 0%, #3b3f5c, transparent 70%),
     linear-gradient(#1d2030, #0b0c12);

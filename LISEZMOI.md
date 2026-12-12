@@ -1,6 +1,6 @@
 # titi
 
-Mon site perso, lien de la bio Instagram. En haut, ma carte de contact pro (adresse, copier, formulaire d'e-mail). Dessous, une pile de cartes : chacune ouvre un petit univers années 2000 en plein écran. « ‹ cards » ou un glissement de la barre vers le bas le range. Il remplace mon Linktree.
+Mon site perso, lien de la bio Instagram, qui remplace mon Linktree. C'est un fil vertical façon Reels, pensé pour le navigateur d'Instagram : un écran par section, qu'on fait défiler de haut en bas. D'abord ma carte de contact pro (adresse, copier, formulaire d'e-mail), puis l'iPod, puis chaque objet, utilisable sur place. Les points à droite montrent où on en est et permettent d'y sauter.
 
 | Objet | Adresse | Mène à |
 |---|---|---|

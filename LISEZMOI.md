@@ -22,7 +22,7 @@ Pour retirer un texte, supprimer le fichier. Un fichier qui ne suit pas ce forma
 
 ## Ce qui se met à jour tout seul
 
-Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu) mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`) et ma page publique Bingers (`https://bingers.app/@titii`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
+Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu), mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`) et ma page publique Bingers (`https://bingers.app/@titii`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
 
 ## Changer les playlists
 

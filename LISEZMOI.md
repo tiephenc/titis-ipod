@@ -1,23 +1,38 @@
-# TITI'S IPOD
+# titi
 
-Un baladeur années 2000 dans le navigateur, pour présenter mes playlists Spotify (lien de la bio Instagram).
+Mon site perso, lien de la bio Instagram : une étagère de 5 objets années 2000 qu'on fait défiler du doigt. Il remplace mon Linktree.
+
+| Objet | Adresse | Mène à |
+|---|---|---|
+| iPod | `#ipod` | mes 7 playlists Spotify |
+| Caméscope | `#camescope` | CAMERA → Instagram @flashedbytiti, PLAY → TikTok @tiephen_ |
+| Télé | `#tele` | CH 01 : mes 5 derniers films (Letterboxd), CH 02 : Bingers |
+| Téléphone à clapet | `#telephone` | m'écrire un e-mail |
+| Blog | `#blog` | mes textes |
+
+On peut partager un objet précis : `https://tiephenc.github.io/titis-ipod/#blog`.
+
+## Publier un texte sur le blog
+
+1. Sur GitHub (appli ou site), ouvrir le dossier `textes/` et créer un fichier nommé `AAAA-MM-JJ-nom.txt`, par exemple `2026-12-24-noel.txt`. La date du nom est la date affichée.
+2. La **première ligne** est le titre. Le reste est le texte. Une ligne vide sépare deux paragraphes, et les retours à la ligne simples sont gardés.
+3. Valider (« Commit »). Le site se met à jour tout seul en une à deux minutes.
+
+Pour retirer un texte, supprimer le fichier. Un fichier qui ne suit pas ce format est ignoré (c'est le cas de `textes/LISEZMOI.txt`).
+
+## Ce qui se met à jour tout seul
+
+Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu) et mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
 
 ## Changer les playlists
 
-1. Modifier `playlists.txt` : une ligne par playlist, au format `lien Spotify | titre affiché | humeur`.
-2. Lancer `npm run maj`. Le script télécharge les pochettes et l'aperçu (nombre de titres, durée, artistes), puis régénère `donnees/playlists.js`. Il faut Node 20 ou plus récent, sans aucune installation.
-3. Relancer `npm run maj` quand une pochette ou le contenu d'une playlist change sur Spotify.
+1. Modifier `playlists.txt` : une ligne par playlist, au format `lien Spotify | titre affiché | réponse à « how do YOU feel? »`. Sans réponse, la playlist n'apparaît que dans le carrousel.
+2. Pousser le fichier : la mise à jour quotidienne s'occupe du reste (ou `npm run maj` en local).
 
 Une playlist doit être **publique** sur Spotify pour que son aperçu affiche ses titres.
 
-## Voir le site en local
+## En local
 
-`npm run serve`, puis ouvrir http://127.0.0.1:8777/
-
-## Vérifier
-
-`npm test` (tests intégrés à Node, aucune dépendance).
-
-## Publier
-
-Le site est statique : il suffit de pousser le dossier sur GitHub et d'activer GitHub Pages (branche `main`, racine). Il faut ensuite tester depuis la bio Instagram, sur iPhone et sur Android, que le deuxième appui ouvre bien l'appli Spotify.
+- `npm run serve`, puis ouvrir http://127.0.0.1:8777/
+- `npm test` : tests intégrés à Node, aucune dépendance.
+- `npm run maj` : playlists, films et textes ; `npm run textes` : textes seulement.

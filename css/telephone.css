@@ -1,0 +1,136 @@
+/* Téléphone à clapet : fermé, le dessus montre l'écran extérieur ; ouvert, il bascule. */
+
+.tel {
+  --l: min(210px, 60vw);
+  width: var(--l);
+  transition: width .35s ease;
+  display: flex; flex-direction: column; align-items: center;
+  perspective: 900px;
+}
+.tel-haut {
+  width: 100%;
+  height: min(310px, calc(var(--hauteur-objet) * .52));
+  display: grid;
+  transform-origin: 50% 100%;
+}
+.tel-ouvrir, .tel-interieur {
+  grid-area: 1 / 1;
+  border-radius: 34px 34px 14px 14px;
+  background:
+    linear-gradient(115deg, #ffffff30 0 20%, transparent 21%),
+    linear-gradient(180deg, #5a3a8c, #2e1d4d 70%, #1d1233);
+  box-shadow: inset 0 2px 0 #ffffff40, inset 0 -4px 8px #0007, 0 14px 30px #000b;
+}
+/* Face extérieure (fermé) */
+.tel-ouvrir {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  color: #cfe9ff;
+}
+.tel-ext {
+  width: 62%; aspect-ratio: 1.3; border-radius: 12px;
+  display: grid; place-content: center; gap: 6px; text-align: center;
+  background: radial-gradient(circle at 40% 30%, #233c55, #0b1622 75%);
+  box-shadow: 0 0 0 4px #1b102d, 0 0 0 6px #7f62b8, inset 0 0 18px #6fd0ff33;
+  font: 700 12px/1.2 ui-monospace, monospace;
+  text-shadow: 0 0 6px #6fd0ff;
+}
+.tel-heure { font-size: 26px; letter-spacing: .06em; }
+.tel-notif { animation: tel-clignote 1.4s ease-in-out infinite; }
+@keyframes tel-clignote { 50% { opacity: .35; } }
+.tel-tap { font: 600 10px/1 ui-monospace, monospace; letter-spacing: .14em; color: #b9a6dd; }
+
+/* Face intérieure (ouvert) */
+.tel-interieur {
+  padding: 22px 18px 16px;
+  visibility: hidden;
+  transition: visibility 0s .3s;
+}
+.tel-ecran {
+  height: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+  background: linear-gradient(#d6ecf5, #a9cfdf);
+  box-shadow: 0 0 0 5px #120a20, inset 0 0 12px #2a5a7044;
+  color: #10202a;
+  font: 600 12px/1.3 ui-monospace, monospace;
+  position: relative;
+}
+.tel-entete { margin: 0; padding-bottom: 4px; border-bottom: 1px dashed #10202a66; }
+.tel-texte {
+  flex: 1; width: 100%; resize: none;
+  border: 0; background: transparent; color: inherit;
+  font: 600 16px/1.35 ui-monospace, monospace; /* 16 px : pas de zoom automatique sur iPhone */
+}
+.tel-texte:focus { outline: none; }
+.tel-texte::placeholder { color: #10202a88; }
+.tel-secours {
+  position: absolute; inset: 8px; border-radius: 8px;
+  display: grid; place-content: center; gap: 8px; text-align: center;
+  background: #d6ecf5f2;
+}
+.tel-secours[hidden] { display: none; }
+.tel-secours p { margin: 0; }
+.tel-adresse { word-break: break-all; user-select: all; -webkit-user-select: all; font-size: 13px; }
+.tel-copier {
+  justify-self: center; min-height: 44px; padding: 0 22px; border-radius: 22px;
+  background: #10202a; color: #d6ecf5; font: 700 13px/1 ui-monospace, monospace;
+}
+
+/* Clavier */
+.tel-bas {
+  width: 100%;
+  display: grid; grid-template-rows: 0fr;
+  opacity: 0; visibility: hidden;
+  transition: grid-template-rows .45s ease, opacity .3s, visibility 0s .45s;
+}
+.tel-pli { overflow: hidden; min-height: 0; }
+.tel-actions, .tel-touches { background: linear-gradient(180deg, #2e1d4d, #45306e); }
+.tel-actions {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 14px 16px 6px;
+  border-radius: 14px 14px 0 0;
+  box-shadow: inset 0 3px 6px #0008;
+}
+.tel-actions button {
+  flex: 1; min-height: 44px; border-radius: 22px;
+  font: 800 13px/1 ui-monospace, monospace; letter-spacing: .1em; color: #fff;
+  box-shadow: inset 0 1px 0 #ffffff50, 0 3px 0 #0009;
+}
+.tel-envoyer { background: linear-gradient(#5ee07a, #1f9a3a); }
+.tel-fermer { background: linear-gradient(#ff7a70, #c0261c); }
+.tel-touches {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 8px 16px 20px;
+  border-radius: 0 0 34px 34px;
+  box-shadow: 0 14px 30px #000b;
+}
+.tel-touches button {
+  min-height: 36px; border-radius: 10px 10px 14px 14px;
+  display: grid; place-content: center; line-height: 1;
+  color: #efe9ff; font: 700 15px/1 ui-monospace, monospace;
+  background: linear-gradient(#cdbdf0, #8e76c4);
+  color: #1d1233;
+  box-shadow: inset 0 1px 0 #fff8, 0 2px 0 #1d1233;
+}
+.tel-touches small { font-size: 7px; letter-spacing: .1em; opacity: .7; }
+.tel-touches button:active { translate: 0 2px; box-shadow: inset 0 1px 0 #fff6; }
+
+/* ---------- Ouvert : le clapet se déplie depuis la charnière ---------- */
+.tel.ouvert { --l: min(270px, 80vw); }
+.tel.ouvert .tel-ouvrir { visibility: hidden; transition: none; }
+.tel.ouvert .tel-interieur { visibility: visible; transition: none; }
+.tel.ouvert .tel-haut { animation: tel-clapet .55s cubic-bezier(.3, 1.3, .5, 1); }
+.tel.ouvert .tel-bas { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .45s ease, opacity .3s .1s; }
+@keyframes tel-clapet { from { transform: rotateX(75deg); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tel.ouvert .tel-haut { animation: none; }
+  .tel-bas, .tel.ouvert .tel-bas { transition: opacity .2s; }
+  .tel-notif { animation: none; }
+  .tel { transition: none; }
+}
+@media (max-height: 640px) {
+  .tel-touches button { min-height: 30px; }
+  .tel-actions { padding-top: 10px; }
+}

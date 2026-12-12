@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/etagere.css">
   <link rel="stylesheet" href="css/ipod.css">
+  <link rel="stylesheet" href="css/camescope.css">
+  <link rel="stylesheet" href="css/tele.css">
+  <link rel="stylesheet" href="css/telephone.css">
+  <link rel="stylesheet" href="css/blog.css">
 </head>
 <body>
   <main class="etagere">
@@ -77,10 +81,123 @@
       <p class="annonce" aria-live="polite"></p>
       </div>
     </section>
+
+    <section class="objet" id="camescope" aria-label="Caméscope : Instagram et TikTok" data-mode="camera">
+      <div class="cam">
+        <div class="cam-volet">
+          <div class="cam-ecran">
+            <div class="cam-image" aria-hidden="true"></div>
+            <p class="cam-haut"><span class="cam-rec-txt">● REC</span><span class="cam-play-txt">▶ PLAY</span><span class="cam-pile" aria-hidden="true"></span></p>
+            <p class="cam-nom">flashedbytiti</p>
+            <p class="cam-bas"><span class="cam-heure"></span><span class="cam-bande">0:00:00</span></p>
+          </div>
+        </div>
+        <div class="cam-corps">
+          <div class="cam-objectif" aria-hidden="true"><span></span></div>
+          <p class="cam-marque" aria-hidden="true">titi·cam <small>digital 8</small></p>
+          <div class="cam-commandes">
+            <div class="cam-molette" tabindex="0" role="slider" aria-label="Molette de mode"
+                 aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Camera : Instagram">
+              <span class="cam-cran cam-cran-camera">CAMERA</span>
+              <span class="cam-bouton-molette" aria-hidden="true"></span>
+              <span class="cam-cran cam-cran-play">PLAY</span>
+            </div>
+            <button class="cam-rec" type="button" aria-label="Ouvrir Instagram"><span class="cam-rec-label">REC</span><span class="cam-play-label">▶</span></button>
+          </div>
+          <p class="cam-aide">turn the dial · press the red button</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="objet" id="tele" aria-label="Télé : films et séries">
+      <div class="tv">
+        <div class="tv-boite">
+          <div class="tv-ecran">
+            <div class="ttx" data-chaine="0">
+              <p class="ttx-entete"><span>P101</span><span>TITI TXT</span></p>
+              <p class="ttx-bandeau ttx-jaune">FILMS · last watched</p>
+              <ol class="ttx-films"></ol>
+              <p class="ttx-pied">OK → letterboxd</p>
+            </div>
+            <div class="ttx" data-chaine="1" hidden>
+              <p class="ttx-entete"><span>P102</span><span>TITI TXT</span></p>
+              <p class="ttx-bandeau ttx-cyan">SÉRIES</p>
+              <p class="ttx-phrase">what i'm watching lives on bingers</p>
+              <p class="ttx-pied">OK → open</p>
+            </div>
+            <span class="tv-ch" aria-hidden="true">CH 01</span>
+            <span class="tv-neige-couche" aria-hidden="true"></span>
+          </div>
+          <div class="tv-bas" aria-hidden="true"><span class="tv-voyant"></span><span class="tv-grille"></span></div>
+        </div>
+        <div class="tc" aria-label="Télécommande" role="group">
+          <button class="tc-num" type="button" data-chaine="0" aria-label="Chaîne 1 : films">1</button>
+          <button class="tc-num" type="button" data-chaine="1" aria-label="Chaîne 2 : séries">2</button>
+          <button class="tc-moins" type="button" aria-label="Chaîne précédente">CH−</button>
+          <button class="tc-plus" type="button" aria-label="Chaîne suivante">CH+</button>
+          <button class="tc-ok" type="button" aria-label="Ouvrir Letterboxd">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="objet" id="telephone" aria-label="Téléphone : m'écrire">
+      <div class="tel">
+        <div class="tel-haut">
+          <button class="tel-ouvrir" type="button" aria-expanded="false" aria-label="Ouvrir le téléphone">
+            <span class="tel-ext">
+              <span class="tel-heure"></span>
+              <span class="tel-notif">✉ 1 new message</span>
+            </span>
+            <span class="tel-tap">tap to open</span>
+          </button>
+          <div class="tel-interieur">
+            <div class="tel-ecran">
+              <p class="tel-entete">New message · To: titi</p>
+              <label class="visuellement-cache" for="tel-texte">Ton message</label>
+              <textarea id="tel-texte" class="tel-texte" placeholder="write something…" maxlength="2000"></textarea>
+              <div class="tel-secours" hidden>
+                <p>didn't open? write to</p>
+                <p class="tel-adresse"></p>
+                <button class="tel-copier" type="button">copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tel-bas"><div class="tel-pli">
+          <div class="tel-actions">
+            <button class="tel-envoyer" type="button" aria-label="Envoyer par e-mail">send</button>
+            <button class="tel-fermer" type="button" aria-label="Refermer le téléphone">end</button>
+          </div>
+          <div class="tel-touches" aria-hidden="true">
+            <button type="button" tabindex="-1" data-n="1">1</button><button type="button" tabindex="-1" data-n="2">2<small>abc</small></button><button type="button" tabindex="-1" data-n="3">3<small>def</small></button>
+            <button type="button" tabindex="-1" data-n="4">4<small>ghi</small></button><button type="button" tabindex="-1" data-n="5">5<small>jkl</small></button><button type="button" tabindex="-1" data-n="6">6<small>mno</small></button>
+            <button type="button" tabindex="-1" data-n="7">7<small>pqrs</small></button><button type="button" tabindex="-1" data-n="8">8<small>tuv</small></button><button type="button" tabindex="-1" data-n="9">9<small>wxyz</small></button>
+            <button type="button" tabindex="-1" data-n="10">*</button><button type="button" tabindex="-1" data-n="0">0</button><button type="button" tabindex="-1" data-n="11">#</button>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="objet" id="blog" aria-label="Blog : mes textes">
+      <div class="blog">
+        <header class="blog-banniere">
+          <p class="blog-etoiles" aria-hidden="true">✦ ✧ ✦</p>
+          <h2>titi's blog</h2>
+          <p class="blog-sous-titre">thoughts at 3am, mostly</p>
+          <p class="blog-compteur">000 posts</p>
+        </header>
+        <div class="blog-articles"></div>
+        <p class="blog-pied" aria-hidden="true">~ best viewed on a phone at night ~</p>
+      </div>
+    </section>
   </main>
 
   <nav class="dock" aria-label="Objets">
     <a href="#ipod" aria-label="iPod : playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8" y="4.5" width="8" height="6" rx="1" class="plein"/><circle cx="12" cy="16" r="3.2"/></svg><span>music</span></a>
+    <a href="#camescope" aria-label="Caméscope : Instagram et TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/><circle cx="7" cy="12" r="1.6" class="plein"/></svg><span>cam</span></a>
+    <a href="#tele" aria-label="Télé : films et séries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M9 2.5l3 3.5 3-3.5"/><rect x="5.5" y="8.5" width="10" height="8" rx="1.5" class="plein"/></svg><span>tv</span></a>
+    <a href="#telephone" aria-label="Téléphone : m’écrire"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="9" rx="2"/><rect x="7" y="13" width="10" height="9" rx="2"/><rect x="8.8" y="3.8" width="6.4" height="5" rx=".8" class="plein"/><path d="M9.5 16h5M9.5 19h5"/></svg><span>phone</span></a>
+    <a href="#blog" aria-label="Blog : mes textes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 11h8M8 14h8M8 17h5"/></svg><span>blog</span></a>
     <button class="son dock-son" type="button" aria-pressed="false" aria-label="Sons des objets">🔇</button>
   </nav>
 

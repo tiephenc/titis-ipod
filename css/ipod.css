@@ -230,7 +230,13 @@
 @keyframes clignote { 50% { opacity: .35; } }
 
 /* Ouverture : la pochette grandit, puis une barre de chargement */
-.vue-apercu.ouverture .apercu-pochette { transform: scale(2.2) translate(8%, 4%); }
+.vue-apercu.ouverture { position: static; z-index: auto; } /* la pochette se place sur tout l'écran, barre comprise */
+.vue-apercu.ouverture .apercu-pochette {
+  position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto;
+  border-radius: 0; box-shadow: none; transition: none;
+  animation: plein-ecran .55s cubic-bezier(.3, .7, .2, 1) both;
+}
+@keyframes plein-ecran { from { transform: translate(12px, 36px) scale(.42); border-radius: 3px; } }
 .vue-apercu.ouverture :is(.apercu-titre, .apercu-stats, .apercu-artistes, .apercu-aide, .apercu-reco) { opacity: 0; transition: opacity .25s; animation: none; }
 .chargement {
   position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 4;
@@ -306,6 +312,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pochette, .apercu-pochette { transition: none; }
   .apercu-aide { animation: none; }
-  .vue-apercu.ouverture .apercu-pochette { transform: none; }
+  .vue-apercu.ouverture .apercu-pochette { animation: none; }
   .vue-apercu.ouverture .chargement-barre { animation-duration: .2s; animation-delay: 0s; }
 }

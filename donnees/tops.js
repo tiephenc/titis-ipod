@@ -43,8 +43,8 @@ export default {
     {
       "titre": "NITROUS",
       "artiste": "Don Toliver",
-      "image": "https://i.scdn.co/image/ab67616d00001e02ad0dbb36cb180aab1a3e17ae",
-      "lien": "https://open.spotify.com/album/6S8YuuASEAxf41coi4TD1x"
+      "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
+      "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
       "titre": "Chasing Summer",

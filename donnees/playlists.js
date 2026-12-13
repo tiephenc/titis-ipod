@@ -59,8 +59,8 @@ export default [
     "pochette": "pochettes/6pgz9pxIAyxbFN8zY388WS.jpg",
     "lien": "https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS",
     "apercu": {
-      "titres": 10,
-      "dureeMs": 1897564,
+      "titres": 11,
+      "dureeMs": 2072950,
       "artistes": [
         "Drake",
         "Chris Brown",
@@ -75,7 +75,8 @@ export default [
         "Planet Giza",
         "Merges",
         "Kaelin Ellis",
-        "Khamari"
+        "Khamari",
+        "Avenoir"
       ]
     }
   },
@@ -87,12 +88,13 @@ export default [
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 17,
-      "dureeMs": 3172312,
+      "titres": 19,
+      "dureeMs": 3596266,
       "artistes": [
-        "Laylow",
         "F3miii",
+        "Laylow",
         "A$AP Rocky",
+        "Childish Gambino",
         "Bee Gees",
         "Blaxian",
         "snuggle",
@@ -103,7 +105,6 @@ export default [
         "La Fève",
         "DAKEEZ",
         "Yebba",
-        "Childish Gambino",
         "Karmen",
         "Folie's",
         "Zed",
@@ -170,8 +171,8 @@ export default [
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 22,
-      "dureeMs": 4363789,
+      "titres": 23,
+      "dureeMs": 4508962,
       "artistes": [
         "Steve Lacy",
         "Leon Thomas",
@@ -192,7 +193,8 @@ export default [
         "disiz",
         "Theodora",
         "Kendrick Lamar",
-        "SZA"
+        "SZA",
+        "Karmen"
       ]
     }
   }

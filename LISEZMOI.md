@@ -34,12 +34,12 @@ Pour retirer un texte, supprimer le fichier. Un fichier qui ne suit pas ce forma
 
 ## Ce qui se met à jour tout seul
 
-Chaque jour, GitHub relit mes playlists Spotify (pochettes, titres, aperçu), mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`) et ma page publique Bingers (`https://bingers.app/@titii`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
+Toutes les 3 heures, GitHub relit mes playlists Spotify (pochettes, titres, aperçu), mon flux Letterboxd (`https://letterboxd.com/t1ephen/rss/`) et ma page publique Bingers (`https://bingers.app/@titii`), puis republie le site s'il y a du nouveau. Les textes du blog sont relus à chaque modification. Si une source ne répond pas, les anciennes données restent et GitHub m'envoie un e-mail.
 
 ## Changer les playlists
 
 1. Modifier `playlists.txt` : une ligne par playlist, au format `lien Spotify | titre affiché | réponse à « how do YOU feel? »`. Sans réponse, la playlist n'apparaît que dans le carrousel.
-2. Pousser le fichier : la mise à jour quotidienne s'occupe du reste (ou `npm run maj` en local).
+2. Pousser le fichier : la mise à jour automatique s'occupe du reste (ou `npm run maj` en local).
 
 Une playlist doit être **publique** sur Spotify pour que son aperçu affiche ses titres.
 
@@ -51,7 +51,7 @@ Une playlist doit être **publique** sur Spotify pour que son aperçu affiche se
 
 ## Mes tops Spotify dans l'iPod (MENU → top artists / top albums this month, album of my year)
 
-Chaque jour, `npm run tops` lit mes artistes et morceaux les plus écoutés des 4 dernières semaines (période calculée par Spotify, glissante), et l'« album of my year » sur les 6 derniers mois (la période longue de Spotify couvre plusieurs années)
+Toutes les 3 heures, `npm run tops` lit mes artistes et morceaux les plus écoutés des 4 dernières semaines (période calculée par Spotify, glissante), et l'« album of my year » sur les 6 derniers mois (la période longue de Spotify couvre plusieurs années)
 (Spotify ne classe pas les albums : ils sont déduits des morceaux). Il faut Spotify Premium
 (règle de Spotify depuis février 2026 pour les applis personnelles).
 

@@ -38,8 +38,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "tiephenc"
+          git config user.email "292739543+tiephenc@users.noreply.github.com"
           git add textes
           git commit -m "Blog : nouveau texte reçu par e-mail"
           git pull --rebase

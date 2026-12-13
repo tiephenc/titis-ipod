@@ -57,8 +57,8 @@ jobs:
         if: github.event_name != 'push'
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "tiephenc"
+            git config user.email "292739543+tiephenc@users.noreply.github.com"
             git add -A donnees pochettes
             git commit -m "Mise à jour automatique des playlists"
             git push

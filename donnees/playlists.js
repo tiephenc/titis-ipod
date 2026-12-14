@@ -59,9 +59,10 @@ export default [
     "pochette": "pochettes/6pgz9pxIAyxbFN8zY388WS.jpg",
     "lien": "https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS",
     "apercu": {
-      "titres": 11,
-      "dureeMs": 2072950,
+      "titres": 13,
+      "dureeMs": 2582386,
       "artistes": [
+        "Sonder",
         "Drake",
         "Chris Brown",
         "Luidji",
@@ -69,14 +70,15 @@ export default [
         "Daniel Caesar",
         "Kali Uchis",
         "Brent Faiyaz",
-        "Sonder",
         "BLK ODYSSY",
         "James Robinson",
         "Planet Giza",
         "Merges",
         "Kaelin Ellis",
         "Khamari",
-        "Avenoir"
+        "Avenoir",
+        "Don Toliver",
+        "Travis Scott"
       ]
     }
   },
@@ -171,8 +173,8 @@ export default [
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 23,
-      "dureeMs": 4508962,
+      "titres": 24,
+      "dureeMs": 4804762,
       "artistes": [
         "Steve Lacy",
         "Leon Thomas",
@@ -194,7 +196,8 @@ export default [
         "Theodora",
         "Kendrick Lamar",
         "SZA",
-        "Karmen"
+        "Karmen",
+        "Sonder"
       ]
     }
   }

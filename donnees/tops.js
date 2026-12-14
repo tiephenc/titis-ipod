@@ -7,24 +7,24 @@ export default {
       "lien": "https://open.spotify.com/artist/0LnhY2fzptb0QEs5Q5gM7S"
     },
     {
-      "nom": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
-      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
-    },
-    {
       "nom": "Don Toliver",
       "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
       "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
-      "nom": "Steve Lacy",
-      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
-      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
+      "nom": "Folie's",
+      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
+      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     },
     {
       "nom": "disiz",
       "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
       "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
+    },
+    {
+      "nom": "Steve Lacy",
+      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
+      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
     }
   ],
   "albums": [

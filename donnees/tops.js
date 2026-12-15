@@ -35,12 +35,6 @@ export default {
       "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
     },
     {
-      "titre": "Divine",
-      "artiste": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616d00001e020ca869d9ac23016aeb22c3e0",
-      "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
-    },
-    {
       "titre": "NITROUS",
       "artiste": "Don Toliver",
       "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
@@ -51,6 +45,12 @@ export default {
       "artiste": "SiR",
       "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
+    },
+    {
+      "titre": "Divine",
+      "artiste": "Folie's",
+      "image": "https://i.scdn.co/image/ab67616d00001e020ca869d9ac23016aeb22c3e0",
+      "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
     },
     {
       "titre": "Coke Wave 3.5: Narcos",

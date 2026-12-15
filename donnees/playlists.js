@@ -8,8 +8,8 @@ export default [
     "pochette": "pochettes/47DaawN6lV9FMlPZS1AlAK.jpg",
     "lien": "https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK",
     "apercu": {
-      "titres": 12,
-      "dureeMs": 2362989,
+      "titres": 13,
+      "dureeMs": 2523642,
       "artistes": [
         "Joji",
         "Radiohead",
@@ -22,7 +22,8 @@ export default [
         "Chezile",
         "B.B. Jacques",
         "Laylow",
-        "chiello"
+        "chiello",
+        "LATIN MAFIA"
       ]
     }
   },
@@ -90,16 +91,18 @@ export default [
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 19,
-      "dureeMs": 3596266,
+      "titres": 20,
+      "dureeMs": 3856266,
       "artistes": [
         "F3miii",
         "Laylow",
         "A$AP Rocky",
         "Childish Gambino",
         "Bee Gees",
-        "Blaxian",
+        "Travis Scott",
+        "Grand Theft Auto VI",
         "snuggle",
+        "Blaxian",
         "The Neighbourhood",
         "MAYLIE",
         "Luther",
@@ -122,8 +125,8 @@ export default [
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
-      "titres": 12,
-      "dureeMs": 1977946,
+      "titres": 13,
+      "dureeMs": 2111439,
       "artistes": [
         "Jolagreen23",
         "Jewel Usain",
@@ -139,7 +142,8 @@ export default [
         "Ninho",
         "La Fève",
         "Dinos",
-        "Zed"
+        "Zed",
+        "Gunna"
       ]
     }
   },
@@ -173,8 +177,8 @@ export default [
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 24,
-      "dureeMs": 4804762,
+      "titres": 25,
+      "dureeMs": 4965415,
       "artistes": [
         "Steve Lacy",
         "Leon Thomas",
@@ -197,7 +201,8 @@ export default [
         "Kendrick Lamar",
         "SZA",
         "Karmen",
-        "Sonder"
+        "Sonder",
+        "LATIN MAFIA"
       ]
     }
   }

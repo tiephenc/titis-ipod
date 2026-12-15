@@ -22,9 +22,9 @@ export default {
       "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
     },
     {
-      "nom": "Steve Lacy",
-      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
-      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
+      "nom": "F3miii",
+      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
+      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     }
   ],
   "albums": [
@@ -47,10 +47,10 @@ export default {
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
-      "titre": "Divine",
-      "artiste": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616d00001e020ca869d9ac23016aeb22c3e0",
-      "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
+      "titre": "TODOS LOS DÍAS TODO EL DÍA",
+      "artiste": "LATIN MAFIA",
+      "image": "https://i.scdn.co/image/ab67616d00001e025e92f2d649b34dbf56cf2264",
+      "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
     },
     {
       "titre": "Coke Wave 3.5: Narcos",

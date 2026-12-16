@@ -125,8 +125,8 @@ export default [
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
-      "titres": 13,
-      "dureeMs": 2111439,
+      "titres": 14,
+      "dureeMs": 2226927,
       "artistes": [
         "Jolagreen23",
         "Jewel Usain",
@@ -143,7 +143,8 @@ export default [
         "La Fève",
         "Dinos",
         "Zed",
-        "Gunna"
+        "Gunna",
+        "Hamza"
       ]
     }
   },

@@ -17,14 +17,14 @@ export default {
       "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     },
     {
+      "nom": "Hamza",
+      "image": "https://i.scdn.co/image/ab676161000051744989afa51afc44459ff08b84",
+      "lien": "https://open.spotify.com/artist/5gs4Sm2WQUkcGeikMcVHbh"
+    },
+    {
       "nom": "disiz",
       "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
       "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
-    },
-    {
-      "nom": "F3miii",
-      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
-      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     }
   ],
   "albums": [
@@ -53,10 +53,10 @@ export default {
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
     },
     {
-      "titre": "Coke Wave 3.5: Narcos",
-      "artiste": "French Montana, Max B",
-      "image": "https://i.scdn.co/image/ab67616d00001e024b6f94a3ba3eedaa1feb45b7",
-      "lien": "https://open.spotify.com/album/2YUs8GbMrKBcpGF7ElDHJE"
+      "titre": "BLACKBIRD",
+      "artiste": "B.B. Jacques",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
+      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
     }
   ],
   "albumAnnee": {

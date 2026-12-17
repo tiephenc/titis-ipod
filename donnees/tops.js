@@ -31,7 +31,7 @@ export default {
     {
       "titre": "Intense",
       "artiste": "Laylow",
-      "image": "https://i.scdn.co/image/ab67616d00001e028381c2e7843ff1eed1b26e27",
+      "image": "https://i.scdn.co/image/ab67616d00001e02cd367a4ad6c55ed16a72c263",
       "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
     },
     {

@@ -156,8 +156,8 @@ export default [
     "pochette": "pochettes/2hPGv8EQKgiVI0o7cBWfUV.jpg",
     "lien": "https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV",
     "apercu": {
-      "titres": 5,
-      "dureeMs": 1182126,
+      "titres": 6,
+      "dureeMs": 1413451,
       "artistes": [
         "Ralph Castelli",
         "Grimes",
@@ -166,7 +166,8 @@ export default [
         "The Creator",
         "Bootsy Collins",
         "Aphex Twin",
-        "SiR"
+        "SiR",
+        "Tia Gordon"
       ]
     }
   },
@@ -178,8 +179,8 @@ export default [
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 25,
-      "dureeMs": 4965415,
+      "titres": 26,
+      "dureeMs": 5359815,
       "artistes": [
         "Steve Lacy",
         "Leon Thomas",
@@ -203,7 +204,8 @@ export default [
         "SZA",
         "Karmen",
         "Sonder",
-        "LATIN MAFIA"
+        "LATIN MAFIA",
+        "JMSN"
       ]
     }
   }

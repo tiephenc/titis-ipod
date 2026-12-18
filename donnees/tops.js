@@ -17,9 +17,9 @@ export default {
       "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     },
     {
-      "nom": "Hamza",
-      "image": "https://i.scdn.co/image/ab676161000051744989afa51afc44459ff08b84",
-      "lien": "https://open.spotify.com/artist/5gs4Sm2WQUkcGeikMcVHbh"
+      "nom": "Steve Lacy",
+      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
+      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
     },
     {
       "nom": "disiz",

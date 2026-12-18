@@ -60,8 +60,8 @@ export default [
     "pochette": "pochettes/6pgz9pxIAyxbFN8zY388WS.jpg",
     "lien": "https://open.spotify.com/playlist/6pgz9pxIAyxbFN8zY388WS",
     "apercu": {
-      "titres": 13,
-      "dureeMs": 2582386,
+      "titres": 14,
+      "dureeMs": 2733243,
       "artistes": [
         "Sonder",
         "Drake",
@@ -79,7 +79,9 @@ export default [
         "Khamari",
         "Avenoir",
         "Don Toliver",
-        "Travis Scott"
+        "Travis Scott",
+        "Noah Guy",
+        "Billy Lemos"
       ]
     }
   },

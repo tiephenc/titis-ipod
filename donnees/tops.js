@@ -12,11 +12,6 @@ export default {
       "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
-      "nom": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
-      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
-    },
-    {
       "nom": "Steve Lacy",
       "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
       "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
@@ -25,6 +20,11 @@ export default {
       "nom": "disiz",
       "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
       "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
+    },
+    {
+      "nom": "Leon Thomas",
+      "image": "https://i.scdn.co/image/ab67616100005174c6c4f4aaf40ebee92b8a8228",
+      "lien": "https://open.spotify.com/artist/0nnBZ8FXWjG9wZgM2cpfeb"
     }
   ],
   "albums": [
@@ -60,9 +60,9 @@ export default {
     }
   ],
   "albumAnnee": {
-    "titre": "Divine",
-    "artiste": "Folie's",
-    "image": "https://i.scdn.co/image/ab67616d0000b2730ca869d9ac23016aeb22c3e0",
-    "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
+    "titre": "Intense",
+    "artiste": "Laylow",
+    "image": "https://i.scdn.co/image/ab67616d0000b273cd367a4ad6c55ed16a72c263",
+    "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
   }
 };

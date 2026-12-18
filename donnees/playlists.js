@@ -93,8 +93,8 @@ export default [
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 20,
-      "dureeMs": 3856266,
+      "titres": 21,
+      "dureeMs": 3987506,
       "artistes": [
         "F3miii",
         "Laylow",
@@ -115,7 +115,11 @@ export default [
         "Karmen",
         "Folie's",
         "Zed",
-        "Green Montana"
+        "Green Montana",
+        "Kendrick Lamar",
+        "Wallie the Sensei",
+        "Siete7x",
+        "Roddy Ricch"
       ]
     }
   },
@@ -127,12 +131,12 @@ export default [
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
-      "titres": 14,
-      "dureeMs": 2226927,
+      "titres": 15,
+      "dureeMs": 2367382,
       "artistes": [
+        "Acchi Mello",
         "Jolagreen23",
         "Jewel Usain",
-        "Acchi Mello",
         "Moji x Sboy",
         "B.B. Jacques",
         "SDM",

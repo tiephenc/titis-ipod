@@ -17,14 +17,14 @@ export default {
       "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
     },
     {
+      "nom": "Folie's",
+      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
+      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
+    },
+    {
       "nom": "disiz",
       "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
       "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
-    },
-    {
-      "nom": "Leon Thomas",
-      "image": "https://i.scdn.co/image/ab67616100005174c6c4f4aaf40ebee92b8a8228",
-      "lien": "https://open.spotify.com/artist/0nnBZ8FXWjG9wZgM2cpfeb"
     }
   ],
   "albums": [
@@ -41,16 +41,16 @@ export default {
       "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
-      "titre": "Chasing Summer",
-      "artiste": "SiR",
-      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
-      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
-    },
-    {
       "titre": "TODOS LOS DÍAS TODO EL DÍA",
       "artiste": "LATIN MAFIA",
       "image": "https://i.scdn.co/image/ab67616d00001e025e92f2d649b34dbf56cf2264",
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
+    },
+    {
+      "titre": "Chasing Summer",
+      "artiste": "SiR",
+      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
+      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
       "titre": "BLACKBIRD",

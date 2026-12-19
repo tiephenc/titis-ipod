@@ -12,6 +12,11 @@ export default {
       "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
+      "nom": "LATIN MAFIA",
+      "image": "https://i.scdn.co/image/ab67616100005174bb08dec9f048a83643a0ea72",
+      "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
+    },
+    {
       "nom": "Steve Lacy",
       "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
       "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
@@ -20,11 +25,6 @@ export default {
       "nom": "Folie's",
       "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
       "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
-    },
-    {
-      "nom": "disiz",
-      "image": "https://i.scdn.co/image/ab67616100005174df9676464010e1589d65629c",
-      "lien": "https://open.spotify.com/artist/7rz6ZZErn5YFDteXKhyf3g"
     }
   ],
   "albums": [
@@ -35,16 +35,16 @@ export default {
       "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
     },
     {
-      "titre": "NITROUS",
-      "artiste": "Don Toliver",
-      "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
-      "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
-    },
-    {
       "titre": "TODOS LOS DÍAS TODO EL DÍA",
       "artiste": "LATIN MAFIA",
       "image": "https://i.scdn.co/image/ab67616d00001e025e92f2d649b34dbf56cf2264",
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
+    },
+    {
+      "titre": "NITROUS",
+      "artiste": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
+      "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
       "titre": "Chasing Summer",
@@ -53,10 +53,10 @@ export default {
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
-      "titre": "BLACKBIRD",
-      "artiste": "B.B. Jacques",
-      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
-      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
+      "titre": "Staying Alive (Original Motion Picture Soundtrack)",
+      "artiste": "Various Artists",
+      "image": "https://i.scdn.co/image/ab67616d00001e0255fb38fda5321a8923911ff9",
+      "lien": "https://open.spotify.com/album/6iqFb4EhmlHHjJGFcRgJmQ"
     }
   ],
   "albumAnnee": {

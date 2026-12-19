@@ -93,8 +93,8 @@ export default [
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 21,
-      "dureeMs": 3987506,
+      "titres": 22,
+      "dureeMs": 4154172,
       "artistes": [
         "F3miii",
         "Laylow",
@@ -119,7 +119,8 @@ export default [
         "Kendrick Lamar",
         "Wallie the Sensei",
         "Siete7x",
-        "Roddy Ricch"
+        "Roddy Ricch",
+        "LATIN MAFIA"
       ]
     }
   },
@@ -164,8 +165,8 @@ export default [
     "pochette": "pochettes/2hPGv8EQKgiVI0o7cBWfUV.jpg",
     "lien": "https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV",
     "apercu": {
-      "titres": 6,
-      "dureeMs": 1413451,
+      "titres": 7,
+      "dureeMs": 1580117,
       "artistes": [
         "Ralph Castelli",
         "Grimes",
@@ -175,7 +176,8 @@ export default [
         "Bootsy Collins",
         "Aphex Twin",
         "SiR",
-        "Tia Gordon"
+        "Tia Gordon",
+        "LATIN MAFIA"
       ]
     }
   },

@@ -60,9 +60,9 @@ export default {
     }
   ],
   "albumAnnee": {
-    "titre": "Intense",
-    "artiste": "Laylow",
-    "image": "https://i.scdn.co/image/ab67616d0000b273cd367a4ad6c55ed16a72c263",
-    "lien": "https://open.spotify.com/album/642aznE6EwcuwiQM7Ja1gk"
+    "titre": "Divine",
+    "artiste": "Folie's",
+    "image": "https://i.scdn.co/image/ab67616d0000b2730ca869d9ac23016aeb22c3e0",
+    "lien": "https://open.spotify.com/album/4DbXX3AdezNUsnEcNFpa3P"
   }
 };

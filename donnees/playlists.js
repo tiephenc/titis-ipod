@@ -8,9 +8,10 @@ export default [
     "pochette": "pochettes/47DaawN6lV9FMlPZS1AlAK.jpg",
     "lien": "https://open.spotify.com/playlist/47DaawN6lV9FMlPZS1AlAK",
     "apercu": {
-      "titres": 13,
-      "dureeMs": 2523642,
+      "titres": 15,
+      "dureeMs": 2881762,
       "artistes": [
+        "LATIN MAFIA",
         "Joji",
         "Radiohead",
         "SAINT KID",
@@ -22,8 +23,7 @@ export default [
         "Chezile",
         "B.B. Jacques",
         "Laylow",
-        "chiello",
-        "LATIN MAFIA"
+        "chiello"
       ]
     }
   },

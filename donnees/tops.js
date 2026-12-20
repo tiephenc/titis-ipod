@@ -22,9 +22,9 @@ export default {
       "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
     },
     {
-      "nom": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
-      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
+      "nom": "F3miii",
+      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
+      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     }
   ],
   "albums": [

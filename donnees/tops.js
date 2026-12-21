@@ -17,14 +17,14 @@ export default {
       "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
     },
     {
+      "nom": "La Fève",
+      "image": "https://i.scdn.co/image/ab67616100005174a400412a7cbdc913db7821a7",
+      "lien": "https://open.spotify.com/artist/2sBKOwN0fSjx39VtL2WpjJ"
+    },
+    {
       "nom": "Steve Lacy",
       "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
       "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
-    },
-    {
-      "nom": "F3miii",
-      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
-      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     }
   ],
   "albums": [

@@ -132,8 +132,8 @@ export default [
     "pochette": "pochettes/3483HxqJcQ9u4Tb9t4Latg.jpg",
     "lien": "https://open.spotify.com/playlist/3483HxqJcQ9u4Tb9t4Latg",
     "apercu": {
-      "titres": 16,
-      "dureeMs": 2533435,
+      "titres": 17,
+      "dureeMs": 2673571,
       "artistes": [
         "Acchi Mello",
         "Jolagreen23",
@@ -151,6 +151,7 @@ export default [
         "Dinos",
         "Zed",
         "Gunna",
+        "Dexa.",
         "Hamza",
         "Leo SVR",
         "EDGE"

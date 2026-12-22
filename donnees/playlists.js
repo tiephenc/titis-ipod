@@ -190,8 +190,8 @@ export default [
     "pochette": "pochettes/67rSzaC2oJiR7MSdfzB3ia.jpg",
     "lien": "https://open.spotify.com/playlist/67rSzaC2oJiR7MSdfzB3ia",
     "apercu": {
-      "titres": 26,
-      "dureeMs": 5359815,
+      "titres": 27,
+      "dureeMs": 5559228,
       "artistes": [
         "Steve Lacy",
         "Leon Thomas",
@@ -216,7 +216,8 @@ export default [
         "Karmen",
         "Sonder",
         "LATIN MAFIA",
-        "JMSN"
+        "JMSN",
+        "Beach House"
       ]
     }
   }

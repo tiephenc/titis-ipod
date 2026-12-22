@@ -22,9 +22,9 @@ export default {
       "lien": "https://open.spotify.com/artist/2sBKOwN0fSjx39VtL2WpjJ"
     },
     {
-      "nom": "Steve Lacy",
-      "image": "https://i.scdn.co/image/ab676161000051747e3150cffbfda40c6eaf28dd",
-      "lien": "https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp"
+      "nom": "F3miii",
+      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
+      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     }
   ],
   "albums": [
@@ -53,10 +53,10 @@ export default {
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
-      "titre": "Staying Alive (Original Motion Picture Soundtrack)",
-      "artiste": "Various Artists",
-      "image": "https://i.scdn.co/image/ab67616d00001e0255fb38fda5321a8923911ff9",
-      "lien": "https://open.spotify.com/album/6iqFb4EhmlHHjJGFcRgJmQ"
+      "titre": "BLACKBIRD",
+      "artiste": "B.B. Jacques",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
+      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
     }
   ],
   "albumAnnee": {

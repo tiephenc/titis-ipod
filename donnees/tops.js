@@ -22,9 +22,9 @@ export default {
       "lien": "https://open.spotify.com/artist/2sBKOwN0fSjx39VtL2WpjJ"
     },
     {
-      "nom": "F3miii",
-      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
-      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
+      "nom": "Folie's",
+      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
+      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     }
   ],
   "albums": [
@@ -41,16 +41,16 @@ export default {
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
     },
     {
-      "titre": "Chasing Summer",
-      "artiste": "SiR",
-      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
-      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
-    },
-    {
       "titre": "NITROUS",
       "artiste": "Don Toliver",
       "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
       "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
+    },
+    {
+      "titre": "Chasing Summer",
+      "artiste": "SiR",
+      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
+      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
     },
     {
       "titre": "BLACKBIRD",

@@ -35,8 +35,8 @@ export default [
     "pochette": "pochettes/5FETeKWvnKD7D904Xyvvmt.jpg",
     "lien": "https://open.spotify.com/playlist/5FETeKWvnKD7D904Xyvvmt",
     "apercu": {
-      "titres": 8,
-      "dureeMs": 1662134,
+      "titres": 9,
+      "dureeMs": 1867904,
       "artistes": [
         "Ino Casablanca",
         "Rambo goyard",
@@ -93,13 +93,14 @@ export default [
     "pochette": "pochettes/3wB4EMLrwYd139q7TqfxXv.jpg",
     "lien": "https://open.spotify.com/playlist/3wB4EMLrwYd139q7TqfxXv",
     "apercu": {
-      "titres": 22,
-      "dureeMs": 4154172,
+      "titres": 24,
+      "dureeMs": 4576240,
       "artistes": [
         "F3miii",
         "Laylow",
         "A$AP Rocky",
         "Childish Gambino",
+        "Ino Casablanca",
         "Bee Gees",
         "Travis Scott",
         "Grand Theft Auto VI",
@@ -166,8 +167,8 @@ export default [
     "pochette": "pochettes/2hPGv8EQKgiVI0o7cBWfUV.jpg",
     "lien": "https://open.spotify.com/playlist/2hPGv8EQKgiVI0o7cBWfUV",
     "apercu": {
-      "titres": 7,
-      "dureeMs": 1580117,
+      "titres": 8,
+      "dureeMs": 1796415,
       "artistes": [
         "Ralph Castelli",
         "Grimes",
@@ -178,7 +179,8 @@ export default [
         "Aphex Twin",
         "SiR",
         "Tia Gordon",
-        "LATIN MAFIA"
+        "LATIN MAFIA",
+        "Ino Casablanca"
       ]
     }
   },

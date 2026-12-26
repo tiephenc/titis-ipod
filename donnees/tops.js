@@ -41,16 +41,16 @@ export default {
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
     },
     {
-      "titre": "NITROUS",
-      "artiste": "Don Toliver",
-      "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
-      "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
-    },
-    {
       "titre": "Chasing Summer",
       "artiste": "SiR",
       "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
+    },
+    {
+      "titre": "NITROUS",
+      "artiste": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
+      "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
       "titre": "BLACKBIRD",

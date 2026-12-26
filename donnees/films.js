@@ -1,6 +1,14 @@
 // Fichier généré par « npm run films » (flux Letterboxd) : ne pas modifier à la main.
 export default [
   {
+    "titre": "Sherlock: The Abominable Bride",
+    "annee": "2016",
+    "note": 2,
+    "vuLe": "2026-12-25",
+    "lien": "https://letterboxd.com/t1ephen/film/sherlock-the-abominable-bride/",
+    "affiche": "https://a.ltrbxd.com/resized/film-poster/3/1/4/4/0/1/314401-sherlock-the-abominable-bride-0-600-0-900-crop.jpg?v=3fb4f5a74a"
+  },
+  {
     "titre": "Proxies",
     "annee": "2026",
     "note": 3.5,
@@ -31,13 +39,5 @@ export default [
     "vuLe": "2026-11-01",
     "lien": "https://letterboxd.com/t1ephen/film/primetime-2026/",
     "affiche": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988"
-  },
-  {
-    "titre": "Jennifer's Body",
-    "annee": "2009",
-    "note": 0.5,
-    "vuLe": "2026-09-14",
-    "lien": "https://letterboxd.com/t1ephen/film/jennifers-body/",
-    "affiche": "https://a.ltrbxd.com/resized/film-poster/3/9/3/0/5/39305-jennifer-s-body-0-600-0-900-crop.jpg?v=af7fb6bd86"
   }
 ];

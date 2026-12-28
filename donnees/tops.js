@@ -17,14 +17,14 @@ export default {
       "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
     },
     {
+      "nom": "F3miii",
+      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
+      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
+    },
+    {
       "nom": "La Fève",
       "image": "https://i.scdn.co/image/ab67616100005174a400412a7cbdc913db7821a7",
       "lien": "https://open.spotify.com/artist/2sBKOwN0fSjx39VtL2WpjJ"
-    },
-    {
-      "nom": "Folie's",
-      "image": "https://i.scdn.co/image/ab67616100005174a2cd98584ab0e83065975a1a",
-      "lien": "https://open.spotify.com/artist/0pyhWJCYRgIoXusQQuMO4c"
     }
   ],
   "albums": [
@@ -41,6 +41,12 @@ export default {
       "lien": "https://open.spotify.com/album/0DMDbZtZT028siJ0GEdLrQ"
     },
     {
+      "titre": "EXTASIAAAAA",
+      "artiste": "Ino Casablanca",
+      "image": "https://i.scdn.co/image/ab67616d00001e021ce0310808eadc7b7de21a0a",
+      "lien": "https://open.spotify.com/album/3UgEqtgcM9rzK7wMmnwmTq"
+    },
+    {
       "titre": "NITROUS",
       "artiste": "Don Toliver",
       "image": "https://i.scdn.co/image/ab67616d00001e027daa0908e25a26eb577f6f26",
@@ -51,12 +57,6 @@ export default {
       "artiste": "SiR",
       "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
       "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
-    },
-    {
-      "titre": "BLACKBIRD",
-      "artiste": "B.B. Jacques",
-      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
-      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
     }
   ],
   "albumAnnee": {

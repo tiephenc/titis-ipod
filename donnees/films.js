@@ -1,6 +1,14 @@
 // Fichier généré par « npm run films » (flux Letterboxd) : ne pas modifier à la main.
 export default [
   {
+    "titre": "Disclosure Day",
+    "annee": "2026",
+    "note": 2,
+    "vuLe": "2026-12-28",
+    "lien": "https://letterboxd.com/t1ephen/film/disclosure-day/",
+    "affiche": "https://a.ltrbxd.com/resized/film-poster/1/1/5/9/2/5/1/1159251-disclosure-day-0-600-0-900-crop.jpg?v=9ae810e4bb"
+  },
+  {
     "titre": "Sherlock: The Abominable Bride",
     "annee": "2016",
     "note": 2,
@@ -31,13 +39,5 @@ export default [
     "vuLe": "2026-11-15",
     "lien": "https://letterboxd.com/t1ephen/film/the-odyssey-2026/",
     "affiche": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c"
-  },
-  {
-    "titre": "Primetime",
-    "annee": "2026",
-    "note": 3.5,
-    "vuLe": "2026-11-01",
-    "lien": "https://letterboxd.com/t1ephen/film/primetime-2026/",
-    "affiche": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988"
   }
 ];

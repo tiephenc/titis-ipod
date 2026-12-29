@@ -12,14 +12,14 @@ export default {
       "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
     },
     {
-      "nom": "Don Toliver",
-      "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
-      "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
-    },
-    {
       "nom": "F3miii",
       "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
       "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
+    },
+    {
+      "nom": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
+      "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
       "nom": "La Fève",

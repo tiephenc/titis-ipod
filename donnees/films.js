@@ -1,6 +1,14 @@
 // Fichier généré par « npm run films » (flux Letterboxd) : ne pas modifier à la main.
 export default [
   {
+    "titre": "Wake Up Dead Man",
+    "annee": "2025",
+    "note": 3.5,
+    "vuLe": "2026-12-29",
+    "lien": "https://letterboxd.com/t1ephen/film/wake-up-dead-man/",
+    "affiche": "https://a.ltrbxd.com/resized/film-poster/7/2/9/1/1/3/729113-wake-up-dead-man-0-600-0-900-crop.jpg?v=85f3366617"
+  },
+  {
     "titre": "Disclosure Day",
     "annee": "2026",
     "note": 1.5,
@@ -31,13 +39,5 @@ export default [
     "vuLe": "2026-12-10",
     "lien": "https://letterboxd.com/t1ephen/film/my-crazy-feminist-girlfriend/",
     "affiche": "https://a.ltrbxd.com/resized/film-poster/1/4/6/2/0/9/1/1462091-my-crazy-feminist-girlfriend-0-600-0-900-crop.jpg?v=3bc8c1e667"
-  },
-  {
-    "titre": "The Odyssey",
-    "annee": "2026",
-    "note": 3.5,
-    "vuLe": "2026-11-15",
-    "lien": "https://letterboxd.com/t1ephen/film/the-odyssey-2026/",
-    "affiche": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c"
   }
 ];

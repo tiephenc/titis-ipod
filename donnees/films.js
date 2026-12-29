@@ -3,7 +3,7 @@ export default [
   {
     "titre": "Disclosure Day",
     "annee": "2026",
-    "note": 2,
+    "note": 1.5,
     "vuLe": "2026-12-28",
     "lien": "https://letterboxd.com/t1ephen/film/disclosure-day/",
     "affiche": "https://a.ltrbxd.com/resized/film-poster/1/1/5/9/2/5/1/1159251-disclosure-day-0-600-0-900-crop.jpg?v=9ae810e4bb"

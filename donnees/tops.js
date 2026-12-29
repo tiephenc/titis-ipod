@@ -7,14 +7,14 @@ export default {
       "lien": "https://open.spotify.com/artist/0LnhY2fzptb0QEs5Q5gM7S"
     },
     {
-      "nom": "Don Toliver",
-      "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
-      "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
-    },
-    {
       "nom": "LATIN MAFIA",
       "image": "https://i.scdn.co/image/ab67616100005174bb08dec9f048a83643a0ea72",
       "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
+    },
+    {
+      "nom": "Don Toliver",
+      "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
+      "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
     },
     {
       "nom": "F3miii",

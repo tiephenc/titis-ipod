@@ -17,14 +17,14 @@ export default {
       "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     },
     {
+      "nom": "Brent Faiyaz",
+      "image": "https://i.scdn.co/image/ab67616100005174582fbf712f5b6a9bf65d9b84",
+      "lien": "https://open.spotify.com/artist/3tlXnStJ1fFhdScmQeLpuG"
+    },
+    {
       "nom": "Don Toliver",
       "image": "https://i.scdn.co/image/ab6761610000517495ef459a84c75fbdc20a070c",
       "lien": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
-    },
-    {
-      "nom": "La Fève",
-      "image": "https://i.scdn.co/image/ab67616100005174a400412a7cbdc913db7821a7",
-      "lien": "https://open.spotify.com/artist/2sBKOwN0fSjx39VtL2WpjJ"
     }
   ],
   "albums": [
@@ -53,10 +53,10 @@ export default {
       "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
-      "titre": "Chasing Summer",
-      "artiste": "SiR",
-      "image": "https://i.scdn.co/image/ab67616d00001e020087823a0797f3e1adce3333",
-      "lien": "https://open.spotify.com/album/7mU7c3lx4jCFocOYEc2rs7"
+      "titre": "Staying Alive (Original Motion Picture Soundtrack)",
+      "artiste": "Various Artists",
+      "image": "https://i.scdn.co/image/ab67616d00001e0255fb38fda5321a8923911ff9",
+      "lien": "https://open.spotify.com/album/6iqFb4EhmlHHjJGFcRgJmQ"
     }
   ],
   "albumAnnee": {

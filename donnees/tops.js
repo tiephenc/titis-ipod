@@ -53,10 +53,10 @@ export default {
       "lien": "https://open.spotify.com/album/7x7rZk8fM299wJZSD7yy3n"
     },
     {
-      "titre": "Staying Alive (Original Motion Picture Soundtrack)",
-      "artiste": "Various Artists",
-      "image": "https://i.scdn.co/image/ab67616d00001e0255fb38fda5321a8923911ff9",
-      "lien": "https://open.spotify.com/album/6iqFb4EhmlHHjJGFcRgJmQ"
+      "titre": "BLACKBIRD",
+      "artiste": "B.B. Jacques",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c32cb5090f3a4f440f14f0ff",
+      "lien": "https://open.spotify.com/album/2DMye4603xl0LkWDikn4IQ"
     }
   ],
   "albumAnnee": {

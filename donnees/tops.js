@@ -12,14 +12,14 @@ export default {
       "lien": "https://open.spotify.com/artist/6XTGKOV9jceQ6f67lnhpbF"
     },
     {
-      "nom": "F3miii",
-      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
-      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
-    },
-    {
       "nom": "Brent Faiyaz",
       "image": "https://i.scdn.co/image/ab67616100005174582fbf712f5b6a9bf65d9b84",
       "lien": "https://open.spotify.com/artist/3tlXnStJ1fFhdScmQeLpuG"
+    },
+    {
+      "nom": "F3miii",
+      "image": "https://i.scdn.co/image/ab67616100005174425ae0038dafa9d845c1c6af",
+      "lien": "https://open.spotify.com/artist/0gmx7cndNJbFM0DAO7fT0s"
     },
     {
       "nom": "Don Toliver",
